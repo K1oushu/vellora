@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f7f5f1"><meta name="color-scheme" content="light">
+  <title>{% block title %}{{ site_name }} — парфюмерия{% endblock %}</title>
+  <meta name="description" content="Vellora — пространство ароматов и красивых деталей.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>:root{--accent:{{ accent_color }};}</style>
+</head>
+<body>
+  {% if announcement %}<div class="announcement">{{ announcement }}</div>{% endif %}
+  <header class="header">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">V</span><span>{{ site_name }}<small>SCENT ATELIER</small></span></a>
+    <nav class="nav"><a href="{{ url_for('catalog') }}">Каталог</a><a href="{{ url_for('catalog', category='Парфюмерия') }}">Парфюмерия</a><a href="{{ url_for('catalog', category='Наборы') }}">Подарочные наборы</a><a href="{{ url_for('index') }}#about">О нас</a></nav>
+    <div class="header-actions">
+      <a href="{{ url_for('cart') }}" aria-label="Корзина" class="icon-link">Корзина <span class="cart-dot">{{ session.get('cart', {})|length }}</span></a>
+      {% if current_user %}
+        {% if current_user.role == 'admin' %}<a href="{{ url_for('admin') }}" class="account-link">Админ</a>{% else %}<a href="{{ url_for('account') }}" class="account-link">Кабинет</a>{% endif %}
+        <form action="{{ url_for('logout') }}" method="post"><button class="text-button">Выйти</button></form>
+      {% else %}<a href="{{ url_for('login') }}" class="account-link">Войти</a>{% endif %}
+    </div>
+  </header>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer"><div><a class="brand footer-brand" href="{{ url_for('index') }}"><span class="brand-mark">V</span><span>VELLORA<small>SCENT ATELIER</small></span></a><p>Ароматы, в которых хочется остаться.</p></div><div><b>Покупателям</b><a href="{{ url_for('catalog') }}">Каталог</a><a href="{{ url_for('cart') }}">Корзина</a><a href="{{ url_for('register') }}">Клуб Vellora</a></div><div><b>Информация</b><a href="{{ url_for('index') }}#about">О бренде</a><span>Доставка и оплата — настройте перед запуском</span><span>Политика конфиденциальности — добавьте свой документ</span></div><div class="footer-note">© 2026 VELLORA<br>SCENT IS A SIGNATURE.</div></footer>
+</body></html>
