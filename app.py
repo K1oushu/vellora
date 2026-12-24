@@ -879,10 +879,16 @@ def edit_product(product_id=None):
                 categories=CATEGORIES,
             )
 
+        audience = request.form.get("audience", "Не выбрано")
+
+        if audience not in ("Не выбрано", "Для него", "Для неё", "Унисекс"):
+            audience = "Не выбрано"
+
         data = (
             request.form.get("name", "").strip(),
             request.form.get("brand", "").strip(),
             request.form.get("category", CATEGORIES[1]),
+            audience,
             request.form.get("description", "").strip(),
             price,
             discount,
@@ -903,6 +909,7 @@ def edit_product(product_id=None):
                         SET name = %s,
                             brand = %s,
                             category = %s,
+                            audience = %s,
                             description = %s,
                             price = %s,
                             discount = %s,
@@ -919,9 +926,9 @@ def edit_product(product_id=None):
                     saved_product_id = con.execute(
                         """
                         INSERT INTO products
-                        (name, brand, category, description, price,
-                         discount, image_url, badge, featured, active)
-                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                        (name, brand, category, audience, description,
+                         price, discount, image_url, badge, featured, active)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                         RETURNING id
                         """,
                         data,
@@ -959,27 +966,6 @@ def edit_product(product_id=None):
         variants=variants,
         categories=CATEGORIES,
     )
-
-
-@app.post("/admin/product/<int:product_id>/toggle")
-@admin_required
-def toggle_product(product_id):
-    field = request.form.get("field")
-    value = request.form.get("value")
-
-    if field not in ("featured", "active"):
-        abort(400)
-
-    new_value = 1 if value == "1" else 0
-
-    with db() as con:
-        con.execute(
-            f"UPDATE products SET {field} = %s WHERE id = %s",
-            (new_value, product_id),
-        )
-
-    flash("Настройки товара обновлены.", "success")
-    return redirect(url_for("admin"))
 
 
 @app.post("/admin/product/<int:product_id>/delete")
