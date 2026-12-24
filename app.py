@@ -712,12 +712,21 @@ def checkout():
             for item in items
         )
 
-        con.execute(
+        order = con.execute(
             """
             INSERT INTO orders
             (user_id, customer_name, email, total, items)
             VALUES (%s, %s, %s, %s, %s)
+            RETURNING id
             """,
+            (
+                user["id"],
+                user["name"],
+                user["email"],
+                total,
+                summary,
+            ),
+        ).fetchone()
             (
                 user["id"],
                 user["name"],
