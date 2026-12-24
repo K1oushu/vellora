@@ -1,0 +1,160 @@
+
+{% extends "base.html" %}
+{% block title %}Заказы — VELLORA{% endblock %}
+{% block content %}
+
+<style>
+.orders-page {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+.orders-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+.orders-heading h1 {
+    font-family: var(--serif);
+    font-size: 42px;
+    font-weight: 400;
+}
+.order-card {
+    background: #fffdfa;
+    border: 1px solid #e8dfd2;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 5px 20px rgba(50,35,20,.035);
+}
+.order-card-top,
+.order-total,
+.order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.order-number {
+    font-family: var(--serif);
+    font-size: 23px;
+}
+.order-date,
+.order-customer {
+    color: #827b74;
+    font-size: 13px;
+    margin-top: 6px;
+}
+.order-items {
+    white-space: pre-line;
+    line-height: 1.8;
+    color: #51483e;
+    margin: 22px 0;
+    font-size: 14px;
+}
+.order-total {
+    border-top: 1px solid #e8dfd2;
+    padding-top: 17px;
+}
+.order-total b {
+    color: #9b8067;
+    font-family: var(--serif);
+    font-size: 25px;
+}
+.order-status {
+    padding: 10px 12px;
+    border: 1px solid #d8cbb8;
+    border-radius: 8px;
+    background: #fff;
+    color: #51483e;
+}
+.order-empty {
+    padding: 45px 20px;
+    text-align: center;
+    color: #827b74;
+    border: 1px solid #e8dfd2;
+    border-radius: 14px;
+}
+@media(max-width:600px) {
+    .orders-heading h1 {font-size:32px}
+    .order-card {padding:17px}
+    .order-footer form {width:100%}
+    .order-status {width:100%}
+}
+</style>
+
+<section class="orders-page">
+    <div class="orders-heading">
+        <div>
+            <div class="eyebrow">VELLORA · CONTROL ROOM</div>
+            <h1>Управление <em>заказами</em></h1>
+            <p>Все заказы и информация о покупателях.</p>
+        </div>
+        <a href="{{ url_for('admin') }}" class="btn btn-outline">
+            Назад
+        </a>
+    </div>
+
+    <div class="stats">
+        <div>
+            <span>Всего заказов</span>
+            <b>{{ orders|length }}</b>
+        </div>
+        <div>
+            <span>Новые</span>
+            <b>{{ new_orders_count }}</b>
+        </div>
+    </div>
+
+    {% for o in orders %}
+    <article class="order-card" id="order-{{ o.id }}">
+        <div class="order-card-top">
+            <div>
+                <div class="order-number">Заказ №{{ o.id }}</div>
+                <div class="order-date">
+                    {{ o.created_at.strftime('%d.%m.%Y · %H:%M') if o.created_at else '' }}
+                </div>
+            </div>
+            <span class="badge">{{ o.status }}</span>
+        </div>
+
+        <div class="order-customer">
+            Покупатель: <b>{{ o.customer_name }}</b><br>
+            Email: {{ o.email }}
+        </div>
+
+        <div class="order-items">{{ o.items|replace(' | ', '\n') }}</div>
+
+        <div class="order-total">
+            <span>Итого к оплате</span>
+            <b>{{ '%.0f'|format(o.total) }} ₽</b>
+        </div>
+
+        <div class="order-footer">
+            <span>Статус заказа</span>
+            <form method="post"
+                  action="{{ url_for('update_order', order_id=o.id) }}">
+                <select class="order-status" name="status"
+                        onchange="this.form.submit()">
+                    {% for s in ['Новый','В обработке','Отправлен','Завершён','Отменён'] %}
+                    <option value="{{ s }}"
+                        {% if s == o.status %}selected{% endif %}>
+                        {{ s }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
+    </article>
+    {% else %}
+    <div class="order-empty">
+        <h2>Заказов пока нет</h2>
+        <p>Когда покупатели оформят заказы, они появятся здесь.</p>
+    </div>
+    {% endfor %}
+</section>
+
+{% endblock %}
