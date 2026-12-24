@@ -3,143 +3,258 @@ import psycopg
 from psycopg.rows import dict_row
 from psycopg.errors import UniqueViolation
 from functools import wraps
-from flask import Flask, render_template, request, redirect, url_for, session, flash, abort
+
+from flask import (
+    Flask, render_template, request, redirect, url_for,
+    session, flash, abort
+)
 from werkzeug.security import generate_password_hash, check_password_hash
 
-DATABASE_URL = os.environ.get("DATABASE_URL")
+
+# ---------------------------------------------------------------------
+# Configuration
+# ---------------------------------------------------------------------
+
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 
 if not DATABASE_URL:
-    raise RuntimeError("Не задана переменная DATABASE_URL")
+    raise RuntimeError(
+        "Не задана переменная DATABASE_URL в настройках Environment на Render."
+    )
 
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", "change-this-secret-key-before-deploying")
+app.secret_key = os.environ.get(
+    "SECRET_KEY",
+    "change-this-secret-key-before-deploying"
+)
 
 CATEGORIES = [
-    "Все товары", "Парфюмерия", "Духи", "Туалетная вода", "Одеколон",
-    "Косметика", "Дезодоранты", "Наборы", "Распив", "Для дома", "Ароматы", "Пакеты"
+    "Все товары",
+    "Парфюмерия",
+    "Духи",
+    "Туалетная вода",
+    "Одеколон",
+    "Косметика",
+    "Дезодоранты",
+    "Наборы",
+    "Распив",
+    "Для дома",
+    "Ароматы",
+    "Пакеты",
 ]
 
 
+# ---------------------------------------------------------------------
+# Database
+# ---------------------------------------------------------------------
+
 def db():
+    """Открывает соединение с PostgreSQL."""
     return psycopg.connect(DATABASE_URL, row_factory=dict_row)
 
 
 def init_db():
+    """Создаёт необходимые таблицы и начальные данные."""
     with db() as con:
         con.execute("""
-        CREATE TABLE IF NOT EXISTS users (
-            id BIGSERIAL PRIMARY KEY,
-            name TEXT NOT NULL,
-            email TEXT NOT NULL UNIQUE,
-            password_hash TEXT NOT NULL,
-            role TEXT NOT NULL DEFAULT 'customer',
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )
-        """)
-        con.execute("""
-        CREATE TABLE IF NOT EXISTS products (
-            id BIGSERIAL PRIMARY KEY,
-            name TEXT NOT NULL,
-            brand TEXT DEFAULT '',
-            category TEXT NOT NULL,
-            description TEXT DEFAULT '',
-            price DOUBLE PRECISION NOT NULL DEFAULT 0,
-            discount DOUBLE PRECISION NOT NULL DEFAULT 0,
-            image_url TEXT DEFAULT '',
-            badge TEXT DEFAULT '',
-            featured INTEGER DEFAULT 0,
-            active INTEGER DEFAULT 1
-        )
-        """)
-        con.execute("""
-        CREATE TABLE IF NOT EXISTS settings (
-            key TEXT PRIMARY KEY,
-            value TEXT NOT NULL
-        )
-        """)
-        con.execute("""
-        CREATE TABLE IF NOT EXISTS orders (
-            id BIGSERIAL PRIMARY KEY,
-            user_id BIGINT REFERENCES users(id),
-            customer_name TEXT NOT NULL,
-            email TEXT NOT NULL,
-            total DOUBLE PRECISION NOT NULL,
-            status TEXT DEFAULT 'Новый',
-            items TEXT NOT NULL,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )
+            CREATE TABLE IF NOT EXISTS users (
+                id BIGSERIAL PRIMARY KEY,
+                name TEXT NOT NULL,
+                email TEXT NOT NULL UNIQUE,
+                password_hash TEXT NOT NULL,
+                role TEXT NOT NULL DEFAULT 'customer',
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
         """)
 
-        product_count = con.execute("SELECT COUNT(*) AS count FROM products").fetchone()["count"]
+        con.execute("""
+            CREATE TABLE IF NOT EXISTS products (
+                id BIGSERIAL PRIMARY KEY,
+                name TEXT NOT NULL,
+                brand TEXT DEFAULT '',
+                category TEXT NOT NULL,
+                description TEXT DEFAULT '',
+                price DOUBLE PRECISION NOT NULL DEFAULT 0,
+                discount DOUBLE PRECISION NOT NULL DEFAULT 0,
+                image_url TEXT DEFAULT '',
+                badge TEXT DEFAULT '',
+                featured INTEGER DEFAULT 0,
+                active INTEGER DEFAULT 1
+            )
+        """)
+
+        con.execute("""
+            CREATE TABLE IF NOT EXISTS settings (
+                key TEXT PRIMARY KEY,
+                value TEXT NOT NULL
+            )
+        """)
+
+        con.execute("""
+            CREATE TABLE IF NOT EXISTS orders (
+                id BIGSERIAL PRIMARY KEY,
+                user_id BIGINT REFERENCES users(id),
+                customer_name TEXT NOT NULL,
+                email TEXT NOT NULL,
+                total DOUBLE PRECISION NOT NULL,
+                status TEXT DEFAULT 'Новый',
+                items TEXT NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+
+        product_count = con.execute(
+            "SELECT COUNT(*) AS count FROM products"
+        ).fetchone()["count"]
+
+        # Демонстрационные товары добавляются только в пустой каталог.
         if product_count == 0:
             samples = [
-                ("Velvet Bloom", "VELLORA EDITION", "Парфюмерия", "Мягкий цветочный аромат с тёплой древесной базой.", 4290, 10, "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=900", "БЕСТСЕЛЛЕР", 1),
-                ("Noir Essence", "VELLORA EDITION", "Парфюмерия", "Глубокий вечерний аромат с выразительным характером.", 5190, 0, "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=900", "НОВИНКА", 1),
-                ("Rose Élégance", "VELLORA EDITION", "Духи", "Розовые лепестки, деликатная пудровость и чистый мускус.", 3890, 15, "https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=900", "−15%", 1),
-                ("Cedar & Amber", "VELLORA EDITION", "Туалетная вода", "Сухой кедр, амбра и спокойный шлейф на каждый день.", 3490, 0, "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=900", "", 0),
-                ("Soft Musk", "VELLORA EDITION", "Духи", "Чистый мускус и лёгкие цветочные ноты.", 2990, 5, "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=900", "ХИТ", 0),
-                ("Scent Ritual", "VELLORA HOME", "Для дома", "Аромат для пространства с уютным, ненавязчивым звучанием.", 2190, 0, "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?w=900", "", 0),
+                (
+                    "Velvet Bloom", "VELLORA EDITION", "Парфюмерия",
+                    "Мягкий цветочный аромат с тёплой древесной базой.",
+                    4290, 10,
+                    "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=900",
+                    "БЕСТСЕЛЛЕР", 1
+                ),
+                (
+                    "Noir Essence", "VELLORA EDITION", "Парфюмерия",
+                    "Глубокий вечерний аромат с выразительным характером.",
+                    5190, 0,
+                    "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=900",
+                    "НОВИНКА", 1
+                ),
+                (
+                    "Rose Élégance", "VELLORA EDITION", "Духи",
+                    "Розовые лепестки, деликатная пудровость и чистый мускус.",
+                    3890, 15,
+                    "https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=900",
+                    "−15%", 1
+                ),
+                (
+                    "Cedar & Amber", "VELLORA EDITION", "Туалетная вода",
+                    "Сухой кедр, амбра и спокойный шлейф на каждый день.",
+                    3490, 0,
+                    "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=900",
+                    "", 0
+                ),
+                (
+                    "Soft Musk", "VELLORA EDITION", "Духи",
+                    "Чистый мускус и лёгкие цветочные ноты.",
+                    2990, 5,
+                    "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=900",
+                    "ХИТ", 0
+                ),
+                (
+                    "Scent Ritual", "VELLORA HOME", "Для дома",
+                    "Аромат для пространства с уютным, ненавязчивым звучанием.",
+                    2190, 0,
+                    "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?w=900",
+                    "", 0
+                ),
             ]
+
             con.executemany("""
                 INSERT INTO products
-                (name,brand,category,description,price,discount,image_url,badge,featured)
-                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                (name, brand, category, description, price, discount,
+                 image_url, badge, featured)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
             """, samples)
 
         defaults = {
             "site_name": "VELLORA",
             "tagline": "Ароматы, которые становятся частью вас",
-            "announcement": "ПОДАРОК К ПЕРВОМУ ЗАКАЗУ · ДОПОЛНИТЕЛЬНАЯ СКИДКА 5% ПОСЛЕ РЕГИСТРАЦИИ",
+            "announcement": (
+                "ПОДАРОК К ПЕРВОМУ ЗАКАЗУ · "
+                "ДОПОЛНИТЕЛЬНАЯ СКИДКА 5% ПОСЛЕ РЕГИСТРАЦИИ"
+            ),
             "accent": "#9b8067",
-            "member_discount": "5"
+            "member_discount": "5",
         }
+
         for key, value in defaults.items():
             con.execute(
-                "INSERT INTO settings(key,value) VALUES(%s,%s) ON CONFLICT(key) DO NOTHING",
-                (key, value)
+                """
+                INSERT INTO settings (key, value)
+                VALUES (%s, %s)
+                ON CONFLICT (key) DO NOTHING
+                """,
+                (key, value),
             )
 
+        # Администратор создаётся только если такого email ещё нет.
         admin_email = os.environ.get("ADMIN_EMAIL", "").strip().lower()
         admin_password = os.environ.get("ADMIN_PASSWORD", "")
+
         if admin_email and admin_password:
             found = con.execute(
-                "SELECT id FROM users WHERE email=%s", (admin_email,)
+                "SELECT id FROM users WHERE email = %s",
+                (admin_email,),
             ).fetchone()
+
             if not found:
                 con.execute(
-                    "INSERT INTO users(name,email,password_hash,role) VALUES(%s,%s,%s,%s)",
-                    ("Администратор", admin_email, generate_password_hash(admin_password), "admin")
+                    """
+                    INSERT INTO users (name, email, password_hash, role)
+                    VALUES (%s, %s, %s, %s)
+                    """,
+                    (
+                        "Администратор",
+                        admin_email,
+                        generate_password_hash(admin_password),
+                        "admin",
+                    ),
                 )
 
 
 def setting(key, default=""):
     with db() as con:
-        row = con.execute("SELECT value FROM settings WHERE key=%s", (key,)).fetchone()
+        row = con.execute(
+            "SELECT value FROM settings WHERE key = %s",
+            (key,),
+        ).fetchone()
     return row["value"] if row else default
 
+
+# ---------------------------------------------------------------------
+# Shared template data
+# ---------------------------------------------------------------------
 
 @app.context_processor
 def inject_globals():
     user = None
+
     if session.get("user_id"):
         with db() as con:
             user = con.execute(
-                "SELECT id,name,email,role FROM users WHERE id=%s",
-                (session["user_id"],)
+                "SELECT id, name, email, role FROM users WHERE id = %s",
+                (session["user_id"],),
             ).fetchone()
+
+    try:
+        member_discount = float(setting("member_discount", "5"))
+    except (TypeError, ValueError):
+        member_discount = 5.0
+
     return {
         "current_user": user,
         "site_name": setting("site_name", "VELLORA"),
-        "tagline": setting("tagline", "Ароматы, которые становятся частью вас"),
+        "tagline": setting(
+            "tagline", "Ароматы, которые становятся частью вас"
+        ),
         "announcement": setting("announcement", ""),
-        "member_discount": float(setting("member_discount", "5")),
+        "member_discount": member_discount,
         "accent_color": setting("accent", "#9b8067"),
-        "categories": CATEGORIES
+        "categories": CATEGORIES,
     }
 
+
+# ---------------------------------------------------------------------
+# Access control
+# ---------------------------------------------------------------------
 
 def login_required(fn):
     @wraps(fn)
@@ -156,75 +271,142 @@ def admin_required(fn):
     def wrapper(*args, **kwargs):
         if not session.get("user_id"):
             return redirect(url_for("login"))
+
         with db() as con:
             user = con.execute(
-                "SELECT role FROM users WHERE id=%s", (session["user_id"],)
+                "SELECT role FROM users WHERE id = %s",
+                (session["user_id"],),
             ).fetchone()
+
         if not user or user["role"] != "admin":
             abort(403)
+
         return fn(*args, **kwargs)
     return wrapper
 
+
+# ---------------------------------------------------------------------
+# Cart
+# ---------------------------------------------------------------------
 
 def get_cart():
     return session.get("cart", {})
 
 
 def cart_details():
-    cart = get_cart()
-    ids = [int(x) for x in cart.keys() if str(x).isdigit()]
-    if not ids:
+    cart_data = get_cart()
+    product_ids = [
+        int(key) for key in cart_data
+        if str(key).isdigit()
+    ]
+
+    if not product_ids:
         return [], 0
-    marks = ",".join("%s" for _ in ids)
+
+    placeholders = ",".join(["%s"] * len(product_ids))
+
     with db() as con:
-        rows = con.execute(
-            f"SELECT * FROM products WHERE active=1 AND id IN ({marks})", ids
+        products = con.execute(
+            f"""
+            SELECT * FROM products
+            WHERE active = 1 AND id IN ({placeholders})
+            """,
+            product_ids,
         ).fetchall()
-    items, subtotal = [], 0
-    for product in rows:
-        qty = max(1, min(20, int(cart.get(str(product["id"]), 1))))
-        price = product["price"] * (1 - product["discount"] / 100)
-        line = price * qty
-        subtotal += line
-        items.append({"product": product, "qty": qty, "unit_price": price, "line": line})
+
+    items = []
+    subtotal = 0
+
+    for product in products:
+        try:
+            quantity = int(cart_data.get(str(product["id"]), 1))
+        except (TypeError, ValueError):
+            quantity = 1
+
+        quantity = max(1, min(20, quantity))
+        price = float(product["price"]) * (
+            1 - float(product["discount"]) / 100
+        )
+        line_total = price * quantity
+        subtotal += line_total
+
+        items.append({
+            "product": product,
+            "qty": quantity,
+            "unit_price": price,
+            "line": line_total,
+        })
+
     return items, subtotal
 
+
+# ---------------------------------------------------------------------
+# Storefront
+# ---------------------------------------------------------------------
 
 @app.route("/")
 def index():
     with db() as con:
-        featured = con.execute(
-            "SELECT * FROM products WHERE active=1 ORDER BY featured DESC, id DESC LIMIT 8"
-        ).fetchall()
-        new_products = con.execute(
-            "SELECT * FROM products WHERE active=1 ORDER BY id DESC LIMIT 4"
-        ).fetchall()
-    return render_template("index.html", featured=featured, new_products=new_products)
+        featured = con.execute("""
+            SELECT * FROM products
+            WHERE active = 1
+            ORDER BY featured DESC, id DESC
+            LIMIT 8
+        """).fetchall()
+
+        new_products = con.execute("""
+            SELECT * FROM products
+            WHERE active = 1
+            ORDER BY id DESC
+            LIMIT 4
+        """).fetchall()
+
+    return render_template(
+        "index.html",
+        featured=featured,
+        new_products=new_products,
+    )
 
 
 @app.route("/catalog")
 def catalog():
     category = request.args.get("category", "Все товары")
-    q = request.args.get("q", "").strip()
+    query = request.args.get("q", "").strip()
     sort = request.args.get("sort", "popular")
-    sql = "SELECT * FROM products WHERE active=1"
+
+    sql = "SELECT * FROM products WHERE active = 1"
     args = []
+
     if category and category != "Все товары":
-        sql += " AND category=%s"
+        sql += " AND category = %s"
         args.append(category)
-    if q:
-        sql += " AND (name LIKE %s OR brand LIKE %s OR description LIKE %s)"
-        args.extend([f"%{q}%"] * 3)
+
+    if query:
+        sql += """
+            AND (
+                name ILIKE %s
+                OR brand ILIKE %s
+                OR description ILIKE %s
+            )
+        """
+        args.extend([f"%{query}%"] * 3)
+
     if sort == "price_up":
         sql += " ORDER BY price ASC"
     elif sort == "price_down":
         sql += " ORDER BY price DESC"
     else:
         sql += " ORDER BY featured DESC, id DESC"
+
     with db() as con:
         products = con.execute(sql, args).fetchall()
+
     return render_template(
-        "catalog.html", products=products, selected_category=category, q=q, sort=sort
+        "catalog.html",
+        products=products,
+        selected_category=category,
+        q=query,
+        sort=sort,
     )
 
 
@@ -232,25 +414,55 @@ def catalog():
 def product_detail(product_id):
     with db() as con:
         product = con.execute(
-            "SELECT * FROM products WHERE id=%s AND active=1", (product_id,)
+            """
+            SELECT * FROM products
+            WHERE id = %s AND active = 1
+            """,
+            (product_id,),
         ).fetchone()
+
     if not product:
         abort(404)
+
     return render_template("product.html", product=product)
 
+
+# ---------------------------------------------------------------------
+# Cart routes
+# ---------------------------------------------------------------------
 
 @app.post("/cart/add/<int:product_id>")
 def add_to_cart(product_id):
     with db() as con:
         product = con.execute(
-            "SELECT id FROM products WHERE id=%s AND active=1", (product_id,)
+            """
+            SELECT id FROM products
+            WHERE id = %s AND active = 1
+            """,
+            (product_id,),
         ).fetchone()
+
     if not product:
         abort(404)
-    cart = get_cart()
+
+    try:
+        requested_qty = int(request.form.get("qty", 1))
+    except (TypeError, ValueError):
+        requested_qty = 1
+
+    requested_qty = max(1, min(20, requested_qty))
+
+    cart_data = get_cart()
     key = str(product_id)
-    cart[key] = min(20, int(cart.get(key, 0)) + int(request.form.get("qty", 1)))
-    session["cart"] = cart
+
+    try:
+        current_qty = int(cart_data.get(key, 0))
+    except (TypeError, ValueError):
+        current_qty = 0
+
+    cart_data[key] = min(20, current_qty + requested_qty)
+    session["cart"] = cart_data
+
     flash("Добавили в корзину.", "success")
     return redirect(request.referrer or url_for("catalog"))
 
@@ -258,57 +470,106 @@ def add_to_cart(product_id):
 @app.route("/cart")
 def cart():
     items, subtotal = cart_details()
-    customer_discount = float(setting("member_discount", "5")) if session.get("user_id") else 0
+
+    customer_discount = (
+        float(setting("member_discount", "5"))
+        if session.get("user_id") else 0
+    )
     total = subtotal * (1 - customer_discount / 100)
+
     return render_template(
-        "cart.html", items=items, subtotal=subtotal,
-        customer_discount=customer_discount, total=total
+        "cart.html",
+        items=items,
+        subtotal=subtotal,
+        customer_discount=customer_discount,
+        total=total,
     )
 
 
 @app.post("/cart/update")
 def update_cart():
-    cart = get_cart()
-    for key in list(cart.keys()):
+    cart_data = get_cart()
+
+    for key in list(cart_data.keys()):
         try:
-            qty = int(request.form.get(f"qty_{key}", cart[key]))
-            if qty <= 0:
-                cart.pop(key, None)
+            quantity = int(
+                request.form.get(f"qty_{key}", cart_data[key])
+            )
+            if quantity <= 0:
+                cart_data.pop(key, None)
             else:
-                cart[key] = min(20, qty)
-        except ValueError:
-            pass
-    session["cart"] = cart
+                cart_data[key] = min(20, quantity)
+        except (TypeError, ValueError):
+            continue
+
+    session["cart"] = cart_data
     return redirect(url_for("cart"))
 
+
+# ---------------------------------------------------------------------
+# Checkout
+# ---------------------------------------------------------------------
 
 @app.post("/checkout")
 @login_required
 def checkout():
     items, subtotal = cart_details()
+
     if not items:
         flash("Корзина пока пуста.", "info")
         return redirect(url_for("catalog"))
-    discount = float(setting("member_discount", "5"))
+
+    try:
+        discount = float(setting("member_discount", "5"))
+    except (TypeError, ValueError):
+        discount = 5.0
+
     total = subtotal * (1 - discount / 100)
+
     with db() as con:
         user = con.execute(
-            "SELECT * FROM users WHERE id=%s", (session["user_id"],)
+            "SELECT * FROM users WHERE id = %s",
+            (session["user_id"],),
         ).fetchone()
+
+        if not user:
+            session.clear()
+            flash("Войдите в аккаунт ещё раз.", "info")
+            return redirect(url_for("login"))
+
         summary = " | ".join(
-            f'{item["product"]["name"]} × {item["qty"]}' for item in items
+            f'{item["product"]["name"]} × {item["qty"]}'
+            for item in items
         )
+
         con.execute(
-            "INSERT INTO orders(user_id,customer_name,email,total,items) VALUES(%s,%s,%s,%s,%s)",
-            (user["id"], user["name"], user["email"], total, summary)
+            """
+            INSERT INTO orders
+            (user_id, customer_name, email, total, items)
+            VALUES (%s, %s, %s, %s, %s)
+            """,
+            (
+                user["id"],
+                user["name"],
+                user["email"],
+                total,
+                summary,
+            ),
         )
+
     session["cart"] = {}
+
     flash(
-        "Заказ оформлен в демо-режиме. Подключите платёжную систему и доставку перед запуском продаж.",
-        "success"
+        "Заказ оформлен в демо-режиме. "
+        "Подключите платёжную систему и доставку перед запуском продаж.",
+        "success",
     )
     return redirect(url_for("account"))
 
+
+# ---------------------------------------------------------------------
+# Registration and login
+# ---------------------------------------------------------------------
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
@@ -316,23 +577,44 @@ def register():
         name = request.form.get("name", "").strip()
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
+
         if not name or not email or len(password) < 10:
-            flash("Укажите имя, почту и пароль не короче 10 символов.", "error")
+            flash(
+                "Укажите имя, почту и пароль не короче 10 символов.",
+                "error",
+            )
         else:
             try:
                 with db() as con:
-                    cur = con.execute(
-                        "INSERT INTO users(name,email,password_hash,role) VALUES(%s,%s,%s,%s) RETURNING id",
-                        (name, email, generate_password_hash(password), "customer")
+                    cursor = con.execute(
+                        """
+                        INSERT INTO users
+                        (name, email, password_hash, role)
+                        VALUES (%s, %s, %s, %s)
+                        RETURNING id
+                        """,
+                        (
+                            name,
+                            email,
+                            generate_password_hash(password),
+                            "customer",
+                        ),
                     )
-                    session["user_id"] = cur.fetchone()["id"]
+                    session["user_id"] = cursor.fetchone()["id"]
+
                 flash(
-                    f"Аккаунт создан! Ваша дополнительная скидка — {setting('member_discount','5')}%.",
-                    "success"
+                    "Аккаунт создан! Ваша дополнительная скидка — "
+                    f'{setting("member_discount", "5")}%.',
+                    "success",
                 )
                 return redirect(url_for("account"))
+
             except UniqueViolation:
-                flash("Аккаунт с такой почтой уже существует.", "error")
+                flash(
+                    "Аккаунт с такой почтой уже существует.",
+                    "error",
+                )
+
     return render_template("auth.html", mode="register")
 
 
@@ -341,14 +623,29 @@ def login():
     if request.method == "POST":
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
+
         with db() as con:
             user = con.execute(
-                "SELECT * FROM users WHERE email=%s", (email,)
+                "SELECT * FROM users WHERE email = %s",
+                (email,),
             ).fetchone()
-        if user and check_password_hash(user["password_hash"], password):
+
+        if user and check_password_hash(
+            user["password_hash"], password
+        ):
             session["user_id"] = user["id"]
-            return redirect(url_for("admin") if user["role"] == "admin" else url_for("account"))
+
+            next_url = request.args.get("next", "")
+            if next_url.startswith("/") and not next_url.startswith("//"):
+                return redirect(next_url)
+
+            if user["role"] == "admin":
+                return redirect(url_for("admin"))
+
+            return redirect(url_for("account"))
+
         flash("Неверная почта или пароль.", "error")
+
     return render_template("auth.html", mode="login")
 
 
@@ -358,19 +655,42 @@ def logout():
     return redirect(url_for("index"))
 
 
+# ---------------------------------------------------------------------
+# Customer account
+# ---------------------------------------------------------------------
+
 @app.route("/account")
 @login_required
 def account():
     with db() as con:
         user = con.execute(
-            "SELECT * FROM users WHERE id=%s", (session["user_id"],)
+            "SELECT * FROM users WHERE id = %s",
+            (session["user_id"],),
         ).fetchone()
-        orders = con.execute(
-            "SELECT * FROM orders WHERE user_id=%s ORDER BY id DESC",
-            (session["user_id"],)
-        ).fetchall()
-    return render_template("account.html", user=user, orders=orders)
 
+        orders = con.execute(
+            """
+            SELECT * FROM orders
+            WHERE user_id = %s
+            ORDER BY id DESC
+            """,
+            (session["user_id"],),
+        ).fetchall()
+
+    if not user:
+        session.clear()
+        return redirect(url_for("login"))
+
+    return render_template(
+        "account.html",
+        user=user,
+        orders=orders,
+    )
+
+
+# ---------------------------------------------------------------------
+# Admin panel
+# ---------------------------------------------------------------------
 
 @app.route("/admin")
 @admin_required
@@ -379,64 +699,124 @@ def admin():
         products = con.execute(
             "SELECT * FROM products ORDER BY id DESC"
         ).fetchall()
+
         orders = con.execute(
             "SELECT * FROM orders ORDER BY id DESC LIMIT 30"
         ).fetchall()
+
         customers = con.execute(
-            "SELECT COUNT(*) AS count FROM users WHERE role='customer'"
+            """
+            SELECT COUNT(*) AS count
+            FROM users
+            WHERE role = 'customer'
+            """
         ).fetchone()["count"]
+
     return render_template(
-        "admin.html", products=products, orders=orders, customers=customers
+        "admin.html",
+        products=products,
+        orders=orders,
+        customers=customers,
     )
 
 
 @app.route("/admin/product/new", methods=["GET", "POST"])
-@app.route("/admin/product/<int:product_id>/edit", methods=["GET", "POST"])
+@app.route(
+    "/admin/product/<int:product_id>/edit",
+    methods=["GET", "POST"],
+)
 @admin_required
 def edit_product(product_id=None):
     with db() as con:
-        product = con.execute(
-            "SELECT * FROM products WHERE id=%s", (product_id,)
-        ).fetchone() if product_id else None
+        product = (
+            con.execute(
+                "SELECT * FROM products WHERE id = %s",
+                (product_id,),
+            ).fetchone()
+            if product_id else None
+        )
+
     if request.method == "POST":
+        try:
+            price = max(
+                0,
+                float(request.form.get("price", 0) or 0),
+            )
+            discount = max(
+                0,
+                min(90, float(request.form.get("discount", 0) or 0)),
+            )
+        except (TypeError, ValueError):
+            flash("Проверьте цену и размер скидки.", "error")
+            return render_template(
+                "product_form.html",
+                product=product,
+            )
+
         data = (
             request.form.get("name", "").strip(),
             request.form.get("brand", "").strip(),
             request.form.get("category", CATEGORIES[1]),
             request.form.get("description", "").strip(),
-            max(0, float(request.form.get("price", 0) or 0)),
-            max(0, min(90, float(request.form.get("discount", 0) or 0))),
+            price,
+            discount,
             request.form.get("image_url", "").strip(),
             request.form.get("badge", "").strip(),
             1 if request.form.get("featured") else 0,
-            1 if request.form.get("active") else 0
+            1 if request.form.get("active") else 0,
         )
+
         if not data[0]:
             flash("Название товара обязательно.", "error")
         else:
             with db() as con:
                 if product_id:
-                    con.execute("""
-                        UPDATE products SET name=%s,brand=%s,category=%s,description=%s,
-                        price=%s,discount=%s,image_url=%s,badge=%s,featured=%s,active=%s
-                        WHERE id=%s
-                    """, data + (product_id,))
+                    con.execute(
+                        """
+                        UPDATE products
+                        SET name = %s,
+                            brand = %s,
+                            category = %s,
+                            description = %s,
+                            price = %s,
+                            discount = %s,
+                            image_url = %s,
+                            badge = %s,
+                            featured = %s,
+                            active = %s
+                        WHERE id = %s
+                        """,
+                        data + (product_id,),
+                    )
                 else:
-                    con.execute("""
+                    con.execute(
+                        """
                         INSERT INTO products
-                        (name,brand,category,description,price,discount,image_url,badge,featured,active)
-                        VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
-                    """, data)
+                        (name, brand, category, description, price,
+                         discount, image_url, badge, featured, active)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                        """,
+                        data,
+                    )
+
             flash("Товар сохранён.", "success")
             return redirect(url_for("admin"))
-    return render_template("product_form.html", product=product)
+
+    return render_template(
+        "product_form.html",
+        product=product,
+    )
 
 
 @app.post("/admin/product/<int:product_id>/delete")
 @admin_required
 def delete_product(product_id):
     with db() as con:
-        con.execute("DELETE FROM products WHERE id=%s", (product_id,))
+        con.execute(
+            "DELETE FROM products WHERE id = %s",
+            (product_id,),
+        )
+
     flash("Товар удалён.", "success")
     return redirect(url_for("admin"))
 
@@ -444,21 +824,42 @@ def delete_product(product_id):
 @app.route("/admin/settings", methods=["GET", "POST"])
 @admin_required
 def admin_settings():
-    keys = ["site_name", "tagline", "announcement", "accent", "member_discount"]
+    keys = [
+        "site_name",
+        "tagline",
+        "announcement",
+        "accent",
+        "member_discount",
+    ]
+
     if request.method == "POST":
-        values = {key: request.form.get(key, "").strip() for key in keys}
+        values = {
+            key: request.form.get(key, "").strip()
+            for key in keys
+        }
+
         try:
-            values["member_discount"] = str(max(0, min(50, float(values["member_discount"]))))
-        except ValueError:
+            values["member_discount"] = str(
+                max(0, min(50, float(values["member_discount"])))
+            )
+        except (TypeError, ValueError):
             values["member_discount"] = "5"
+
         with db() as con:
             for key, value in values.items():
-                con.execute("""
-                    INSERT INTO settings(key,value) VALUES(%s,%s)
-                    ON CONFLICT(key) DO UPDATE SET value=EXCLUDED.value
-                """, (key, value))
+                con.execute(
+                    """
+                    INSERT INTO settings (key, value)
+                    VALUES (%s, %s)
+                    ON CONFLICT (key)
+                    DO UPDATE SET value = EXCLUDED.value
+                    """,
+                    (key, value),
+                )
+
         flash("Настройки магазина обновлены.", "success")
         return redirect(url_for("admin_settings"))
+
     return render_template("settings.html")
 
 
@@ -466,28 +867,46 @@ def admin_settings():
 @admin_required
 def update_order(order_id):
     status = request.form.get("status", "Новый")
-    if status not in ["Новый", "В обработке", "Отправлен", "Завершён", "Отменён"]:
+
+    allowed_statuses = [
+        "Новый",
+        "В обработке",
+        "Отправлен",
+        "Завершён",
+        "Отменён",
+    ]
+
+    if status not in allowed_statuses:
         abort(400)
+
     with db() as con:
         con.execute(
-            "UPDATE orders SET status=%s WHERE id=%s", (status, order_id)
+            "UPDATE orders SET status = %s WHERE id = %s",
+            (status, order_id),
         )
+
     return redirect(url_for("admin"))
 
 
+# ---------------------------------------------------------------------
+# Error pages
+# ---------------------------------------------------------------------
+
 @app.errorhandler(403)
-def forbidden(_):
+def forbidden(_error):
     return render_template(
-        "message.html", title="Доступ закрыт",
-        message="Эта страница доступна только администратору."
+        "message.html",
+        title="Доступ закрыт",
+        message="Эта страница доступна только администратору.",
     ), 403
 
 
 @app.errorhandler(404)
-def not_found(_):
+def not_found(_error):
     return render_template(
-        "message.html", title="Страница не найдена",
-        message="Похоже, такой страницы нет."
+        "message.html",
+        title="Страница не найдена",
+        message="Похоже, такой страницы нет.",
     ), 404
 
 
@@ -499,5 +918,5 @@ if __name__ == "__main__":
     app.run(
         debug=os.environ.get("FLASK_DEBUG", "0") == "1",
         host="0.0.0.0",
-        port=int(os.environ.get("PORT", "5000"))
+        port=int(os.environ.get("PORT", "5000")),
     )
