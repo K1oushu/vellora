@@ -737,6 +737,11 @@ def checkout():
         )
 
     session["cart"] = {}
+        send_push_notification(
+        order["id"],
+        user["name"],
+        total,
+    )
 
     flash(
         "Заказ оформлен в демо-режиме. "
