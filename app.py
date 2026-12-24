@@ -157,12 +157,13 @@ def init_db():
                 ),
             ]
 
-            con.executemany("""
-                INSERT INTO products
-                (name, brand, category, description, price, discount,
-                 image_url, badge, featured)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
-            """, samples)
+            with con.cursor() as cur:
+                cur.executemany("""
+                    INSERT INTO products
+                    (name, brand, category, description, price, discount,
+                     image_url, badge, featured)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                """, samples)
 
         defaults = {
             "site_name": "VELLORA",
