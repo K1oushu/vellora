@@ -536,6 +536,33 @@ def add_to_cart(product_id):
 # ---------------------------------------------------------------------
 # Checkout
 # ---------------------------------------------------------------------
+@app.post("/cart/update")
+def update_cart():
+    cart_data = get_cart()
+
+    for key in list(cart_data.keys()):
+        if not str(key).startswith("v_"):
+            continue
+
+        if not str(key)[2:].isdigit():
+            continue
+
+        field_name = f"qty_{key}"
+
+        try:
+            quantity = int(request.form.get(field_name, 0))
+        except (TypeError, ValueError):
+            quantity = 0
+
+        if quantity <= 0:
+            cart_data.pop(key, None)
+        else:
+            cart_data[key] = min(20, quantity)
+
+    session["cart"] = cart_data
+    flash("Корзина обновлена.", "success")
+
+    return redirect(url_for("cart"))
 
 @app.post("/checkout")
 @login_required
