@@ -86,6 +86,12 @@ def init_db():
             )
         """)
 
+                con.execute("""
+            ALTER TABLE products
+            ADD COLUMN IF NOT EXISTS audience TEXT
+            NOT NULL DEFAULT 'Не выбрано'
+        """)
+
         con.execute("""
             CREATE TABLE IF NOT EXISTS product_variants (
                 id BIGSERIAL PRIMARY KEY,
