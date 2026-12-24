@@ -1094,6 +1094,52 @@ def update_order(order_id):
 
 # ---------------------------------------------------------------------
 # Error pages
+
+@app.route("/admin/orders")
+@admin_required
+def admin_orders():
+    with db() as con:
+        orders = con.execute(
+            """
+            SELECT *
+            FROM orders
+            ORDER BY id DESC
+            """
+        ).fetchall()
+
+        new_orders_count = con.execute(
+            """
+            SELECT COUNT(*) AS count
+            FROM orders
+            WHERE status = 'Новый'
+            """
+        ).fetchone()["count"]
+
+    return render_template(
+        "admin_orders.html",
+        orders=orders,
+        new_orders_count=new_orders_count,
+    )
+
+
+@app.route("/admin/orders/check")
+@admin_required
+def check_new_orders():
+    with db() as con:
+        latest = con.execute(
+            """
+            SELECT id, customer_name, total
+            FROM orders
+            WHERE status = 'Новый'
+            ORDER BY id DESC
+            LIMIT 1
+            """
+        ).fetchone()
+
+    return jsonify({
+        "latest": latest,
+    })
+
 # ---------------------------------------------------------------------
 
 @app.errorhandler(403)
