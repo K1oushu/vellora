@@ -73,14 +73,19 @@
         <p>Управляй ассортиментом, ценами, акциями и заказами.</p>
     </div>
 
-    <div class="admin-actions">
-        <a class="btn btn-outline" href="{{ url_for('admin_settings') }}">
-            Настройки сайта
-        </a>
-        <a class="btn btn-dark" href="{{ url_for('edit_product') }}">
-            ＋ Добавить товар
-        </a>
-    </div>
+   <div class="admin-actions">
+    <a class="btn btn-outline" href="{{ url_for('admin_settings') }}">
+        Настройки сайта
+    </a>
+
+    <a class="btn btn-outline" href="{{ url_for('admin_orders') }}">
+        Все заказы
+    </a>
+
+    <a class="btn btn-dark" href="{{ url_for('edit_product') }}">
+        ＋ Добавить товар
+    </a>
+</div>
 </section>
 
 <section class="stats">
