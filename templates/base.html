@@ -28,8 +28,19 @@
     <a class="brand" href="{{ url_for('index') }}"><img class="brand-logo" src="{{ url_for('static', filename='img/vellora-logo.webp') }}" alt="VELLORA Luxury Perfumes"><span class="brand-name">{{ site_name }}<small>LUXURY PERFUMES</small></span></a>
     <nav class="nav"><a href="{{ url_for('catalog') }}">Каталог</a><a href="{{ url_for('catalog', category='Парфюмерия') }}">Парфюмерия</a><a href="{{ url_for('catalog', category='Наборы') }}">Подарочные наборы</a><a href="{{ url_for('index') }}#about">О нас</a></nav>
     <div class="header-actions">
-    <a href="{{ url_for('cart') }}" aria-label="Корзина" class="icon-link">
-    Корзина <span class="cart-dot">{{ session.get('cart', {})|length }}</span>
+    <a href="{{ url_for('cart') }}"
+   aria-label="Корзина"
+   class="icon-link cart-bag-link">
+
+    <span class="cart-bag">
+        <span class="bag-handles"></span>
+        <span class="bag-front">
+            <img src="{{ url_for('static', filename='img/vellora-logo.webp') }}"
+                 alt="VELLORA">
+        </span>
+    </span>
+
+    <span class="cart-dot">{{ session.get('cart', {})|length }}</span>
 </a>
 
     <span class="cart-bag">
