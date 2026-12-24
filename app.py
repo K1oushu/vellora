@@ -839,31 +839,25 @@ def edit_product(product_id=None):
 
             volumes = request.form.getlist("variant_volume")
             prices = request.form.getlist("variant_price")
-
             new_variants = []
 
             for volume, variant_price in zip(volumes, prices):
                 volume = volume.strip()
-
                 if not volume:
                     continue
 
                 variant_price = float(variant_price)
-
                 if variant_price < 0:
                     raise ValueError
 
                 new_variants.append((volume, variant_price))
 
-            # Совместимость со старой формой.
             if not new_variants:
                 old_price = max(
                     0,
                     float(request.form.get("price", 0) or 0),
                 )
-                new_variants = [
-                    ("Объём не указан", old_price)
-                ]
+                new_variants = [("Объём не указан", old_price)]
 
             if len({v[0] for v in new_variants}) != len(new_variants):
                 raise ValueError
@@ -959,9 +953,8 @@ def edit_product(product_id=None):
         variants=variants,
         categories=CATEGORIES,
     )
-    
-@app.post("/admin/product/<int:product_id>/delete")
-@admin_required
+
+
 def delete_product(product_id):
     with db() as con:
         con.execute(
