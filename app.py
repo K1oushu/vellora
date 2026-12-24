@@ -87,6 +87,30 @@ def init_db():
         """)
 
         con.execute("""
+            CREATE TABLE IF NOT EXISTS product_variants (
+                id BIGSERIAL PRIMARY KEY,
+                product_id BIGINT NOT NULL
+                    REFERENCES products(id) ON DELETE CASCADE,
+                volume TEXT NOT NULL,
+                price DOUBLE PRECISION NOT NULL DEFAULT 0,
+                active INTEGER NOT NULL DEFAULT 1,
+                UNIQUE (product_id, volume)
+            )
+        """)
+
+        # Сохраняем совместимость с уже существующими товарами.
+        con.execute("""
+            INSERT INTO product_variants (product_id, volume, price)
+            SELECT p.id, 'Объём не указан', p.price
+            FROM products p
+            WHERE NOT EXISTS (
+                SELECT 1
+                FROM product_variants v
+                WHERE v.product_id = p.id
+            )
+        """)
+        
+        con.execute("""
             CREATE TABLE IF NOT EXISTS settings (
                 key TEXT PRIMARY KEY,
                 value TEXT NOT NULL
