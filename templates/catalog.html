@@ -1,3 +1,115 @@
-{% extends "base.html" %}{% block title %}Каталог — VELLORA{% endblock %}{% block content %}
-<section class="page-hero"><div class="eyebrow">THE VELLORA COLLECTION</div><h1>Каталог <em>ароматов</em></h1><p>Выбирай настроение. Остальное сделает аромат.</p></section>
-<div class="catalog-layout"><aside class="filters"><b>Категории</b>{% for c in categories %}<a class="{% if c==selected_category %}active{% endif %}" href="{{ url_for('catalog', category=c) }}">{{ c }}</a>{% endfor %}</aside><section class="catalog-main"><form class="catalog-tools" method="get"><input type="hidden" name="category" value="{{ selected_category }}"><input name="q" value="{{ q }}" placeholder="Найти аромат или бренд…"><select name="sort"><option value="popular" {% if sort=='popular' %}selected{% endif %}>Сначала популярные</option><option value="price_up" {% if sort=='price_up' %}selected{% endif %}>Сначала дешевле</option><option value="price_down" {% if sort=='price_down' %}selected{% endif %}>Сначала дороже</option></select><button class="btn btn-dark">Показать</button></form><div class="catalog-title"><span>{{ selected_category }}</span><span>{{ products|length }} товаров</span></div><div class="product-grid">{% for p in products %}{% set product=p %}{% include "_product_card.html" %}{% else %}<p class="empty-state">По вашему запросу ничего не найдено. Попробуйте изменить фильтры.</p>{% endfor %}</div></section></div>{% endblock %}
+```html
+{% extends "base.html" %}
+{% block title %}Каталог — VELLORA{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+    <div class="eyebrow">THE VELLORA COLLECTION</div>
+    <h1>Каталог <em>ароматов</em></h1>
+    <p>Выбирай настроение. Остальное сделает аромат.</p>
+</section>
+
+<div class="catalog-layout">
+
+    <aside class="filters">
+        <b>Тип товара</b>
+
+        {% for c in categories %}
+        <a class="{% if c == selected_category %}active{% endif %}"
+           href="{{ url_for('catalog', category=c, audience=selected_audience) }}">
+            {{ c }}
+        </a>
+        {% endfor %}
+
+        <div class="audience-filters">
+            <b>Для кого аромат</b>
+
+            {% for a in audiences %}
+            <a class="{% if a == selected_audience %}active{% endif %}"
+               href="{{ url_for('catalog', category=selected_category, audience=a) }}">
+                {{ a }}
+            </a>
+            {% endfor %}
+        </div>
+    </aside>
+
+    <section class="catalog-main">
+
+        <form class="catalog-tools" method="get">
+            <input type="hidden" name="category" value="{{ selected_category }}">
+            <input type="hidden" name="audience" value="{{ selected_audience }}">
+
+            <input name="q" value="{{ q }}"
+                   placeholder="Найти аромат или бренд…">
+
+            <select name="sort">
+                <option value="popular" {% if sort == 'popular' %}selected{% endif %}>
+                    Сначала популярные
+                </option>
+                <option value="price_up" {% if sort == 'price_up' %}selected{% endif %}>
+                    Сначала дешевле
+                </option>
+                <option value="price_down" {% if sort == 'price_down' %}selected{% endif %}>
+                    Сначала дороже
+                </option>
+            </select>
+
+            <button class="btn btn-dark">Показать</button>
+        </form>
+
+        <div class="catalog-title">
+            <span>
+                {{ selected_category }}
+                {% if selected_audience != 'Все' %}
+                    · {{ selected_audience }}
+                {% endif %}
+            </span>
+            <span>{{ products|length }} товаров</span>
+        </div>
+
+        <div class="product-grid">
+            {% for p in products %}
+                {% set product = p %}
+                {% include "_product_card.html" %}
+            {% else %}
+                <p class="empty-state">
+                    По вашему запросу ничего не найдено.
+                    Попробуйте изменить фильтры.
+                </p>
+            {% endfor %}
+        </div>
+
+    </section>
+</div>
+
+<style>
+.audience-filters {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #e8e1d7;
+}
+
+.audience-filters b {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.audience-filters a {
+    display: block;
+    padding: 10px 12px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    color: #71695f;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.audience-filters a:hover,
+.audience-filters a.active {
+    background: #f3eee6;
+    color: #987444;
+}
+</style>
+
+{% endblock %}
+```
