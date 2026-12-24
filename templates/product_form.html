@@ -1,1 +1,137 @@
-{% extends "base.html" %}{% block content %}<section class="form-page"><div class="eyebrow">PRODUCT MANAGEMENT</div><h1>{% if product %}Изменить <em>товар</em>{% else %}Новый <em>товар</em>{% endif %}</h1><form method="post" class="admin-form"><label>Название<input name="name" required value="{{ product.name if product else '' }}"></label><label>Бренд<input name="brand" value="{{ product.brand if product else '' }}"></label><label>Категория<select name="category">{% for c in categories if c!='Все товары' %}<option {% if product and product.category==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label><label>Цена, ₽<input type="number" name="price" min="0" step="1" required value="{{ product.price if product else 0 }}"></label><label>Скидка, %<input type="number" name="discount" min="0" max="90" value="{{ product.discount if product else 0 }}"></label><label>URL изображения<input name="image_url" value="{{ product.image_url if product else '' }}" placeholder="https://..."></label><label>Бейдж<input name="badge" value="{{ product.badge if product else '' }}" placeholder="НОВИНКА / ХИТ"></label><label class="wide">Описание<textarea name="description" rows="4">{{ product.description if product else '' }}</textarea></label><label class="check-label"><input type="checkbox" name="featured" {% if product and product.featured %}checked{% endif %}> Показывать в избранном</label><label class="check-label"><input type="checkbox" name="active" {% if not product or product.active %}checked{% endif %}> Товар активен</label><div class="wide form-actions"><button class="btn btn-dark">Сохранить товар ↗</button><a class="btn btn-outline" href="{{ url_for('admin') }}">Отмена</a></div></form></section>{% endblock %}
+
+{% extends "base.html" %}
+{% block content %}
+<section class="form-page">
+    <div class="eyebrow">PRODUCT MANAGEMENT</div>
+    <h1>
+        {% if product %}Изменить <em>товар</em>
+        {% else %}Новый <em>товар</em>{% endif %}
+    </h1>
+
+    <form method="post" class="admin-form">
+        <label>
+            Название
+            <input name="name" required value="{{ product.name if product else '' }}">
+        </label>
+
+        <label>
+            Бренд
+            <input name="brand" value="{{ product.brand if product else '' }}">
+        </label>
+
+        <label>
+            Категория
+            <select name="category">
+                {% for c in categories if c != 'Все товары' %}
+                <option {% if product and product.category == c %}selected{% endif %}>
+                    {{ c }}
+                </option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <div class="wide">
+            <h3>Объёмы и цены</h3>
+            <p>Укажи объём флакона и его стоимость.</p>
+
+            <div id="variant-list">
+                {% if variants %}
+                    {% for v in variants %}
+                    <div class="variant-row">
+                        <label>
+                            Объём
+                            <input name="variant_volume" value="{{ v.volume }}" placeholder="Например, 50 мл" required>
+                        </label>
+                        <label>
+                            Цена, ₽
+                            <input type="number" name="variant_price" min="0" step="1" value="{{ v.price }}" required>
+                        </label>
+                        <button type="button" class="btn btn-outline remove-variant" onclick="this.parentElement.remove()">Удалить</button>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="variant-row">
+                        <label>
+                            Объём
+                            <input name="variant_volume" value="30 мл" required>
+                        </label>
+                        <label>
+                            Цена, ₽
+                            <input type="number" name="variant_price" min="0" step="1" required placeholder="2500">
+                        </label>
+                        <button type="button" class="btn btn-outline remove-variant" onclick="this.parentElement.remove()">Удалить</button>
+                    </div>
+                {% endif %}
+            </div>
+
+            <button type="button" class="btn btn-outline" onclick="addVariant()">
+                + Добавить объём
+            </button>
+        </div>
+
+        <label>
+            Скидка, %
+            <input type="number" name="discount" min="0" max="90" value="{{ product.discount if product else 0 }}">
+        </label>
+
+        <label>
+            URL изображения
+            <input name="image_url" value="{{ product.image_url if product else '' }}" placeholder="https://...">
+        </label>
+
+        <label>
+            Бейдж
+            <input name="badge" value="{{ product.badge if product else '' }}" placeholder="НОВИНКА / ХИТ">
+        </label>
+
+        <label class="wide">
+            Описание
+            <textarea name="description" rows="4">{{ product.description if product else '' }}</textarea>
+        </label>
+
+        <label class="check-label">
+            <input type="checkbox" name="featured" {% if product and product.featured %}checked{% endif %}>
+            Показывать в избранном
+        </label>
+
+        <label class="check-label">
+            <input type="checkbox" name="active" {% if not product or product.active %}checked{% endif %}>
+            Товар активен
+        </label>
+
+        <div class="wide form-actions">
+            <button class="btn btn-dark">Сохранить товар ↗</button>
+            <a class="btn btn-outline" href="{{ url_for('admin') }}">Отмена</a>
+        </div>
+    </form>
+</section>
+
+<script>
+function addVariant() {
+    const list = document.getElementById("variant-list");
+
+    const row = document.createElement("div");
+    row.className = "variant-row";
+
+    row.innerHTML = `
+        <label>
+            Объём
+            <input name="variant_volume" placeholder="Например, 50 мл" required>
+        </label>
+        <label>
+            Цена, ₽
+            <input type="number" name="variant_price" min="0" step="1" placeholder="3800" required>
+        </label>
+        <button type="button" class="btn btn-outline remove-variant">
+            Удалить
+        </button>
+    `;
+
+    row.querySelector(".remove-variant").addEventListener("click", function() {
+        row.remove();
+    });
+
+    list.appendChild(row);
+}
+</script>
+{% endblock %}
