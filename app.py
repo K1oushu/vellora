@@ -446,10 +446,24 @@ def product_detail(product_id):
             (product_id,),
         ).fetchone()
 
+        variants = con.execute(
+            """
+            SELECT id, volume, price
+            FROM product_variants
+            WHERE product_id = %s AND active = 1
+            ORDER BY id
+            """,
+            (product_id,),
+        ).fetchall()
+
     if not product:
         abort(404)
 
-    return render_template("product.html", product=product)
+    return render_template(
+        "product.html",
+        product=product,
+        variants=variants,
+    )
 
 
 # ---------------------------------------------------------------------
