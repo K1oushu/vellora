@@ -7,12 +7,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  <style>:root{--accent:{{ accent_color }};}</style>
+  <style>
+    :root{--accent:{{ accent_color }};}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .brand-logo{display:block;width:58px;height:58px;object-fit:contain;flex:0 0 auto}
+    .brand-name{display:flex;flex-direction:column;line-height:1.05;letter-spacing:.16em}
+    .brand-name small{margin-top:6px;font-size:9px;letter-spacing:.28em}
+    .footer-brand .brand-logo{width:48px;height:48px}
+    @media(max-width:640px){
+      .brand-logo{width:46px;height:46px}
+      .brand-name{font-size:.92em}
+      .brand-name small{font-size:8px;letter-spacing:.2em}
+      .brand{gap:8px}
+    }
+  </style>
 </head>
 <body>
   {% if announcement %}<div class="announcement">{{ announcement }}</div>{% endif %}
   <header class="header">
-    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">V</span><span>{{ site_name }}<small>SCENT ATELIER</small></span></a>
+    <a class="brand" href="{{ url_for('index') }}"><img class="brand-logo" src="{{ url_for('static', filename='img/vellora-logo.webp') }}" alt="VELLORA Luxury Perfumes"><span class="brand-name">{{ site_name }}<small>LUXURY PERFUMES</small></span></a>
     <nav class="nav"><a href="{{ url_for('catalog') }}">Каталог</a><a href="{{ url_for('catalog', category='Парфюмерия') }}">Парфюмерия</a><a href="{{ url_for('catalog', category='Наборы') }}">Подарочные наборы</a><a href="{{ url_for('index') }}#about">О нас</a></nav>
     <div class="header-actions">
       <a href="{{ url_for('cart') }}" aria-label="Корзина" class="icon-link">Корзина <span class="cart-dot">{{ session.get('cart', {})|length }}</span></a>
@@ -26,5 +39,5 @@
     {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
     {% block content %}{% endblock %}
   </main>
-  <footer class="footer"><div><a class="brand footer-brand" href="{{ url_for('index') }}"><span class="brand-mark">V</span><span>VELLORA<small>SCENT ATELIER</small></span></a><p>Ароматы, в которых хочется остаться.</p></div><div><b>Покупателям</b><a href="{{ url_for('catalog') }}">Каталог</a><a href="{{ url_for('cart') }}">Корзина</a><a href="{{ url_for('register') }}">Клуб Vellora</a></div><div><b>Информация</b><a href="{{ url_for('index') }}#about">О бренде</a><span>Доставка и оплата — настройте перед запуском</span><span>Политика конфиденциальности — добавьте свой документ</span></div><div class="footer-note">© 2026 VELLORA<br>SCENT IS A SIGNATURE.</div></footer>
+  <footer class="footer"><div><a class="brand footer-brand" href="{{ url_for('index') }}"><img class="brand-logo" src="{{ url_for('static', filename='img/vellora-logo.webp') }}" alt="VELLORA Luxury Perfumes"><span class="brand-name">VELLORA<small>LUXURY PERFUMES</small></span></a><p>Ароматы, в которых хочется остаться.</p></div><div><b>Покупателям</b><a href="{{ url_for('catalog') }}">Каталог</a><a href="{{ url_for('cart') }}">Корзина</a><a href="{{ url_for('register') }}">Клуб Vellora</a></div><div><b>Информация</b><a href="{{ url_for('index') }}#about">О бренде</a><span>Доставка и оплата — настройте перед запуском</span><span>Политика конфиденциальности — добавьте свой документ</span></div><div class="footer-note">© 2026 VELLORA<br>SCENT IS A SIGNATURE.</div></footer>
 </body></html>
