@@ -566,9 +566,6 @@ def update_cart():
 
 @app.post("/checkout")
 @login_required
-
-@app.post("/checkout")
-@login_required
 def checkout():
     items, subtotal = cart_details()
 
