@@ -489,27 +489,37 @@ def product_detail(product_id):
 
 @app.post("/cart/add/<int:product_id>")
 def add_to_cart(product_id):
-    with db() as con:
-        product = con.execute(
-            """
-            SELECT id FROM products
-            WHERE id = %s AND active = 1
-            """,
-            (product_id,),
-        ).fetchone()
-
-    if not product:
-        abort(404)
+    variant_id = request.form.get("variant_id")
 
     try:
+        variant_id = int(variant_id)
         requested_qty = int(request.form.get("qty", 1))
     except (TypeError, ValueError):
-        requested_qty = 1
+        flash("Выберите объём товара.", "error")
+        return redirect(url_for("product_detail", product_id=product_id))
 
     requested_qty = max(1, min(20, requested_qty))
 
+    with db() as con:
+        variant = con.execute(
+            """
+            SELECT v.id
+            FROM product_variants v
+            JOIN products p ON p.id = v.product_id
+            WHERE v.id = %s
+              AND v.product_id = %s
+              AND v.active = 1
+              AND p.active = 1
+            """,
+            (variant_id, product_id),
+        ).fetchone()
+
+    if not variant:
+        flash("Выбранный объём недоступен.", "error")
+        return redirect(url_for("product_detail", product_id=product_id))
+
     cart_data = get_cart()
-    key = str(product_id)
+    key = f"v_{variant_id}"
 
     try:
         current_qty = int(cart_data.get(key, 0))
@@ -520,45 +530,6 @@ def add_to_cart(product_id):
     session["cart"] = cart_data
 
     flash("Добавили в корзину.", "success")
-    return redirect(request.referrer or url_for("catalog"))
-
-
-@app.route("/cart")
-def cart():
-    items, subtotal = cart_details()
-
-    customer_discount = (
-        float(setting("member_discount", "5"))
-        if session.get("user_id") else 0
-    )
-    total = subtotal * (1 - customer_discount / 100)
-
-    return render_template(
-        "cart.html",
-        items=items,
-        subtotal=subtotal,
-        customer_discount=customer_discount,
-        total=total,
-    )
-
-
-@app.post("/cart/update")
-def update_cart():
-    cart_data = get_cart()
-
-    for key in list(cart_data.keys()):
-        try:
-            quantity = int(
-                request.form.get(f"qty_{key}", cart_data[key])
-            )
-            if quantity <= 0:
-                cart_data.pop(key, None)
-            else:
-                cart_data[key] = min(20, quantity)
-        except (TypeError, ValueError):
-            continue
-
-    session["cart"] = cart_data
     return redirect(url_for("cart"))
 
 
