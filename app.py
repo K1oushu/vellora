@@ -1004,6 +1004,26 @@ def delete_product(product_id):
     return redirect(url_for("admin"))
 
 
+@app.post("/admin/product/<int:product_id>/toggle")
+@admin_required
+def toggle_product(product_id):
+    field = request.form.get("field")
+    value = request.form.get("value")
+
+    if field not in ("featured", "active") or value not in ("0", "1"):
+        flash("Некорректные настройки товара.", "error")
+        return redirect(url_for("admin"))
+
+    with db() as con:
+        con.execute(
+            f"UPDATE products SET {field} = %s WHERE id = %s",
+            (int(value), product_id),
+        )
+
+    flash("Настройки товара обновлены.", "success")
+    return redirect(url_for("admin"))
+
+
 @app.route("/admin/settings", methods=["GET", "POST"])
 @admin_required
 def admin_settings():
