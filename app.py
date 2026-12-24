@@ -955,6 +955,27 @@ def edit_product(product_id=None):
     )
 
 
+@app.post("/admin/product/<int:product_id>/toggle")
+@admin_required
+def toggle_product(product_id):
+    field = request.form.get("field")
+    value = request.form.get("value")
+
+    if field not in ("featured", "active"):
+        abort(400)
+
+    new_value = 1 if value == "1" else 0
+
+    with db() as con:
+        con.execute(
+            f"UPDATE products SET {field} = %s WHERE id = %s",
+            (new_value, product_id),
+        )
+
+    flash("Настройки товара обновлены.", "success")
+    return redirect(url_for("admin"))
+
+
 def delete_product(product_id):
     with db() as con:
         con.execute(
