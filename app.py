@@ -6,7 +6,8 @@ from functools import wraps
 
 from flask import (
     Flask, render_template, request, redirect, url_for,
-    session, flash, abort
+    session, flash, abort, jsonify
+)
 )
 from werkzeug.security import generate_password_hash, check_password_hash
 
