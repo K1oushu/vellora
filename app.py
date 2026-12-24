@@ -1244,6 +1244,12 @@ def save_push_subscription():
 
     return jsonify({"success": True})
 
+@app.route("/sw.js")
+def service_worker():
+    response = app.send_static_file("sw.js")
+    response.headers["Service-Worker-Allowed"] = "/"
+    return response
+
 # ---------------------------------------------------------------------
 
 @app.errorhandler(403)
