@@ -86,7 +86,7 @@ def init_db():
             )
         """)
 
-                con.execute("""
+        con.execute("""
             ALTER TABLE products
             ADD COLUMN IF NOT EXISTS audience TEXT
             NOT NULL DEFAULT 'Не выбрано'
