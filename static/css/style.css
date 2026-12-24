@@ -236,4 +236,45 @@ button, .btn, a { touch-action: manipulation; }
         transition: none !important;
     }
 }
+/* Кнопка «Выбрать настроение» */
+.hero-buttons .underlink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 14px 25px;
+
+    color: #49382a;
+    background: #f1e8db;
+    border: 1px solid #b99a70;
+    border-radius: 2px;
+
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-decoration: none;
+
+    transition: all .35s ease;
+}
+
+.hero-buttons .underlink:hover {
+    color: #fffaf1;
+    background: linear-gradient(135deg, #806448, #30251d);
+    border-color: #d3b17e;
+    box-shadow: 0 7px 20px #29201925;
+    transform: translateY(-2px);
+}
+
+.hero-buttons .underlink:active {
+    transform: scale(.97);
+}
+
+@media (max-width: 700px) {
+    .hero-buttons .underlink {
+        min-height: 46px;
+        padding: 13px 19px;
+        font-size: 13px;
+    }
+}
 
