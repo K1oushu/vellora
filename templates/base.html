@@ -1,122 +1,357 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f7f5f1"><meta name="color-scheme" content="light">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5f1">
+  <meta name="color-scheme" content="light">
+
   <title>{% block title %}{{ site_name }} — парфюмерия{% endblock %}</title>
   <meta name="description" content="Vellora — пространство ароматов и красивых деталей.">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
   <style>
-    :root{--accent:{{ accent_color }};}
-    .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-    .brand-logo{display:block;width:58px;height:58px;object-fit:contain;flex:0 0 auto}
-    .brand-name{display:flex;flex-direction:column;line-height:1.05;letter-spacing:.16em}
-    .brand-name small{margin-top:6px;font-size:9px;letter-spacing:.28em}
-    .footer-brand .brand-logo{width:48px;height:48px}
-    @media(max-width:640px){
-      .brand-logo{width:46px;height:46px}
-      .brand-name{font-size:.92em}
-      .brand-name small{font-size:8px;letter-spacing:.2em}
-      .brand{gap:8px}
+    :root {
+      --accent: {{ accent_color }};
     }
- .cart-bag-link {
-    display: inline-flex;
-    position: relative;
-    align-items: center;
-    justify-content: center;
-    width: 58px;
-    height: 62px;
-}
 
-.cart-bag {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 42px;
-    margin-top: 12px;
-    border: 1px solid #b9955e;
-    border-radius: 3px 3px 5px 5px;
-    background: linear-gradient(110deg, #211812, #493322, #211812);
-    box-shadow: 3px 5px 8px #24180f35;
-}
+    /* Логотип сайта */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
 
-.bag-handles {
-    position: absolute;
-    top: -15px;
-    width: 18px;
-    height: 16px;
-    border: 2px solid #b9955e;
-    border-bottom: 0;
-    border-radius: 12px 12px 0 0;
-}
+    .brand-logo {
+      display: block;
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
 
-.bag-front {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 24px;
-}
+    .brand-name {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+      letter-spacing: .16em;
+    }
 
-.bag-front img {
-    display: block;
-    width: 25px !important;
-    height: 20px !important;
-    max-width: 25px !important;
-    max-height: 20px !important;
-    object-fit: contain;
-}
+    .brand-name small {
+      margin-top: 6px;
+      font-size: 9px;
+      letter-spacing: .28em;
+    }
 
-.cart-bag-link .cart-dot {
-    position: absolute;
-    top: 0;
-    right: 0;
-}
+    .footer-brand .brand-logo {
+      width: 48px;
+      height: 48px;
+    }
+
+    /* Фирменный пакетик VELLORA */
+    .cart-bag-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 65px;
+      flex: 0 0 58px;
+      text-decoration: none;
+      font-size: 0;
+      perspective: 300px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cart-bag {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 37px;
+      height: 41px;
+      margin-top: 12px;
+      border: 1px solid #b9955e;
+      border-radius: 2px 2px 5px 5px;
+      background: linear-gradient(
+        110deg,
+        #211812 0%,
+        #493322 35%,
+        #302219 75%,
+        #1b1511 100%
+      );
+      box-shadow:
+        3px 5px 8px #24180f35,
+        inset 2px 0 4px #ffffff18,
+        inset -3px 0 5px #00000035;
+      transform: rotateY(-7deg);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    /* Золотые ручки */
+    .bag-handles {
+      position: absolute;
+      top: -15px;
+      left: 9px;
+      width: 17px;
+      height: 16px;
+      border: 2px solid #c5a16b;
+      border-bottom: 0;
+      border-radius: 12px 12px 0 0;
+    }
+
+    /* Небольшой логотип на пакетике */
+    .bag-front {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 23px;
+      overflow: hidden;
+    }
+
+    .bag-front img {
+      display: block;
+      width: 25px !important;
+      height: 20px !important;
+      max-width: 25px !important;
+      max-height: 20px !important;
+      object-fit: contain;
+    }
+
+    /* Счётчик товаров */
+    .cart-bag-link .cart-dot {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 4px;
+      border: 1px solid #e3c797;
+      border-radius: 50%;
+      color: #fffaf1;
+      background: linear-gradient(135deg, #b18b55, #76532e);
+      box-shadow: 0 2px 5px #0002;
+      font-family: var(--sans);
+      font-size: 10px;
+      line-height: 1;
+    }
+
+    /* Наведение */
+    .cart-bag-link:hover .cart-bag {
+      transform: translateY(-5px) rotateY(0deg) rotateZ(-3deg);
+      box-shadow: 0 9px 20px #a77c4650;
+    }
+
+    /* Нажатие */
+    .cart-bag-link.is-opening .cart-bag {
+      animation: vellora-bag-open .5s ease;
+    }
+
+    @keyframes vellora-bag-open {
+      0% {
+        transform: scale(1) rotate(0);
+        box-shadow: 3px 5px 8px #24180f35;
+      }
+      35% {
+        transform: scale(1.16) rotate(-6deg) translateY(-5px);
+        box-shadow: 0 0 18px #c5a16b99;
+      }
+      65% {
+        transform: scale(1.12) rotate(5deg) translateY(-3px);
+      }
+      100% {
+        transform: scale(1) rotate(0);
+      }
+    }
+
+    @media(max-width: 640px) {
+      .brand-logo {
+        width: 46px;
+        height: 46px;
+      }
+
+      .brand-name {
+        font-size: .92em;
+      }
+
+      .brand-name small {
+        font-size: 8px;
+        letter-spacing: .2em;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      .cart-bag,
+      .cart-bag-link.is-opening .cart-bag {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
+
 <body>
-  {% if announcement %}<div class="announcement">{{ announcement }}</div>{% endif %}
+
+  {% if announcement %}
+    <div class="announcement">{{ announcement }}</div>
+  {% endif %}
+
   <header class="header">
-    <a class="brand" href="{{ url_for('index') }}"><img class="brand-logo" src="{{ url_for('static', filename='img/vellora-logo.webp') }}" alt="VELLORA Luxury Perfumes"><span class="brand-name">{{ site_name }}<small>LUXURY PERFUMES</small></span></a>
-    <nav class="nav"><a href="{{ url_for('catalog') }}">Каталог</a><a href="{{ url_for('catalog', category='Парфюмерия') }}">Парфюмерия</a><a href="{{ url_for('catalog', category='Наборы') }}">Подарочные наборы</a><a href="{{ url_for('index') }}#about">О нас</a></nav>
+
+    <a class="brand" href="{{ url_for('index') }}">
+      <img
+        class="brand-logo"
+        src="{{ url_for('static', filename='img/vellora-logo.webp') }}"
+        alt="VELLORA Luxury Perfumes"
+      >
+      <span class="brand-name">
+        {{ site_name }}
+        <small>LUXURY PERFUMES</small>
+      </span>
+    </a>
+
+    <nav class="nav">
+      <a href="{{ url_for('catalog') }}">Каталог</a>
+      <a href="{{ url_for('catalog', category='Парфюмерия') }}">Парфюмерия</a>
+      <a href="{{ url_for('catalog', category='Наборы') }}">Подарочные наборы</a>
+      <a href="{{ url_for('index') }}#about">О нас</a>
+    </nav>
+
     <div class="header-actions">
-    <a href="{{ url_for('cart') }}"
-   aria-label="Корзина"
-   class="icon-link cart-bag-link">
 
-    <span class="cart-bag">
-        <span class="bag-handles"></span>
-        <span class="bag-front">
-            <img src="{{ url_for('static', filename='img/vellora-logo.webp') }}"
-                 alt="VELLORA">
+      <!-- Единственная ссылка на корзину -->
+      <a
+        href="{{ url_for('cart') }}"
+        aria-label="Корзина"
+        class="icon-link cart-bag-link"
+      >
+        <span class="cart-bag">
+          <span class="bag-handles"></span>
+          <span class="bag-front">
+            <img
+              src="{{ url_for('static', filename='img/vellora-logo.webp') }}"
+              alt="VELLORA"
+            >
+          </span>
         </span>
-    </span>
 
-    <span class="cart-dot">{{ session.get('cart', {})|length }}</span>
-</a>
-
-    <span class="cart-bag">
-        <span class="bag-handles"></span>
-        <span class="bag-front">V</span>
-            <img src="{{ url_for('static', filename='img/vellora-logo.webp') }}"
-                 alt="VELLORA">
+        <span class="cart-dot">
+          {{ session.get('cart', {})|length }}
         </span>
-    </span>
+      </a>
 
-    <span class="cart-dot">{{ session.get('cart', {})|length }}</span>
-</a>
       {% if current_user %}
-        {% if current_user.role == 'admin' %}<a href="{{ url_for('admin') }}" class="account-link">Админ</a>{% else %}<a href="{{ url_for('account') }}" class="account-link">Кабинет</a>{% endif %}
-        <form action="{{ url_for('logout') }}" method="post"><button class="text-button">Выйти</button></form>
-      {% else %}<a href="{{ url_for('login') }}" class="account-link">Войти</a>{% endif %}
+
+        {% if current_user.role == 'admin' %}
+          <a href="{{ url_for('admin') }}" class="account-link">Админ</a>
+        {% else %}
+          <a href="{{ url_for('account') }}" class="account-link">Кабинет</a>
+        {% endif %}
+
+        <form action="{{ url_for('logout') }}" method="post">
+          <button class="text-button">Выйти</button>
+        </form>
+
+      {% else %}
+        <a href="{{ url_for('login') }}" class="account-link">Войти</a>
+      {% endif %}
+
     </div>
   </header>
+
   <main>
-    {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
     {% block content %}{% endblock %}
   </main>
-  <footer class="footer"><div><a class="brand footer-brand" href="{{ url_for('index') }}"><img class="brand-logo" src="{{ url_for('static', filename='img/vellora-logo.webp') }}" alt="VELLORA Luxury Perfumes"><span class="brand-name">VELLORA<small>LUXURY PERFUMES</small></span></a><p>Ароматы, в которых хочется остаться.</p></div><div><b>Покупателям</b><a href="{{ url_for('catalog') }}">Каталог</a><a href="{{ url_for('cart') }}">Корзина</a><a href="{{ url_for('register') }}">Клуб Vellora</a></div><div><b>Информация</b><a href="{{ url_for('index') }}#about">О бренде</a><span>Доставка и оплата — настройте перед запуском</span><span>Политика конфиденциальности — добавьте свой документ</span></div><div class="footer-note">© 2026 VELLORA<br>SCENT IS A SIGNATURE.</div></footer>
-</body></html>
+
+  <footer class="footer">
+
+    <div>
+      <a class="brand footer-brand" href="{{ url_for('index') }}">
+        <img
+          class="brand-logo"
+          src="{{ url_for('static', filename='img/vellora-logo.webp') }}"
+          alt="VELLORA Luxury Perfumes"
+        >
+        <span class="brand-name">
+          VELLORA
+          <small>LUXURY PERFUMES</small>
+        </span>
+      </a>
+      <p>Ароматы, в которых хочется остаться.</p>
+    </div>
+
+    <div>
+      <b>Покупателям</b>
+      <a href="{{ url_for('catalog') }}">Каталог</a>
+      <a href="{{ url_for('cart') }}">Корзина</a>
+      <a href="{{ url_for('register') }}">Клуб Vellora</a>
+    </div>
+
+    <div>
+      <b>Информация</b>
+      <a href="{{ url_for('index') }}#about">О бренде</a>
+      <span>Доставка и оплата — настройте перед запуском</span>
+      <span>Политика конфиденциальности — добавьте свой документ</span>
+    </div>
+
+    <div class="footer-note">
+      © 2026 VELLORA<br>
+      SCENT IS A SIGNATURE.
+    </div>
+
+  </footer>
+
+  <script>
+    document.querySelectorAll('.cart-bag-link').forEach(function(bag) {
+      bag.addEventListener('click', function(event) {
+
+        if (
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          return;
+        }
+
+        event.preventDefault();
+
+        if (bag.classList.contains('is-opening')) {
+          return;
+        }
+
+        bag.classList.add('is-opening');
+
+        setTimeout(function() {
+          window.location.href = bag.href;
+        }, 500);
+
+      });
+    });
+  </script>
+
+</body>
+</html>
