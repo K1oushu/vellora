@@ -419,8 +419,14 @@ def index():
 @app.route("/catalog")
 def catalog():
     category = request.args.get("category", "Все товары")
+    audience = request.args.get("audience", "Все")
     query = request.args.get("q", "").strip()
     sort = request.args.get("sort", "popular")
+
+    audiences = ["Все", "Для него", "Для неё", "Унисекс"]
+
+    if audience not in audiences:
+        audience = "Все"
 
     sql = "SELECT * FROM products WHERE active = 1"
     args = []
@@ -428,6 +434,10 @@ def catalog():
     if category and category != "Все товары":
         sql += " AND category = %s"
         args.append(category)
+
+    if audience != "Все":
+        sql += " AND audience = %s"
+        args.append(audience)
 
     if query:
         sql += """
@@ -452,11 +462,13 @@ def catalog():
     return render_template(
         "catalog.html",
         products=products,
+        categories=CATEGORIES,
         selected_category=category,
+        audiences=audiences,
+        selected_audience=audience,
         q=query,
         sort=sort,
     )
-
 
 @app.route("/product/<int:product_id>")
 def product_detail(product_id):
