@@ -727,22 +727,15 @@ def checkout():
                 summary,
             ),
         ).fetchone()
-            (
-                user["id"],
-                user["name"],
-                user["email"],
-                total,
-                summary,
-            ),
-        )
 
     session["cart"] = {}
-        send_push_notification(
+
+    send_push_notification(
         order["id"],
         user["name"],
         total,
     )
-
+    
     flash(
         "Заказ оформлен в демо-режиме. "
         "Подключите платёжную систему и доставку перед запуском продаж.",
