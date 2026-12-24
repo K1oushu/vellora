@@ -1,1 +1,187 @@
-{% extends "base.html" %}{% block content %}<section class="admin-top"><div><div class="eyebrow">VELLORA CONTROL ROOM</div><h1>Панель <em>управления</em></h1><p>Управляй ассортиментом, ценами, акциями и заказами.</p></div><div class="admin-actions"><a class="btn btn-outline" href="{{ url_for('admin_settings') }}">Настройки сайта</a><a class="btn btn-dark" href="{{ url_for('edit_product') }}">＋ Добавить товар</a></div></section><section class="stats"><div><span>Товары</span><b>{{ products|length }}</b></div><div><span>Клиенты</span><b>{{ customers }}</b></div><div><span>Последние заказы</span><b>{{ orders|length }}</b></div></section><section class="admin-section"><div class="section-heading"><h2>Каталог товаров</h2><span>Редактирование ассортимента</span></div><div class="admin-table"><div class="admin-row admin-head"><span>Товар</span><span>Цена</span><span>Скидка</span><span>Статус</span><span>Действия</span></div>{% for p in products %}<div class="admin-row"><span><b>{{ p.name }}</b><small>{{ p.brand }} · {{ p.category }}</small></span><span>{{ '%.0f'|format(p.price) }} ₽</span><span>{{ p.discount|int }}%</span><span>{{ 'Активен' if p.active else 'Скрыт' }}</span><span><a href="{{ url_for('edit_product', product_id=p.id) }}">Изменить ↗</a><form method="post" action="{{ url_for('delete_product', product_id=p.id) }}" onsubmit="return confirm('Удалить товар?')"><button class="danger-link">Удалить</button></form></span></div>{% endfor %}</div></section><section class="admin-section"><div class="section-heading"><h2>Заказы</h2><span>Последние 30 заказов</span></div>{% for o in orders %}<div class="order-row"><div><b>№{{ o.id }} · {{ o.customer_name }}</b><span>{{ o.email }} · {{ o.items }}</span></div><div class="order-right"><b>{{ '%.0f'|format(o.total) }} ₽</b><form method="post" action="{{ url_for('update_order', order_id=o.id) }}"><select name="status" onchange="this.form.submit()">{% for s in ['Новый','В обработке','Отправлен','Завершён','Отменён'] %}<option {% if s==o.status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></form></div></div>{% else %}<p>Заказов пока нет.</p>{% endfor %}</section>{% endblock %}
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.admin-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 9px;
+}
+
+.toggle-form {
+    margin: 0;
+}
+
+.toggle-button {
+    border: 1px solid #ded8ce;
+    border-radius: 20px;
+    background: #fff;
+    color: #756b5e;
+    padding: 7px 11px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.toggle-button.is-on {
+    background: #faf6ef;
+    border-color: #b18a50;
+    color: #876633;
+}
+
+.toggle-button:hover {
+    border-color: #b18a50;
+}
+
+.admin-product-info {
+    min-width: 0;
+}
+
+@media (max-width: 700px) {
+    .admin-toggles {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .toggle-button {
+        min-height: 36px;
+    }
+}
+</style>
+
+<section class="admin-top">
+    <div>
+        <div class="eyebrow">VELLORA CONTROL ROOM</div>
+        <h1>Панель <em>управления</em></h1>
+        <p>Управляй ассортиментом, ценами, акциями и заказами.</p>
+    </div>
+
+    <div class="admin-actions">
+        <a class="btn btn-outline" href="{{ url_for('admin_settings') }}">
+            Настройки сайта
+        </a>
+        <a class="btn btn-dark" href="{{ url_for('edit_product') }}">
+            ＋ Добавить товар
+        </a>
+    </div>
+</section>
+
+<section class="stats">
+    <div><span>Товары</span><b>{{ products|length }}</b></div>
+    <div><span>Клиенты</span><b>{{ customers }}</b></div>
+    <div><span>Последние заказы</span><b>{{ orders|length }}</b></div>
+</section>
+
+<section class="admin-section">
+    <div class="section-heading">
+        <h2>Каталог товаров</h2>
+        <span>Редактирование ассортимента</span>
+    </div>
+
+    <div class="admin-table">
+        <div class="admin-row admin-head">
+            <span>Товар</span>
+            <span>Цена</span>
+            <span>Скидка</span>
+            <span>Статус и настройки</span>
+            <span>Действия</span>
+        </div>
+
+        {% for p in products %}
+        <div class="admin-row">
+
+            <span class="admin-product-info">
+                <b>{{ p.name }}</b>
+                <small>{{ p.brand }} · {{ p.category }}</small>
+            </span>
+
+            <span>{{ '%.0f'|format(p.price) }} ₽</span>
+
+            <span>{{ p.discount|int }}%</span>
+
+            <span>
+                <div class="admin-toggles">
+
+                    <form class="toggle-form"
+                          method="post"
+                          action="{{ url_for('toggle_product', product_id=p.id) }}">
+                        <input type="hidden" name="field" value="featured">
+                        <input type="hidden" name="value"
+                               value="{{ 0 if p.featured else 1 }}">
+                        <button class="toggle-button {{ 'is-on' if p.featured else '' }}"
+                                type="submit">
+                            {{ '✓ В избранном' if p.featured else '☆ В избранное' }}
+                        </button>
+                    </form>
+
+                    <form class="toggle-form"
+                          method="post"
+                          action="{{ url_for('toggle_product', product_id=p.id) }}">
+                        <input type="hidden" name="field" value="active">
+                        <input type="hidden" name="value"
+                               value="{{ 0 if p.active else 1 }}">
+                        <button class="toggle-button {{ 'is-on' if p.active else '' }}"
+                                type="submit">
+                            {{ '✓ Активен' if p.active else '○ Скрыт' }}
+                        </button>
+                    </form>
+
+                </div>
+            </span>
+
+            <span>
+                <a href="{{ url_for('edit_product', product_id=p.id) }}">
+                    Изменить ↗
+                </a>
+
+                <form method="post"
+                      action="{{ url_for('delete_product', product_id=p.id) }}"
+                      onsubmit="return confirm('Удалить товар?')">
+                    <button class="danger-link" type="submit">
+                        Удалить
+                    </button>
+                </form>
+            </span>
+
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="admin-section">
+    <div class="section-heading">
+        <h2>Заказы</h2>
+        <span>Последние 30 заказов</span>
+    </div>
+
+    {% for o in orders %}
+    <div class="order-row">
+        <div>
+            <b>№{{ o.id }} · {{ o.customer_name }}</b>
+            <span>{{ o.email }} · {{ o.items }}</span>
+        </div>
+
+        <div class="order-right">
+            <b>{{ '%.0f'|format(o.total) }} ₽</b>
+
+            <form method="post"
+                  action="{{ url_for('update_order', order_id=o.id) }}">
+                <select name="status" onchange="this.form.submit()">
+                    {% for s in ['Новый','В обработке','Отправлен','Завершён','Отменён'] %}
+                    <option {% if s == o.status %}selected{% endif %}>
+                        {{ s }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <p>Заказов пока нет.</p>
+    {% endfor %}
+</section>
+
+{% endblock %}
