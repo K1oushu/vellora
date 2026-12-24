@@ -277,7 +277,3 @@ button, .btn, a { touch-action: manipulation; }
         font-size: 13px;
     }
 }
-.bag-front img {
-    display: none !important;
-}
-
