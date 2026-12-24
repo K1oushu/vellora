@@ -20,6 +20,61 @@
       .brand-name small{font-size:8px;letter-spacing:.2em}
       .brand{gap:8px}
     }
+ .cart-bag-link {
+    display: inline-flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 62px;
+}
+
+.cart-bag {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 42px;
+    margin-top: 12px;
+    border: 1px solid #b9955e;
+    border-radius: 3px 3px 5px 5px;
+    background: linear-gradient(110deg, #211812, #493322, #211812);
+    box-shadow: 3px 5px 8px #24180f35;
+}
+
+.bag-handles {
+    position: absolute;
+    top: -15px;
+    width: 18px;
+    height: 16px;
+    border: 2px solid #b9955e;
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+}
+
+.bag-front {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 24px;
+}
+
+.bag-front img {
+    display: block;
+    width: 25px !important;
+    height: 20px !important;
+    max-width: 25px !important;
+    max-height: 20px !important;
+    object-fit: contain;
+}
+
+.cart-bag-link .cart-dot {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
   </style>
 </head>
 <body>
