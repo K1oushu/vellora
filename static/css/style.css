@@ -291,3 +291,4 @@ button, .btn, a { touch-action: manipulation; }
     max-width: 100%;
     object-fit: contain;
 }
+@media(max-width:650px){.hero-art{position:relative;overflow:hidden}.hero-number{font-size:clamp(42px,13vw,68px);right:12px;bottom:12px;line-height:1;letter-spacing:-2px;white-space:nowrap;max-width:100%}}
