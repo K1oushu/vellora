@@ -73,8 +73,7 @@
         <h1>Панель <em>управления</em></h1>
         <p>Управляй ассортиментом, ценами, акциями и заказами.</p>
     </div>
-    
-<div class="admin-actions">
+    <div class="admin-actions">
     <a class="btn btn-outline" href="{{ url_for('admin_settings') }}">
         Настройки сайта
     </a>
@@ -86,6 +85,13 @@
     <a class="btn btn-dark" href="{{ url_for('edit_product') }}">
         ＋ Добавить товар
     </a>
+
+    <button class="btn btn-outline" type="button" id="enablePush">
+        Включить уведомления
+    </button>
+</div>
+
+<p id="pushStatus" style="font-size:13px;color:#827b74;margin-top:8px;"></p>
 </div>
     <div style="margin-top:15px;">
     <button class="btn btn-outline" type="button" id="enablePush">
