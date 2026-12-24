@@ -1,1 +1,215 @@
-{% extends "base.html" %}{% block content %}<div class="breadcrumbs"><a href="{{ url_for('index') }}">Главная</a> / <a href="{{ url_for('catalog') }}">Каталог</a> / {{ product.name }}</div><section class="detail"><div class="detail-image"><img src="{{ product.image_url }}" alt="{{ product.name }}"></div><div class="detail-copy"><div class="eyebrow">{{ product.brand }}</div><h1>{{ product.name }}</h1><p class="detail-category">{{ product.category }}</p><p>{{ product.description }}</p><div class="detail-price"><b>{{ '%.0f'|format(product.price*(1-product.discount/100)) }} ₽</b>{% if product.discount %}<del>{{ '%.0f'|format(product.price) }} ₽</del><span class="sale-pill">−{{ product.discount|int }}%</span>{% endif %}</div><form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}" class="buy-row"><input type="number" name="qty" value="1" min="1" max="20"><button class="btn btn-dark">Добавить в корзину ↗</button></form><div class="detail-note">Бесплатная консультация по подбору · Подарочная упаковка доступна</div></div></section>{% endblock %}
+
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.detail-volume {
+    margin: 25px 0;
+}
+
+.detail-volume h3 {
+    font-size: 16px;
+    margin-bottom: 14px;
+}
+
+.volume-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+}
+
+.volume-option {
+    border: 1px solid #ded8ce;
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: .2s;
+    color: #29251f;
+}
+
+.volume-option:hover {
+    border-color: #b18a50;
+}
+
+.volume-option.selected {
+    border: 2px solid #b18a50;
+    background: #faf7f1;
+}
+
+.volume-option strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.volume-option span {
+    font-size: 13px;
+    color: #777064;
+}
+
+.selected-price {
+    font-size: 27px;
+    font-weight: 600;
+    margin: 20px 0;
+}
+
+.selected-price del {
+    font-size: 16px;
+    color: #999;
+    margin-left: 8px;
+}
+
+.buy-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.buy-row input {
+    max-width: 85px;
+}
+
+@media(max-width: 600px) {
+    .volume-options {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .volume-option {
+        padding: 12px 4px;
+    }
+
+    .buy-row button {
+        flex: 1;
+    }
+}
+</style>
+
+<div class="breadcrumbs">
+    <a href="{{ url_for('index') }}">Главная</a> /
+    <a href="{{ url_for('catalog') }}">Каталог</a> /
+    {{ product.name }}
+</div>
+
+<section class="detail">
+
+    <div class="detail-image">
+        <img src="{{ product.image_url }}" alt="{{ product.name }}">
+    </div>
+
+    <div class="detail-copy">
+
+        <div class="eyebrow">{{ product.brand }}</div>
+
+        <h1>{{ product.name }}</h1>
+
+        <p class="detail-category">{{ product.category }}</p>
+
+        <p>{{ product.description }}</p>
+
+        {% if variants %}
+
+        <div class="detail-volume">
+            <h3>Выберите объём</h3>
+
+            <div class="volume-options">
+
+                {% for v in variants %}
+                <button
+                    type="button"
+                    class="volume-option {% if loop.first %}selected{% endif %}"
+                    data-id="{{ v.id }}"
+                    data-price="{{ v.price }}"
+                    onclick="selectVolume(this)"
+                >
+                    <strong>{{ v.volume }}</strong>
+
+                    <span>
+                        {{ '%.0f'|format(v.price * (1 - (product.discount or 0) / 100)) }} ₽
+                    </span>
+                </button>
+                {% endfor %}
+
+            </div>
+        </div>
+
+        <div class="selected-price" id="selected-price">
+            {{ '%.0f'|format(variants[0].price * (1 - (product.discount or 0) / 100)) }} ₽
+
+            {% if product.discount %}
+            <del>{{ '%.0f'|format(variants[0].price) }} ₽</del>
+            {% endif %}
+        </div>
+
+        <form
+            method="post"
+            action="{{ url_for('add_to_cart', product_id=product.id) }}"
+            class="buy-row"
+        >
+            <input
+                type="hidden"
+                name="variant_id"
+                id="variant_id"
+                value="{{ variants[0].id }}"
+            >
+
+            <input
+                type="number"
+                name="qty"
+                value="1"
+                min="1"
+                max="20"
+            >
+
+            <button class="btn btn-dark">
+                Добавить в корзину ↗
+            </button>
+        </form>
+
+        {% else %}
+
+        <p>Объёмы пока не добавлены.</p>
+
+        {% endif %}
+
+        <div class="detail-note">
+            Бесплатная консультация по подбору ·
+            Подарочная упаковка доступна
+        </div>
+
+    </div>
+</section>
+
+<script>
+const discount = {{ product.discount or 0 }};
+
+function selectVolume(button) {
+    document.querySelectorAll(".volume-option").forEach(option => {
+        option.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+
+    const price = Number(button.dataset.price);
+    const variantId = button.dataset.id;
+
+    const finalPrice = price * (1 - discount / 100);
+
+    document.getElementById("variant_id").value = variantId;
+
+    const formatter = new Intl.NumberFormat("ru-RU", {
+        maximumFractionDigits: 0
+    });
+
+    let html = formatter.format(finalPrice) + " ₽";
+
+    if (discount > 0) {
+        html += "<del>" + formatter.format(price) + " ₽</del>";
+    }
+
+    document.getElementById("selected-price").innerHTML = html;
+}
+</script>
+
+{% endblock %}
