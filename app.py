@@ -566,6 +566,9 @@ def update_cart():
 
 @app.post("/checkout")
 @login_required
+
+@app.post("/checkout")
+@login_required
 def checkout():
     items, subtotal = cart_details()
 
@@ -575,6 +578,7 @@ def checkout():
 
     try:
         discount = float(setting("member_discount", "5"))
+        discount = max(0, min(100, discount))
     except (TypeError, ValueError):
         discount = 5.0
 
@@ -592,7 +596,12 @@ def checkout():
             return redirect(url_for("login"))
 
         summary = " | ".join(
-            f'{item["product"]["name"]} × {item["qty"]}'
+            (
+                f'{item["product"]["name"]} — '
+                f'{item["volume"]} — '
+                f'{item["qty"]} шт. × '
+                f'{item["unit_price"]:.0f} ₽'
+            )
             for item in items
         )
 
