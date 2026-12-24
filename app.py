@@ -320,50 +320,67 @@ def get_cart():
 
 def cart_details():
     cart_data = get_cart()
-    product_ids = [
-        int(key) for key in cart_data
-        if str(key).isdigit()
-    ]
 
-    if not product_ids:
+    if not cart_data:
         return [], 0
 
-    placeholders = ",".join(["%s"] * len(product_ids))
+    variant_ids = []
+    for key in cart_data:
+        if str(key).startswith("v_") and str(key)[2:].isdigit():
+            variant_ids.append(int(str(key)[2:]))
+
+    if not variant_ids:
+        return [], 0
+
+    placeholders = ",".join(["%s"] * len(variant_ids))
 
     with db() as con:
-        products = con.execute(
+        variants = con.execute(
             f"""
-            SELECT * FROM products
-            WHERE active = 1 AND id IN ({placeholders})
+            SELECT
+                v.id AS variant_id,
+                v.volume,
+                v.price AS variant_price,
+                p.*
+            FROM product_variants v
+            JOIN products p ON p.id = v.product_id
+            WHERE v.active = 1
+              AND p.active = 1
+              AND v.id IN ({placeholders})
             """,
-            product_ids,
+            variant_ids,
         ).fetchall()
 
     items = []
     subtotal = 0
 
-    for product in products:
+    for variant in variants:
+        key = f"v_{variant['variant_id']}"
+
         try:
-            quantity = int(cart_data.get(str(product["id"]), 1))
+            quantity = int(cart_data.get(key, 1))
         except (TypeError, ValueError):
             quantity = 1
 
         quantity = max(1, min(20, quantity))
-        price = float(product["price"]) * (
-            1 - float(product["discount"]) / 100
+
+        price = float(variant["variant_price"]) * (
+            1 - float(variant["discount"]) / 100
         )
+
         line_total = price * quantity
         subtotal += line_total
 
         items.append({
-            "product": product,
+            "product": variant,
+            "variant_id": variant["variant_id"],
+            "volume": variant["volume"],
             "qty": quantity,
             "unit_price": price,
             "line": line_total,
         })
 
     return items, subtotal
-
 
 # ---------------------------------------------------------------------
 # Storefront
