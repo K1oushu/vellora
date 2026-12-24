@@ -617,6 +617,63 @@ def cart():
         total=total,
     )
 
+def send_push_notification(order_id, customer_name, total):
+    private_key = os.environ.get("VAPID_PRIVATE_KEY")
+    public_key = os.environ.get("VAPID_PUBLIC_KEY")
+    subject = os.environ.get("VAPID_CLAIMS_SUBJECT")
+
+    if not private_key or not public_key or not subject:
+        print("VELLORA PUSH: не настроены VAPID-переменные.")
+        return
+
+    try:
+        private_pem = base64.b64decode(private_key)
+
+        with db() as con:
+            subscriptions = con.execute(
+                "SELECT id, endpoint, p256dh, auth FROM push_subscriptions"
+            ).fetchall()
+
+        for sub in subscriptions:
+            subscription_info = {
+                "endpoint": sub["endpoint"],
+                "keys": {
+                    "p256dh": sub["p256dh"],
+                    "auth": sub["auth"],
+                },
+            }
+
+            try:
+                webpush(
+                    subscription_info=subscription_info,
+                    data=json.dumps({
+                        "title": "Новый заказ в VELLORA!",
+                        "body": (
+                            f"Заказ №{order_id} от {customer_name}. "
+                            f"Сумма: {total:.0f} ₽"
+                        ),
+                        "url": "/admin/orders",
+                    }),
+                    vapid_private_key=private_pem,
+                    vapid_claims={"sub": subject},
+                )
+
+            except WebPushException as error:
+                response = getattr(error, "response", None)
+                status_code = getattr(response, "status_code", None)
+
+                if status_code in (404, 410):
+                    with db() as con:
+                        con.execute(
+                            "DELETE FROM push_subscriptions WHERE id = %s",
+                            (sub["id"],),
+                        )
+
+                print("VELLORA PUSH:", error)
+
+    except Exception as error:
+        print("VELLORA PUSH ERROR:", error)
+
 @app.post("/checkout")
 @login_required
 def checkout():
