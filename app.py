@@ -902,7 +902,9 @@ def edit_product(product_id=None):
         variants=variants,
         categories=CATEGORIES,
     )
-
+    
+@app.post("/admin/product/<int:product_id>/delete")
+@admin_required
 def delete_product(product_id):
     with db() as con:
         con.execute(
