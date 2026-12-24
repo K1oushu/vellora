@@ -1151,6 +1151,34 @@ def check_new_orders():
         "latest": latest,
     })
 
+@app.route("/admin/push/subscribe", methods=["POST"])
+@admin_required
+def save_push_subscription():
+    data = request.get_json(silent=True) or {}
+
+    endpoint = data.get("endpoint")
+    keys = data.get("keys") or {}
+    p256dh = keys.get("p256dh")
+    auth = keys.get("auth")
+
+    if not endpoint or not p256dh or not auth:
+        return jsonify({"success": False, "error": "Некорректная подписка"}), 400
+
+    with db() as con:
+        con.execute(
+            """
+            INSERT INTO push_subscriptions (endpoint, p256dh, auth)
+            VALUES (%s, %s, %s)
+            ON CONFLICT (endpoint)
+            DO UPDATE SET
+                p256dh = EXCLUDED.p256dh,
+                auth = EXCLUDED.auth
+            """,
+            (endpoint, p256dh, auth),
+        )
+
+    return jsonify({"success": True})
+
 # ---------------------------------------------------------------------
 
 @app.errorhandler(403)
