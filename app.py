@@ -761,21 +761,65 @@ def edit_product(product_id=None):
             if product_id else None
         )
 
+        variants = (
+            con.execute(
+                """
+                SELECT * FROM product_variants
+                WHERE product_id = %s AND active = 1
+                ORDER BY id
+                """,
+                (product_id,),
+            ).fetchall()
+            if product_id else []
+        )
+
     if request.method == "POST":
         try:
-            price = max(
-                0,
-                float(request.form.get("price", 0) or 0),
-            )
             discount = max(
                 0,
                 min(90, float(request.form.get("discount", 0) or 0)),
             )
+
+            volumes = request.form.getlist("variant_volume")
+            prices = request.form.getlist("variant_price")
+
+            new_variants = []
+
+            for volume, variant_price in zip(volumes, prices):
+                volume = volume.strip()
+
+                if not volume:
+                    continue
+
+                variant_price = float(variant_price)
+
+                if variant_price < 0:
+                    raise ValueError
+
+                new_variants.append((volume, variant_price))
+
+            # Совместимость со старой формой.
+            if not new_variants:
+                old_price = max(
+                    0,
+                    float(request.form.get("price", 0) or 0),
+                )
+                new_variants = [
+                    ("Объём не указан", old_price)
+                ]
+
+            if len({v[0] for v in new_variants}) != len(new_variants):
+                raise ValueError
+
+            price = min(v[1] for v in new_variants)
+
         except (TypeError, ValueError):
-            flash("Проверьте цену и размер скидки.", "error")
+            flash("Проверьте объёмы и цены.", "error")
             return render_template(
                 "product_form.html",
                 product=product,
+                variants=variants,
+                categories=CATEGORIES,
             )
 
         data = (
@@ -813,28 +857,52 @@ def edit_product(product_id=None):
                         """,
                         data + (product_id,),
                     )
+                    saved_product_id = product_id
                 else:
-                    con.execute(
+                    saved_product_id = con.execute(
                         """
                         INSERT INTO products
                         (name, brand, category, description, price,
                          discount, image_url, badge, featured, active)
                         VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                        RETURNING id
                         """,
                         data,
+                    ).fetchone()["id"]
+
+                con.execute(
+                    """
+                    UPDATE product_variants
+                    SET active = 0
+                    WHERE product_id = %s
+                    """,
+                    (saved_product_id,),
+                )
+
+                for volume, variant_price in new_variants:
+                    con.execute(
+                        """
+                        INSERT INTO product_variants
+                            (product_id, volume, price, active)
+                        VALUES (%s, %s, %s, 1)
+                        ON CONFLICT (product_id, volume)
+                        DO UPDATE SET
+                            price = EXCLUDED.price,
+                            active = 1
+                        """,
+                        (saved_product_id, volume, variant_price),
                     )
 
-            flash("Товар сохранён.", "success")
+            flash("Товар и объёмы сохранены.", "success")
             return redirect(url_for("admin"))
 
     return render_template(
         "product_form.html",
         product=product,
+        variants=variants,
+        categories=CATEGORIES,
     )
 
-
-@app.post("/admin/product/<int:product_id>/delete")
-@admin_required
 def delete_product(product_id):
     with db() as con:
         con.execute(
