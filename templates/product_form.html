@@ -1,108 +1,385 @@
 
 {% extends "base.html" %}
 {% block content %}
-<section class="form-page">
-    <div class="eyebrow">PRODUCT MANAGEMENT</div>
-    <h1>
-        {% if product %}Изменить <em>товар</em>
-        {% else %}Новый <em>товар</em>{% endif %}
-    </h1>
 
-    <form method="post" class="admin-form">
-        <label>
-            Название
-            <input name="name" required value="{{ product.name if product else '' }}">
-        </label>
+<style>
+.product-editor {
+    max-width: 900px;
+    margin: 35px auto 70px;
+}
 
-        <label>
-            Бренд
-            <input name="brand" value="{{ product.brand if product else '' }}">
-        </label>
+.editor-heading {
+    margin-bottom: 30px;
+}
 
-        <label>
-            Категория
-            <select name="category">
-                {% for c in categories if c != 'Все товары' %}
-                <option {% if product and product.category == c %}selected{% endif %}>
-                    {{ c }}
-                </option>
-                {% endfor %}
-            </select>
-        </label>
+.editor-heading h1 {
+    font-size: clamp(30px, 5vw, 44px);
+    margin: 8px 0;
+}
 
-        <div class="wide">
-            <h3>Объёмы и цены</h3>
-            <p>Укажи объём флакона и его стоимость.</p>
+.editor-card {
+    background: #fff;
+    border: 1px solid #e8e1d7;
+    border-radius: 18px;
+    padding: 26px;
+    margin-bottom: 20px;
+}
 
-            <div id="variant-list">
+.editor-card h2 {
+    font-size: 19px;
+    margin: 0 0 7px;
+}
+
+.editor-description {
+    color: #898176;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.editor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.editor-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.editor-field label,
+.editor-card > label {
+    font-size: 13px;
+    color: #6f665b;
+}
+
+.editor-field input,
+.editor-field select,
+.editor-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #ded8ce;
+    border-radius: 10px;
+    background: #fff;
+    color: #29251f;
+    font: inherit;
+    outline: none;
+}
+
+.editor-field input:focus,
+.editor-field select:focus,
+.editor-field textarea:focus {
+    border-color: #b18a50;
+}
+
+.editor-wide {
+    grid-column: 1 / -1;
+}
+
+.variant-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.variant-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+    padding: 17px;
+    border: 1px solid #e8e1d7;
+    border-radius: 13px;
+    background: #fcfaf7;
+}
+
+.variant-row .editor-field {
+    min-width: 0;
+}
+
+.variant-row label {
+    font-size: 12px;
+    color: #81776b;
+}
+
+.remove-variant {
+    white-space: nowrap;
+    min-height: 43px;
+}
+
+.add-variant {
+    margin-top: 15px;
+}
+
+.editor-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.editor-checks label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.editor-checks input {
+    accent-color: #a98550;
+    width: 17px;
+    height: 17px;
+}
+
+.editor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.editor-actions .btn {
+    min-width: 160px;
+    text-align: center;
+}
+
+@media(max-width: 650px) {
+    .product-editor {
+        margin: 20px auto 45px;
+    }
+
+    .editor-card {
+        padding: 18px;
+    }
+
+    .editor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .variant-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .remove-variant {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .editor-actions {
+        flex-direction: column;
+    }
+
+    .editor-actions .btn {
+        width: 100%;
+    }
+}
+</style>
+
+<section class="product-editor">
+
+    <div class="editor-heading">
+        <div class="eyebrow">VELLORA · PRODUCT MANAGEMENT</div>
+
+        <h1>
+            {% if product %}
+                Изменить <em>товар</em>
+            {% else %}
+                Новый <em>товар</em>
+            {% endif %}
+        </h1>
+
+        <p>Управление ароматами, объёмами и ценами.</p>
+    </div>
+
+    <form method="post">
+
+        <div class="editor-card">
+            <h2>Информация о товаре</h2>
+            <p class="editor-description">
+                Основные сведения о парфюмерии.
+            </p>
+
+            <div class="editor-grid">
+
+                <div class="editor-field">
+                    <label>Название товара</label>
+                    <input name="name" required
+                        value="{{ product.name if product else '' }}"
+                        placeholder="Например, Baccarat Rouge 540">
+                </div>
+
+                <div class="editor-field">
+                    <label>Бренд</label>
+                    <input name="brand"
+                        value="{{ product.brand if product else '' }}"
+                        placeholder="Название бренда">
+                </div>
+
+                <div class="editor-field editor-wide">
+                    <label>Категория</label>
+                    <select name="category">
+                        {% for c in categories if c != 'Все товары' %}
+                        <option value="{{ c }}"
+                            {% if product and product.category == c %}selected{% endif %}>
+                            {{ c }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="editor-field editor-wide">
+                    <label>Описание</label>
+                    <textarea name="description" rows="4"
+                        placeholder="Расскажи об аромате...">{{ product.description if product else '' }}</textarea>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="editor-card">
+            <h2>Объёмы и стоимость</h2>
+            <p class="editor-description">
+                Для каждого объёма можно установить отдельную цену.
+            </p>
+
+            <div class="variant-list" id="variant-list">
+
                 {% if variants %}
                     {% for v in variants %}
                     <div class="variant-row">
-                        <label>
-                            Объём
-                            <input name="variant_volume" value="{{ v.volume }}" placeholder="Например, 50 мл" required>
-                        </label>
-                        <label>
-                            Цена, ₽
-                            <input type="number" name="variant_price" min="0" step="1" value="{{ v.price }}" required>
-                        </label>
-                        <button type="button" class="btn btn-outline remove-variant" onclick="this.parentElement.remove()">Удалить</button>
+
+                        <div class="editor-field">
+                            <label>Объём флакона</label>
+                            <input name="variant_volume"
+                                value="{{ v.volume }}"
+                                placeholder="Например, 50 мл"
+                                required>
+                        </div>
+
+                        <div class="editor-field">
+                            <label>Цена, ₽</label>
+                            <input type="number"
+                                name="variant_price"
+                                min="0"
+                                step="1"
+                                value="{{ v.price }}"
+                                required>
+                        </div>
+
+                        <button type="button"
+                            class="btn btn-outline remove-variant">
+                            Удалить
+                        </button>
+
                     </div>
                     {% endfor %}
                 {% else %}
                     <div class="variant-row">
-                        <label>
-                            Объём
-                            <input name="variant_volume" value="30 мл" required>
-                        </label>
-                        <label>
-                            Цена, ₽
-                            <input type="number" name="variant_price" min="0" step="1" required placeholder="2500">
-                        </label>
-                        <button type="button" class="btn btn-outline remove-variant" onclick="this.parentElement.remove()">Удалить</button>
+
+                        <div class="editor-field">
+                            <label>Объём флакона</label>
+                            <input name="variant_volume"
+                                value="30 мл"
+                                placeholder="Например, 50 мл"
+                                required>
+                        </div>
+
+                        <div class="editor-field">
+                            <label>Цена, ₽</label>
+                            <input type="number"
+                                name="variant_price"
+                                min="0"
+                                step="1"
+                                placeholder="2500"
+                                required>
+                        </div>
+
+                        <button type="button"
+                            class="btn btn-outline remove-variant">
+                            Удалить
+                        </button>
+
                     </div>
                 {% endif %}
+
             </div>
 
-            <button type="button" class="btn btn-outline" onclick="addVariant()">
+            <button type="button"
+                class="btn btn-outline add-variant"
+                onclick="addVariant()">
                 + Добавить объём
             </button>
         </div>
 
-        <label>
-            Скидка, %
-            <input type="number" name="discount" min="0" max="90" value="{{ product.discount if product else 0 }}">
-        </label>
+        <div class="editor-card">
+            <h2>Цена и оформление</h2>
+            <p class="editor-description">
+                Дополнительные параметры карточки товара.
+            </p>
 
-        <label>
-            URL изображения
-            <input name="image_url" value="{{ product.image_url if product else '' }}" placeholder="https://...">
-        </label>
+            <div class="editor-grid">
 
-        <label>
-            Бейдж
-            <input name="badge" value="{{ product.badge if product else '' }}" placeholder="НОВИНКА / ХИТ">
-        </label>
+                <div class="editor-field">
+                    <label>Скидка, %</label>
+                    <input type="number"
+                        name="discount"
+                        min="0"
+                        max="90"
+                        value="{{ product.discount if product else 0 }}">
+                </div>
 
-        <label class="wide">
-            Описание
-            <textarea name="description" rows="4">{{ product.description if product else '' }}</textarea>
-        </label>
+                <div class="editor-field">
+                    <label>Бейдж</label>
+                    <input name="badge"
+                        value="{{ product.badge if product else '' }}"
+                        placeholder="НОВИНКА / ХИТ">
+                </div>
 
-        <label class="check-label">
-            <input type="checkbox" name="featured" {% if product and product.featured %}checked{% endif %}>
-            Показывать в избранном
-        </label>
+                <div class="editor-field editor-wide">
+                    <label>Ссылка на изображение</label>
+                    <input name="image_url"
+                        value="{{ product.image_url if product else '' }}"
+                        placeholder="https://...">
+                </div>
 
-        <label class="check-label">
-            <input type="checkbox" name="active" {% if not product or product.active %}checked{% endif %}>
-            Товар активен
-        </label>
-
-        <div class="wide form-actions">
-            <button class="btn btn-dark">Сохранить товар ↗</button>
-            <a class="btn btn-outline" href="{{ url_for('admin') }}">Отмена</a>
+            </div>
         </div>
+
+        <div class="editor-card">
+            <h2>Публикация</h2>
+            <p class="editor-description">
+                Выбери, как товар будет отображаться в магазине.
+            </p>
+
+            <div class="editor-checks">
+
+                <label>
+                    <input type="checkbox" name="featured"
+                        {% if product and product.featured %}checked{% endif %}>
+                    Показывать в избранном
+                </label>
+
+                <label>
+                    <input type="checkbox" name="active"
+                        {% if not product or product.active %}checked{% endif %}>
+                    Товар активен
+                </label>
+
+            </div>
+        </div>
+
+        <div class="editor-actions">
+            <button type="submit" class="btn btn-dark">
+                Сохранить товар ↗
+            </button>
+
+            <a class="btn btn-outline" href="{{ url_for('admin') }}">
+                Отмена
+            </a>
+        </div>
+
     </form>
 </section>
 
@@ -114,24 +391,45 @@ function addVariant() {
     row.className = "variant-row";
 
     row.innerHTML = `
-        <label>
-            Объём
-            <input name="variant_volume" placeholder="Например, 50 мл" required>
-        </label>
-        <label>
-            Цена, ₽
-            <input type="number" name="variant_price" min="0" step="1" placeholder="3800" required>
-        </label>
-        <button type="button" class="btn btn-outline remove-variant">
+        <div class="editor-field">
+            <label>Объём флакона</label>
+            <input name="variant_volume"
+                placeholder="Например, 50 мл"
+                required>
+        </div>
+
+        <div class="editor-field">
+            <label>Цена, ₽</label>
+            <input type="number"
+                name="variant_price"
+                min="0"
+                step="1"
+                placeholder="3800"
+                required>
+        </div>
+
+        <button type="button"
+            class="btn btn-outline remove-variant">
             Удалить
         </button>
     `;
 
-    row.querySelector(".remove-variant").addEventListener("click", function() {
-        row.remove();
-    });
-
     list.appendChild(row);
 }
+
+document.getElementById("variant-list").addEventListener("click", function(event) {
+    const button = event.target.closest(".remove-variant");
+
+    if (button) {
+        const rows = this.querySelectorAll(".variant-row");
+
+        if (rows.length > 1) {
+            button.closest(".variant-row").remove();
+        } else {
+            alert("У товара должен остаться хотя бы один объём.");
+        }
+    }
+});
 </script>
+
 {% endblock %}
