@@ -976,6 +976,8 @@ def toggle_product(product_id):
     return redirect(url_for("admin"))
 
 
+@app.post("/admin/product/<int:product_id>/delete")
+@admin_required
 def delete_product(product_id):
     with db() as con:
         con.execute(
