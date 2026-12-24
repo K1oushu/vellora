@@ -564,6 +564,28 @@ def update_cart():
 
     return redirect(url_for("cart"))
 
+@app.route("/cart")
+def cart():
+    items, subtotal = cart_details()
+
+    try:
+        customer_discount = float(
+            setting("member_discount", "5")
+        )
+        customer_discount = max(0, min(100, customer_discount))
+    except (TypeError, ValueError):
+        customer_discount = 5.0
+
+    total = subtotal * (1 - customer_discount / 100)
+
+    return render_template(
+        "cart.html",
+        items=items,
+        subtotal=subtotal,
+        customer_discount=customer_discount,
+        total=total,
+    )
+
 @app.post("/checkout")
 @login_required
 def checkout():
