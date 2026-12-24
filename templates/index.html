@@ -34,6 +34,118 @@
   <span>✦ Подарочная упаковка</span>
   <span>✦ Клубная скидка для участников</span>
 </section>
+<style>
+.audience-section {
+    padding: 65px 0;
+}
+
+.audience-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.audience-heading h2 {
+    font-size: clamp(28px, 4vw, 40px);
+}
+
+.audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.audience-card {
+    position: relative;
+    min-height: 250px;
+    display: flex;
+    align-items: flex-end;
+    padding: 25px;
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #fff;
+    background-size: cover;
+    background-position: center;
+    transition: transform .3s;
+}
+
+.audience-card:hover {
+    transform: translateY(-5px);
+}
+
+.audience-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent 15%,
+        rgba(20, 17, 14, .78)
+    );
+}
+
+.audience-card div {
+    position: relative;
+    z-index: 1;
+}
+
+.audience-card h3 {
+    font-size: 27px;
+    margin: 0 0 8px;
+}
+
+.audience-card span {
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+@media(max-width: 650px) {
+    .audience-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .audience-card {
+        min-height: 190px;
+    }
+}
+</style>
+
+<section class="audience-section">
+    <div class="audience-heading">
+        <div class="eyebrow">FIND YOUR SIGNATURE</div>
+        <h2>Выбери свой <em>аромат</em></h2>
+    </div>
+
+    <div class="audience-grid">
+
+        <a class="audience-card"
+           href="{{ url_for('catalog', audience='Для него') }}"
+           style="background-image:url('https://images.unsplash.com/photo-1594035910387-fea47794261f?w=900')">
+            <div>
+                <h3>Для него</h3>
+                <span>МУЖСКИЕ АРОМАТЫ</span>
+            </div>
+        </a>
+
+        <a class="audience-card"
+           href="{{ url_for('catalog', audience='Для неё') }}"
+           style="background-image:url('https://images.unsplash.com/photo-1541643600914-78b084683601?w=900')">
+            <div>
+                <h3>Для неё</h3>
+                <span>ЖЕНСКИЕ АРОМАТЫ</span>
+            </div>
+        </a>
+
+        <a class="audience-card"
+           href="{{ url_for('catalog', audience='Унисекс') }}"
+           style="background-image:url('https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=900')">
+            <div>
+                <h3>Унисекс</h3>
+                <span>АРОМАТЫ БЕЗ ГРАНИЦ</span>
+            </div>
+        </a>
+
+    </div>
+</section>
 
 <section class="section" id="featured">
   <div class="section-heading">
