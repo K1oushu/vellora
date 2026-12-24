@@ -792,6 +792,7 @@ def account():
 # Admin panel
 # ---------------------------------------------------------------------
 
+
 @app.route("/admin")
 @admin_required
 def admin():
@@ -812,12 +813,22 @@ def admin():
             """
         ).fetchone()["count"]
 
+        new_orders_count = con.execute(
+            """
+            SELECT COUNT(*) AS count
+            FROM orders
+            WHERE status = 'Новый'
+            """
+        ).fetchone()["count"]
+
     return render_template(
         "admin.html",
         products=products,
         orders=orders,
         customers=customers,
+        new_orders_count=new_orders_count,
     )
+
 
 
 @app.route("/admin/product/new", methods=["GET", "POST"])
