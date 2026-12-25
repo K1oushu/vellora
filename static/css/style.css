@@ -878,6 +878,10 @@ body main .hero .hero-copy h1 {
         background: rgba(248, 244, 237, 0.50) !important;
     }
 }
+.account-glass-panel h1,
+.account-glass-panel h1 em {
+    color: #38291f !important;
+}
 
 
 
