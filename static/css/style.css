@@ -3430,3 +3430,73 @@ textarea::placeholder {
         letter-spacing: 1px;
     }
 }
+/* VELLORA — PRODUCT NAME & PRICE INLINE */
+
+.product-card .product-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+}
+
+.product-card .product-info-row .product-name {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: .2px;
+
+    background: linear-gradient(
+        110deg,
+        #8f7045,
+        #e6cc91,
+        #fff0bd,
+        #b58b50,
+        #f0d69b
+    );
+    background-size: 220% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+
+    overflow-wrap: anywhere;
+}
+
+.product-card .product-info-row .product-price {
+    flex-shrink: 0;
+    width: fit-content;
+    margin: 0;
+    padding: 8px 11px;
+}
+
+.product-card .product-info-row .product-price b {
+    font-size: 14px;
+}
+
+.product-card .product-info-row .product-price del {
+    font-size: 10px;
+}
+
+@media (max-width: 700px) {
+    .product-card .product-info-row {
+        gap: 6px;
+    }
+
+    .product-card .product-info-row .product-name {
+        font-size: 14px;
+    }
+
+    .product-card .product-info-row .product-price {
+        padding: 6px 8px;
+    }
+
+    .product-card .product-info-row .product-price b {
+        font-size: 11px;
+    }
+}
