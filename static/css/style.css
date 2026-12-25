@@ -315,3 +315,28 @@ button, .btn, a { touch-action: manipulation; }
     object-fit: contain;
 }
 
+/* VELLORA account perfume banner */
+.account-banner {
+    width: 100%;
+    margin: 0 auto 30px;
+    overflow: hidden;
+    border-radius: 4px;
+    aspect-ratio: 16 / 7;
+}
+
+.account-banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+@media (max-width: 700px) {
+    .account-banner {
+        aspect-ratio: 4 / 3;
+        margin-bottom: 20px;
+    }
+}
+
+
