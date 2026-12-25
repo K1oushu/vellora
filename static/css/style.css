@@ -688,13 +688,11 @@ body::after {
     inset: 0;
     z-index: 1;
     background: linear-gradient(
-        to bottom,
-        rgba(30,22,17,0) 30%,
-        rgba(30,22,17,.08) 52%,
-        rgba(30,22,17,.72) 100%
-    );
-    pointer-events: none;
-}
+    to bottom,
+    rgba(30,22,17,0) 45%,
+    rgba(30,22,17,.03) 70%,
+    rgba(30,22,17,.30) 100%
+);
 
 /* Информация поверх фотографии */
 
