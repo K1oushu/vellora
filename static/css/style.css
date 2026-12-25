@@ -2862,16 +2862,44 @@ textarea::placeholder {
         border-radius: 12px;
     }
 }
-/* VELLORA — Smaller Product Cards */
-.products-grid {
+/* VELLORA — Compact Catalog Cards */
+
+/* Компьютеры */
+.catalog-main .product-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+    gap: 18px 14px;
 }
 
-.product-card {
-    border-radius: 12px;
+/* Чуть компактнее содержимое карточек */
+.catalog-main .product-card .product-overlay {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
 }
 
-.product-image {
-    aspect-ratio: 1 / 1.15;
+.catalog-main .product-card .product-name {
+    font-size: 17px;
+}
+
+.catalog-main .product-card .product-price b {
+    font-size: 16px;
+}
+
+.catalog-main .product-card .product-actions {
+    padding: 9px;
+}
+
+/* Планшеты */
+@media (max-width: 1000px) {
+    .catalog-main .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Телефоны */
+@media (max-width: 700px) {
+    .catalog-main .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 10px;
+    }
 }
