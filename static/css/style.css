@@ -3161,4 +3161,25 @@ textarea::placeholder {
 .product-card .product-meta {
     color: #a58d6b !important;
 }
+/* VELLORA — Readable product information */
 
+.product-card .product-overlay {
+    background: linear-gradient(
+        to bottom,
+        rgba(35, 25, 18, 0) 0%,
+        rgba(35, 25, 18, .18) 35%,
+        rgba(35, 25, 18, .88) 100%
+    ) !important;
+}
+
+.product-card .product-meta,
+.product-card .product-meta span {
+    color: #d6bd91 !important;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, .7);
+}
+
+.product-card .product-info-row .product-name {
+    color: #f0dfc1 !important;
+    -webkit-text-fill-color: #f0dfc1 !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .65);
+}
