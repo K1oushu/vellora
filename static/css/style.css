@@ -197,6 +197,7 @@ body::after {
     align-items: center;
     gap: 11px;
     flex-shrink: 0;
+    color: #E8D7BD;
     font-family: var(--serif);
     font-size: 22px;
     letter-spacing: 2px;
@@ -208,9 +209,9 @@ body::after {
     height: 37px;
     display: grid;
     place-items: center;
-    border: 1px solid var(--accent);
+    border: 1px solid #C5A77E;
     border-radius: 50%;
-    color: var(--accent);
+    color: #C5A77E;
     font-family: var(--serif);
     font-size: 22px;
 }
@@ -218,7 +219,7 @@ body::after {
 .brand small {
     display: block;
     margin-top: 3px;
-    color: var(--muted);
+    color: #BBA58B;
     font: 8px var(--sans);
     letter-spacing: 2.5px;
 }
@@ -226,7 +227,7 @@ body::after {
 .nav {
     display: flex;
     gap: 29px;
-    color: #625b54;
+    color: #E8D7BD;
     font-size: 12px;
 }
 
@@ -237,7 +238,7 @@ body::after {
 
 .nav a:hover,
 .underlink:hover {
-    color: var(--accent);
+    color: #C5A77E;
 }
 
 .header-actions {
