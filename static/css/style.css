@@ -2964,3 +2964,92 @@ textarea::placeholder {
 .product-card .product-price del {
     color: #9a8873;
 }
+/* VELLORA — Black & Gold Price */
+.product-card .product-price {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    padding: 9px 16px;
+    margin-top: 10px;
+    background: linear-gradient(135deg, #17120e, #302317);
+    border: 1px solid #b9955d;
+    border-radius: 6px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, .35),
+                inset 0 0 10px rgba(197, 167, 126, .08);
+}
+
+.product-card .product-price b {
+    color: #e4c27e !important;
+    -webkit-text-fill-color: #e4c27e !important;
+    background: none !important;
+    text-shadow: 0 0 8px rgba(228, 194, 126, .3);
+}
+
+.product-card .product-price del {
+    color: #a89578;
+}
+/* VELLORA — Minimal Luxury Product Typography */
+
+/* Бренд и категория */
+.product-card .product-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #d0b58a;
+    opacity: .85;
+}
+
+/* Название аромата */
+.product-card .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: .2px;
+    color: #f0e5d4;
+    margin-top: 7px;
+}
+
+/* Кнопка подробнее */
+.product-card .product-details {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+/* Мобильная версия */
+@media (max-width: 600px) {
+    .product-card .product-meta {
+        font-size: 8px;
+        letter-spacing: 1px;
+        gap: 5px;
+    }
+
+    .product-card .product-name {
+        font-size: 16px;
+        line-height: 1.2;
+        margin-top: 5px;
+    }
+
+    .product-card .product-price {
+        padding: 7px 11px;
+        margin-top: 7px;
+    }
+
+    .product-card .product-price b {
+        font-size: 13px;
+    }
+
+    .product-card .product-details {
+        font-size: 10px;
+        letter-spacing: .8px;
+    }
+}
