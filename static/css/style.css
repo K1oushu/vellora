@@ -299,3 +299,19 @@ button, .btn, a { touch-action: manipulation; }
     right:5%!important;
   }
 }
+
+.account-logo {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.account-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
