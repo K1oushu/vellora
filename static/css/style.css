@@ -7,13 +7,13 @@
 /* ===================== VARIABLES ===================== */
 
 :root {
-    --ink: #25221f;
-    --muted: #827b74;
-    --paper: #f7f5f1;
-    --cream: #eee9e1;
-    --line: #e4ded5;
-    --accent: #9b8067;
-    --gold: #b99a70;
+    --ink: #E8D7BD;
+    --muted: #BBA58B;
+    --paper: #28211D;
+    --cream: #403229;
+    --line: rgba(197, 167, 126, 0.25);
+    --accent: #C5A77E;
+
     --serif: 'Playfair Display', Georgia, serif;
     --sans: 'DM Sans', Arial, sans-serif;
 }
