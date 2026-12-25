@@ -1052,11 +1052,6 @@ body main .hero .hero-copy h1 {
     transition: .25s ease;
 }
 
-.product-card .add-button::after {
-    content: "Добавить в корзину";
-    font-size: 13px;
-}
-
 .product-card .add-button:hover {
     background: #806448;
     border-color: #c5a77e;
