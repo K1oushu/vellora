@@ -2412,18 +2412,23 @@ a {
         border: 1px solid currentColor;
     }
 }
-/* Анимированная кнопка только в карточках товаров */
+/* Кнопка добавления в корзину в карточках */
 .product-card .product-actions .add-button {
     position: relative;
     overflow: hidden;
-    background: rgba(201, 168, 126, 0.13) !important;
-    color: #f3e5d1 !important;
-    border: 1px solid rgba(218, 187, 145, 0.65) !important;
+    background: linear-gradient(135deg, #30241d, #49372b) !important;
+    color: #f3e7d5 !important;
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    border: 1px solid rgba(218, 187, 145, 0.45) !important;
     border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(40, 27, 19, 0.18);
     transition: all 0.35s ease;
 }
 
-/* Золотой блик */
+/* Золотистый блик */
 .product-card .product-actions .add-button::before {
     content: "";
     position: absolute;
@@ -2434,7 +2439,7 @@ a {
     background: linear-gradient(
         110deg,
         transparent,
-        rgba(255,255,255,0.4),
+        rgba(255,255,255,0.22),
         transparent
     );
     transform: skewX(-20deg);
@@ -2442,13 +2447,13 @@ a {
     pointer-events: none;
 }
 
-/* Наведение */
+/* Анимация */
 @media (hover: hover) {
     .product-card .product-actions .add-button:hover {
         transform: translateY(-3px);
-        background: rgba(201, 168, 126, 0.3) !important;
-        box-shadow: 0 0 18px rgba(201, 168, 126, 0.3);
-        border-color: #e4c69e !important;
+        background: linear-gradient(135deg, #49372b, #604936) !important;
+        box-shadow: 0 7px 20px rgba(40, 27, 19, 0.3);
+        border-color: #d7b98e !important;
     }
 
     .product-card .product-actions .add-button:hover::before {
@@ -2456,7 +2461,6 @@ a {
     }
 }
 
-/* Нажатие */
 .product-card .product-actions .add-button:active {
     transform: scale(0.96);
 }
