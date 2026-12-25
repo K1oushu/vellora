@@ -3217,3 +3217,27 @@ textarea::placeholder {
         font-size: 16px;
     }
 }
+/* VELLORA — Gold shimmer for product meta */
+
+.product-card .product-meta,
+.product-card .product-meta span {
+    background: linear-gradient(
+        110deg,
+        #594329 0%,
+        #a98750 35%,
+        #d5bd8c 50%,
+        #a98750 65%,
+        #594329 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    transition: background-position .7s ease;
+}
+
+.product-card:hover .product-meta,
+.product-card:hover .product-meta span {
+    background-position: 100% center;
+}
