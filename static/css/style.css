@@ -693,7 +693,7 @@ body::after {
     rgba(30,22,17,.03) 70%,
     rgba(30,22,17,.30) 100%
 );
-
+}
 /* Информация поверх фотографии */
 
 .product-card .product-overlay {
