@@ -3635,3 +3635,14 @@ textarea::placeholder {
 .admin-stats .stat-value {
     color: #28211D !important;
 }
+/* VELLORA — DARK ADMIN NUMBERS */
+
+.stats div b {
+    color: #28211D !important;
+    font-weight: 700 !important;
+}
+
+.new-orders-notice span {
+    color: #28211D !important;
+    font-weight: 600 !important;
+}
