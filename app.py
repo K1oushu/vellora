@@ -506,6 +506,8 @@ def catalog():
     with db() as con:
         products = con.execute(sql, args).fetchall()
 
+    products = add_variants_to_products(products)
+
     return render_template(
         "catalog.html",
         products=products,
