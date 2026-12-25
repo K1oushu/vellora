@@ -42,17 +42,43 @@
 
     </a>
 
-   <div class="product-actions">
-    <a
-        class="add-button"
-        href="{{ url_for('product_detail', product_id=p.id) }}"
-    >
-        Выбрать объём
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 7h12l1 14H5L6 7Z"/>
-            <path d="M9 7a3 3 0 0 1 6 0"/>
-        </svg>
-    </a>
-</div>
+    <div class="product-actions">
+        <form
+            class="product-card-cart-form"
+            action="{{ url_for('add_to_cart', product_id=p.id) }}"
+            method="POST"
+        >
+
+            {% if p.variants %}
+                {% if p.variants|length > 1 %}
+                <select name="variant_id" class="product-volume-select" required>
+                    <option value="" selected disabled>Объём</option>
+                    {% for v in p.variants %}
+                    <option value="{{ v.id }}">
+                        {{ v.volume }} — {{ '%.0f'|format(v.price * (1-(p.discount or 0)/100)) }} ₽
+                    </option>
+                    {% endfor %}
+                </select>
+                {% else %}
+                <input type="hidden" name="variant_id" value="{{ p.variants[0].id }}">
+                {% endif %}
+
+                <input type="hidden" name="qty" value="1">
+
+                <button type="submit" class="add-button">
+                    Добавить в корзину
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 7h12l1 14H5L6 7Z"/>
+                        <path d="M9 7a3 3 0 0 1 6 0"/>
+                    </svg>
+                </button>
+            {% else %}
+                <a class="add-button" href="{{ url_for('product_detail', product_id=p.id) }}">
+                    Выбрать объём
+                </a>
+            {% endif %}
+
+        </form>
+    </div>
 
 </article>
