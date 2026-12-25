@@ -2551,3 +2551,314 @@ a {
 .editorial p {
     color: #BBA58B;
 }
+/* VELLORA — Dark Footer */
+
+.footer {
+    background: #241D19;
+    color: #E8D7BD;
+    border-top: 1px solid rgba(197, 167, 126, .3);
+}
+
+.footer h3,
+.footer h4,
+.footer strong {
+    color: #C5A77E;
+}
+
+.footer p,
+.footer a,
+.footer span {
+    color: #BBA58B;
+}
+
+.footer a:hover {
+    color: #E8D7BD;
+}
+/* VELLORA — Dark Page Hero */
+
+.page-hero {
+    background:
+        radial-gradient(
+            ellipse at 80% 45%,
+            rgba(114, 91, 70, .2),
+            transparent 60%
+        ),
+        linear-gradient(110deg, #28211D, #352B24);
+    color: #E8D7BD;
+    border-bottom: 1px solid rgba(197, 167, 126, .22);
+}
+
+.page-hero h1 {
+    color: #E8D7BD;
+}
+
+.page-hero h1 em {
+    color: #C5A77E;
+}
+
+.page-hero p {
+    color: #BBA58B;
+}
+/* VELLORA — Dark Catalog Filters */
+
+.catalog-filters,
+.filter-group,
+.catalog-sidebar {
+    background: #352B24;
+    border: 1px solid rgba(197, 167, 126, .22);
+    color: #E8D7BD;
+}
+
+.catalog-filters label,
+.filter-group label,
+.catalog-sidebar label {
+    color: #BBA58B;
+}
+
+.catalog-filters select,
+.catalog-filters input,
+.filter-group select,
+.filter-group input,
+.catalog-sidebar select,
+.catalog-sidebar input {
+    background: #28211D;
+    color: #E8D7BD;
+    border: 1px solid rgba(197, 167, 126, .35);
+}
+
+.catalog-filters select:focus,
+.catalog-filters input:focus,
+.filter-group select:focus,
+.filter-group input:focus,
+.catalog-sidebar select:focus,
+.catalog-sidebar input:focus {
+    border-color: #C5A77E;
+    outline: none;
+}
+/* VELLORA — Dark Auth Forms */
+
+.auth-wrap {
+    background: #28211D;
+    color: #E8D7BD;
+}
+
+.auth-card {
+    background: rgba(64, 50, 41, .92);
+    border: 1px solid rgba(197, 167, 126, .3);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .3);
+    color: #E8D7BD;
+}
+
+.auth-card h1,
+.auth-card h2,
+.auth-card h3 {
+    color: #E8D7BD;
+}
+
+.auth-card p,
+.auth-card label {
+    color: #BBA58B;
+}
+
+.auth-card input,
+.auth-card select,
+.auth-card textarea {
+    background: #28211D;
+    color: #E8D7BD;
+    border: 1px solid rgba(197, 167, 126, .35);
+}
+
+.auth-card input:focus,
+.auth-card select:focus,
+.auth-card textarea:focus {
+    border-color: #C5A77E;
+    outline: none;
+}
+
+.auth-card input::placeholder {
+    color: #927D68;
+}
+/* =========================================
+   VELLORA — DARK ELEGANCE FINAL STYLES
+   ========================================= */
+
+/* CART */
+
+.cart {
+    background: #28211D;
+    color: #E8D7BD;
+}
+
+.cart-item,
+.cart-summary {
+    background: rgba(64, 50, 41, .88);
+    border: 1px solid rgba(197, 167, 126, .25);
+    color: #E8D7BD;
+    border-radius: 14px;
+}
+
+.cart h1,
+.cart h2,
+.cart h3,
+.cart-summary h2,
+.cart-summary strong {
+    color: #E8D7BD;
+}
+
+.cart p,
+.cart span,
+.cart label {
+    color: #BBA58B;
+}
+
+.cart .price,
+.cart-summary .price {
+    color: #C5A77E;
+}
+
+/* ACCOUNT */
+
+.account-card,
+.account-glass-panel {
+    background: rgba(64, 50, 41, .9);
+    border: 1px solid rgba(197, 167, 126, .28);
+    color: #E8D7BD;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .25);
+}
+
+.account-card h1,
+.account-card h2,
+.account-card h3,
+.account-glass-panel h2,
+.account-glass-panel h3 {
+    color: #E8D7BD;
+}
+
+.account-card p,
+.account-card span,
+.account-glass-panel p {
+    color: #BBA58B;
+}
+
+.account-hero {
+    color: #E8D7BD;
+    border-bottom: 1px solid rgba(197, 167, 126, .25);
+}
+
+.account-hero h1,
+.account-hero h2 {
+    color: #E8D7BD;
+}
+
+/* PRODUCT DETAIL */
+
+.detail-image {
+    background: #352B24;
+    border: 1px solid rgba(197, 167, 126, .25);
+    border-radius: 16px;
+}
+
+.detail-volume {
+    color: #E8D7BD;
+}
+
+.detail-volume h3 {
+    color: #C5A77E;
+}
+
+.detail-volume button,
+.volume-options button {
+    background: #352B24;
+    color: #E8D7BD;
+    border: 1px solid rgba(197, 167, 126, .35);
+}
+
+.detail-volume button:hover,
+.volume-options button:hover {
+    border-color: #C5A77E;
+}
+
+/* ADMIN */
+
+.admin {
+    background: #28211D;
+    color: #E8D7BD;
+}
+
+.admin h1,
+.admin h2,
+.admin h3,
+.admin strong {
+    color: #E8D7BD;
+}
+
+.admin p,
+.admin label,
+.admin span {
+    color: #BBA58B;
+}
+
+.admin input,
+.admin select,
+.admin textarea {
+    background: #352B24;
+    color: #E8D7BD;
+    border: 1px solid rgba(197, 167, 126, .35);
+}
+
+.admin input:focus,
+.admin select:focus,
+.admin textarea:focus {
+    border-color: #C5A77E;
+    outline: none;
+}
+
+.admin table {
+    background: #352B24;
+    color: #E8D7BD;
+    border-color: rgba(197, 167, 126, .25);
+}
+
+.admin th {
+    background: #241D19;
+    color: #C5A77E;
+}
+
+.admin td {
+    border-color: rgba(197, 167, 126, .2);
+    color: #E8D7BD;
+}
+
+/* NOTIFICATIONS */
+
+.flash,
+.flash-message {
+    background: #403229;
+    color: #E8D7BD;
+    border: 1px solid rgba(197, 167, 126, .4);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .25);
+}
+
+/* GENERAL FORM ELEMENTS */
+
+input,
+select,
+textarea {
+    accent-color: #C5A77E;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #927D68;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .account-card,
+    .account-glass-panel,
+    .cart-item,
+    .cart-summary {
+        border-radius: 12px;
+    }
+}
