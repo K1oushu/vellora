@@ -3161,33 +3161,27 @@ textarea::placeholder {
 .product-card .product-meta {
     color: #a58d6b !important;
 }
-/* VELLORA — Soft Bottom Shadow */
-.product-card .product-overlay {
-    background: linear-gradient(
-        to bottom,
-        transparent 65%,
-        rgba(25, 17, 12, .08) 76%,
-        rgba(25, 17, 12, .35) 90%,
-        rgba(25, 17, 12, .68) 100%
-    ) !important;
-}
-
-/* VELLORA — Elegant 3D Typography */
+/* VELLORA — Clean Typography */
 .product-card .product-meta,
 .product-card .product-meta span {
     color: #fff3df !important;
     -webkit-text-fill-color: #fff3df !important;
-    text-shadow:
-        -1px -1px 1px rgba(35, 22, 12, .8),
-         1px  1px 1px rgba(35, 22, 12, .9),
-         0 2px 4px rgba(0, 0, 0, .85);
+    text-shadow: none !important;
 }
 
 .product-card .product-info-row .product-name {
     color: #fff0d6 !important;
     -webkit-text-fill-color: #fff0d6 !important;
-    text-shadow:
-        -1px -1px 1px rgba(35, 22, 12, .85),
-         1px  1px 1px rgba(35, 22, 12, .95),
-         0 2px 5px rgba(0, 0, 0, .8);
+    text-shadow: none !important;
+}
+
+/* VELLORA — Very Low Shadow */
+.product-card .product-overlay {
+    background: linear-gradient(
+        to bottom,
+        transparent 78%,
+        rgba(25, 17, 12, .06) 86%,
+        rgba(25, 17, 12, .22) 94%,
+        rgba(25, 17, 12, .42) 100%
+    ) !important;
 }
