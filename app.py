@@ -406,6 +406,32 @@ def cart_details():
 
     return items, subtotal
 
+def add_variants_to_products(products):
+    product_ids = [p["id"] for p in products]
+
+    if not product_ids:
+        return products
+
+    with db() as con:
+        variants = con.execute(
+            """
+            SELECT id, product_id, volume, price
+            FROM product_variants
+            WHERE active = 1
+              AND product_id = ANY(%s)
+            ORDER BY id
+            """,
+            (product_ids,),
+        ).fetchall()
+
+    for product in products:
+        product["variants"] = [
+            v for v in variants
+            if v["product_id"] == product["id"]
+        ]
+
+    return products
+
 # ---------------------------------------------------------------------
 # Storefront
 # ---------------------------------------------------------------------
