@@ -3161,45 +3161,59 @@ textarea::placeholder {
 .product-card .product-meta {
     color: #a58d6b !important;
 }
-/* VELLORA — Clean Typography */
+/* VELLORA — Black Gold Editorial */
+
 .product-card .product-meta,
 .product-card .product-meta span {
-    color: #fff3df !important;
-    -webkit-text-fill-color: #fff3df !important;
+    color: #b99a69 !important;
+    -webkit-text-fill-color: #b99a69 !important;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
     text-shadow: none !important;
 }
 
 .product-card .product-info-row .product-name {
-    color: #fff0d6 !important;
-    -webkit-text-fill-color: #fff0d6 !important;
+    background: linear-gradient(
+        110deg,
+        #33251a 0%,
+        #765a35 35%,
+        #c3a36b 52%,
+        #594128 75%,
+        #33251a 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: .2px;
+    line-height: 1.25;
     text-shadow: none !important;
+    transition: background-position .7s ease;
 }
 
-/* VELLORA — Very Low Shadow */
-.product-card .product-overlay {
-    background: linear-gradient(
-        to bottom,
-        transparent 78%,
-        rgba(25, 17, 12, .06) 86%,
-        rgba(25, 17, 12, .22) 94%,
-        rgba(25, 17, 12, .42) 100%
-    ) !important;
+.product-card:hover .product-info-row .product-name {
+    background-position: 100% center;
 }
-/* VELLORA — Clean product card text */
 
 .product-card .product-overlay {
     background: none !important;
 }
 
-.product-card .product-meta,
-.product-card .product-meta span {
-    color: #382719 !important;
-    -webkit-text-fill-color: #382719 !important;
-    text-shadow: none !important;
-}
+@media (max-width: 600px) {
+    .product-card .product-meta,
+    .product-card .product-meta span {
+        font-size: 8px;
+        letter-spacing: .8px;
+    }
 
-.product-card .product-info-row .product-name {
-    color: #382719 !important;
-    -webkit-text-fill-color: #382719 !important;
-    text-shadow: none !important;
+    .product-card .product-info-row .product-name {
+        font-size: 16px;
+    }
 }
