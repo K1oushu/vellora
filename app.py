@@ -453,6 +453,9 @@ def index():
             LIMIT 4
         """).fetchall()
 
+        featured = add_variants_to_products(featured)
+    new_products = add_variants_to_products(new_products)
+
     return render_template(
         "index.html",
         featured=featured,
