@@ -2903,3 +2903,47 @@ textarea::placeholder {
         gap: 16px 10px;
     }
 }
+/* VELLORA — Catalog Luxury Banner */
+.catalog-banner {
+    position: relative;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 55px 45px;
+    border-radius: 18px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(24, 18, 15, 0.72),
+            rgba(24, 18, 15, 0.18)
+        ),
+        url("/static/img/vellora-catalog-banner.webp")
+        center 55% / cover no-repeat;
+}
+
+.catalog-banner .eyebrow,
+.catalog-banner h1,
+.catalog-banner p {
+    position: relative;
+    z-index: 1;
+    color: #E8D7BD;
+}
+
+.catalog-banner h1 {
+    font-size: clamp(36px, 5vw, 58px);
+}
+
+.catalog-banner p {
+    color: #d3c1a8;
+}
+
+@media (max-width: 700px) {
+    .catalog-banner {
+        min-height: 240px;
+        padding: 30px 22px;
+        background-position: center;
+    }
+}
