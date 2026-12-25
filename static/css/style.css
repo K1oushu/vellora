@@ -565,11 +565,10 @@ body::after {
 }
 
 .hero-number {
-    position: absolute;
-    top: 9%;
-    right: 4%;
-    color: #9b8067;
-    font: italic 38px var(--serif);
+    color: #C5A77E;
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: 2px;
 }
 
 /* ===================== TRUST STRIP ===================== */
