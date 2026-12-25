@@ -3627,3 +3627,11 @@ textarea::placeholder {
     border-color: #d3b17e !important;
     box-shadow: 0 8px 24px rgba(41, 32, 25, .35);
 }
+/* VELLORA — ADMIN STATISTICS NUMBERS */
+
+.admin-stats strong,
+.admin-stats h2,
+.admin-stats .stat-number,
+.admin-stats .stat-value {
+    color: #28211D !important;
+}
