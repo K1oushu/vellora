@@ -3241,3 +3241,128 @@ textarea::placeholder {
 .product-card:hover .product-meta span {
     background-position: 100% center;
 }
+
+/* =========================================
+   VELLORA — FINAL PRODUCT CART CONTROLS
+========================================= */
+
+.product-card .product-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 12px;
+    background: #352B24;
+    border-top: 1px solid rgba(197, 167, 126, .22);
+}
+
+.product-card .product-card-cart-form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Выбор объёма */
+.product-card .product-volume-select {
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    padding: 0 12px;
+
+    color: #E8D7BD;
+    background: #28211D;
+    border: 1px solid rgba(197, 167, 126, .4);
+    border-radius: 6px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: .4px;
+
+    cursor: pointer;
+}
+
+.product-card .product-volume-select:focus {
+    border-color: #C5A77E;
+    outline: none;
+}
+
+.product-card .product-volume-select option {
+    color: #E8D7BD;
+    background: #28211D;
+}
+
+/* Компактная кнопка */
+.product-card .product-actions .add-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 10px;
+
+    color: #E8D7BD !important;
+    background: linear-gradient(110deg, #211B17, #49372B, #211B17) !important;
+    border: 1px solid rgba(197, 167, 126, .65) !important;
+    border-radius: 6px;
+
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+/* Иконка корзины */
+.product-card .product-actions .add-button svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: #C5A77E;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Золотистый эффект */
+@media (hover: hover) {
+    .product-card .product-actions .add-button:hover {
+        color: #fff0d3 !important;
+        background: linear-gradient(110deg, #49372B, #725B46, #49372B) !important;
+        border-color: #D8BA8C !important;
+        box-shadow: 0 5px 18px rgba(197, 167, 126, .18);
+        transform: translateY(-2px);
+    }
+}
+
+.product-card .product-actions .add-button:active {
+    transform: scale(.97);
+}
+
+@media (max-width: 700px) {
+    .product-card .product-actions {
+        padding: 8px;
+        gap: 7px;
+    }
+
+    .product-card .product-volume-select {
+        height: 34px;
+        font-size: 10px;
+    }
+
+    .product-card .product-actions .add-button {
+        min-height: 37px;
+        padding: 8px 5px;
+        font-size: 9px;
+        letter-spacing: .4px;
+        gap: 6px;
+    }
+}
+
