@@ -683,17 +683,9 @@ body::after {
 /* Затемнение фотографии снизу */
 
 .product-card .product-image::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(
-    to bottom,
-    rgba(30,22,17,0) 45%,
-    rgba(30,22,17,.03) 70%,
-    rgba(30,22,17,.30) 100%
-);
+    content: none;
 }
+    
 /* Информация поверх фотографии */
 
 .product-card .product-overlay {
