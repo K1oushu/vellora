@@ -26,18 +26,21 @@
 
         <div class="product-overlay">
             <div class="product-card-info">
-                <div class="product-name">{{ p.name }}</div>
+    <div class="product-info-row">
 
-                <div class="product-price">
-                    <b>
-                        {{ '%.0f'|format(p.price * (1-(p.discount or 0)/100)) }} ₽
-                    </b>
+        <div class="product-name">{{ p.name }}</div>
 
-                    {% if p.discount %}
-                    <del>{{ '%.0f'|format(p.price) }} ₽</del>
-                    {% endif %}
-                </div>
-            </div>
+        <div class="product-price">
+            <b>
+                {{ '%.0f'|format(p.price * (1-(p.discount or 0)/100)) }} ₽
+            </b>
+
+            {% if p.discount %}
+            <del>{{ '%.0f'|format(p.price) }} ₽</del>
+            {% endif %}
+        </div>
+    </div>
+</div>
         </div>
 
     </a>
