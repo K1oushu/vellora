@@ -882,6 +882,15 @@ body main .hero .hero-copy h1 {
 .account-glass-panel h1 em {
     color: #38291f !important;
 }
+.add-button::before,
+.add-button::after {
+    content: none !important;
+    display: none !important;
+}
+
+.add-button {
+    background-image: none !important;
+}
 
 
 
