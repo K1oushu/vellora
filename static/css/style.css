@@ -2528,3 +2528,26 @@ a {
     color: #BBA58B;
     letter-spacing: 1.5px;
 }
+/* VELLORA — Dark Editorial */
+
+.editorial {
+    background:
+        radial-gradient(
+            ellipse at 80% 50%,
+            rgba(114, 91, 70, .2),
+            transparent 60%
+        ),
+        #28211D;
+    border-top: 1px solid rgba(197, 167, 126, .2);
+    border-bottom: 1px solid rgba(197, 167, 126, .2);
+    color: #E8D7BD;
+}
+
+.editorial h2,
+.editorial h3 {
+    color: #E8D7BD;
+}
+
+.editorial p {
+    color: #BBA58B;
+}
