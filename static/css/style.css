@@ -3185,3 +3185,21 @@ textarea::placeholder {
         rgba(25, 17, 12, .42) 100%
     ) !important;
 }
+/* VELLORA — Clean product card text */
+
+.product-card .product-overlay {
+    background: none !important;
+}
+
+.product-card .product-meta,
+.product-card .product-meta span {
+    color: #382719 !important;
+    -webkit-text-fill-color: #382719 !important;
+    text-shadow: none !important;
+}
+
+.product-card .product-info-row .product-name {
+    color: #382719 !important;
+    -webkit-text-fill-color: #382719 !important;
+    text-shadow: none !important;
+}
