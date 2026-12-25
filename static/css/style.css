@@ -863,6 +863,12 @@ body main .hero .hero-copy h1 {
         background: rgba(248, 244, 237, 0.38) !important;
     }
 }
+.account-glass-panel {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    box-shadow:
+        0 20px 60px rgba(67, 48, 31, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
 
 
 
