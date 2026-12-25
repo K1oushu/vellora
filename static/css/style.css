@@ -3504,35 +3504,7 @@ textarea::placeholder {
     gap: 10px;
 }
 
-.product-card .product-name-ticket {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: fit-content;
-    max-width: 55%;
-    min-height: 43px;
-    padding: 9px 16px;
 
-    color: #E8C994;
-    background: linear-gradient(145deg, #211914, #302219);
-
-    border: 1px solid rgba(197, 167, 126, .75);
-    border-radius: 12px;
-
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: .5px;
-    line-height: 1.2;
-    text-transform: uppercase;
-    text-align: center;
-
-    box-shadow:
-        0 4px 12px rgba(0, 0, 0, .35),
-        inset 0 1px 3px rgba(255, 220, 170, .08);
-
-    text-shadow: 0 0 8px rgba(197, 167, 126, .2);
-}
 
 @media (max-width: 700px) {
     .product-card .product-name-ticket {
