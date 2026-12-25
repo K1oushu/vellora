@@ -3578,6 +3578,38 @@ textarea::placeholder {
         font-size: 13px;
     }
 }
+   /* VELLORA — GOLD PERFUME NAME TICKET */
+
+.product-card .product-info-row .product-name-ticket {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 55%;
+    min-height: 43px;
+    padding: 9px 16px;
+    color: #E8D7BD !important;
+    background: linear-gradient(135deg, #211914, #403229) !important;
+    border: 1px solid #C5A77E !important;
+    border-radius: 10px;
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: .6px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,.3),
+                inset 0 1px 5px rgba(197,167,126,.15);
+}
+
+@media (max-width: 700px) {
+    .product-card .product-info-row .product-name-ticket {
+        min-height: 36px;
+        padding: 7px 10px;
+        font-size: 13px;
+    }
+}
 
     .product-card .product-info-row .product-price b {
         font-size: 11px;
