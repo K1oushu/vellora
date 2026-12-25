@@ -42,20 +42,17 @@
 
     </a>
 
-
-    <div class="product-actions">
-        <form
-            method="post"
-            action="{{ url_for('quick_add_to_cart', product_id=p.id) }}"
-        >
-            <button class="add-button" type="submit">
-                Добавить в корзину
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M6 7h12l1 14H5L6 7Z"/>
-                    <path d="M9 7a3 3 0 0 1 6 0"/>
-                </svg>
-            </button>
-        </form>
-    </div>
+   <div class="product-actions">
+    <a
+        class="add-button"
+        href="{{ url_for('product_detail', product_id=p.id) }}"
+    >
+        Выбрать объём
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 7h12l1 14H5L6 7Z"/>
+            <path d="M9 7a3 3 0 0 1 6 0"/>
+        </svg>
+    </a>
+</div>
 
 </article>
