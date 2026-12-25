@@ -2412,3 +2412,51 @@ a {
         border: 1px solid currentColor;
     }
 }
+/* Анимированная кнопка только в карточках товаров */
+.product-card .product-actions .add-button {
+    position: relative;
+    overflow: hidden;
+    background: rgba(201, 168, 126, 0.13) !important;
+    color: #f3e5d1 !important;
+    border: 1px solid rgba(218, 187, 145, 0.65) !important;
+    border-radius: 10px;
+    transition: all 0.35s ease;
+}
+
+/* Золотой блик */
+.product-card .product-actions .add-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,0.4),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+}
+
+/* Наведение */
+@media (hover: hover) {
+    .product-card .product-actions .add-button:hover {
+        transform: translateY(-3px);
+        background: rgba(201, 168, 126, 0.3) !important;
+        box-shadow: 0 0 18px rgba(201, 168, 126, 0.3);
+        border-color: #e4c69e !important;
+    }
+
+    .product-card .product-actions .add-button:hover::before {
+        left: 150%;
+    }
+}
+
+/* Нажатие */
+.product-card .product-actions .add-button:active {
+    transform: scale(0.96);
+}
