@@ -138,23 +138,46 @@ body::before {
     transform: scale(1.03);
 }
 
+/* ===================== DARK ELEGANCE BACKGROUND ===================== */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -35px;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            ellipse at 15% 15%,
+            rgba(114, 91, 70, 0.25),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 80%,
+            rgba(91, 65, 45, 0.18),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #28211D,
+            #302923 55%,
+            #211B17
+        );
+    filter: blur(18px);
+    transform: scale(1.03);
+}
+
 body::after {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    opacity: .16;
+    opacity: .10;
     background-image:
         repeating-linear-gradient(
             0deg,
-            rgba(110,85,58,.035) 0px,
-            transparent 1px,
-            transparent 3px
-        ),
-        repeating-linear-gradient(
-            90deg,
-            rgba(255,255,255,.12) 0px,
+            rgba(220, 195, 160, .035) 0px,
             transparent 1px,
             transparent 4px
         );
