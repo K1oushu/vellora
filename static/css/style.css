@@ -1091,6 +1091,66 @@ body main .hero .hero-copy h1 {
     }
 }
 
+/* VELLORA — FROSTED GLASS CARDS */
+
+.product-card {
+    background: rgba(248, 242, 233, 0.13) !important;
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(61, 43, 29, 0.10);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.product-card .product-image {
+    border-radius: 16px 16px 0 0;
+}
+
+.product-card .product-image::after {
+    background: linear-gradient(
+        to bottom,
+        rgba(30, 22, 17, 0.02) 35%,
+        rgba(30, 22, 17, 0.18) 58%,
+        rgba(30, 22, 17, 0.72) 100%
+    );
+}
+
+.product-card .product-overlay {
+    bottom: 20px;
+}
+
+.product-card .product-actions {
+    background: rgba(248, 242, 233, 0.12) !important;
+    padding: 10px 12px 13px;
+}
+
+.product-card .add-button {
+    background: rgba(255, 248, 238, 0.16) !important;
+    border: 1px solid rgba(255, 255, 255, 0.48) !important;
+    color: #fffaf3 !important;
+    border-radius: 30px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 4px 15px rgba(30, 20, 12, 0.10);
+}
+
+.product-card .add-button:hover {
+    background: rgba(255, 248, 238, 0.30) !important;
+    border-color: rgba(255, 255, 255, 0.8) !important;
+}
+
+@media (max-width: 700px) {
+    .product-card {
+        border-radius: 12px;
+    }
+
+    .product-card .product-actions {
+        padding: 7px;
+    }
+}
+
+
 
 
 
