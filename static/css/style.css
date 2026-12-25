@@ -3099,3 +3099,58 @@ textarea::placeholder {
 .detail-copy form button:active {
     transform: scale(.98);
 }
+
+/* VELLORA — Elegant Product Information */
+
+.product-card .product-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 9px;
+}
+
+.product-card .product-info-row .product-name {
+    flex: 1;
+    min-width: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    line-height: 1.2;
+    font-weight: 400;
+    color: #f0e5d4;
+}
+
+.product-card .product-info-row .product-price {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 7px 10px;
+    gap: 5px;
+}
+
+.product-card .product-info-row .product-price b {
+    font-size: 13px;
+}
+
+.product-card .product-info-row .product-price del {
+    font-size: 10px;
+}
+
+@media (max-width: 600px) {
+    .product-card .product-info-row {
+        gap: 6px;
+        align-items: center;
+    }
+
+    .product-card .product-info-row .product-name {
+        font-size: 14px;
+    }
+
+    .product-card .product-info-row .product-price {
+        padding: 6px 8px;
+    }
+
+    .product-card .product-info-row .product-price b {
+        font-size: 11px;
+    }
+}
+
