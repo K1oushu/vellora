@@ -2911,7 +2911,7 @@ textarea::placeholder {
     flex-direction: column;
     justify-content: center;
     padding: 55px 45px;
-    border-radius: 18px;
+    border-radius: 0;
     overflow: hidden;
 
     background:
