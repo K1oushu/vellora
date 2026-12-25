@@ -571,6 +571,21 @@ body::after {
         filter: none;
     }
 }
+/* Более прозрачная шапка VELLORA */
+.header {
+    background: rgba(248, 244, 237, 0.32) !important;
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+    border-bottom: 1px solid rgba(155, 128, 103, 0.18);
+    box-shadow: 0 8px 30px rgba(70, 50, 30, 0.035);
+}/* Более прозрачная шапка VELLORA */
+.header {
+    background: rgba(248, 244, 237, 0.32) !important;
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+    border-bottom: 1px solid rgba(155, 128, 103, 0.18);
+    box-shadow: 0 8px 30px rgba(70, 50, 30, 0.035);
+}
 
 
 
