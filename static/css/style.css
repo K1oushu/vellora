@@ -3153,4 +3153,12 @@ textarea::placeholder {
         font-size: 11px;
     }
 }
+/* VELLORA — Muted Luxury Typography */
+.product-card .product-info-row .product-name {
+    color: #bda987 !important;
+}
+
+.product-card .product-meta {
+    color: #a58d6b !important;
+}
 
