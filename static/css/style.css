@@ -245,6 +245,7 @@ body::after {
     display: flex;
     align-items: center;
     gap: 18px;
+    color: #E8D7BD;
     font-size: 12px;
 }
 
@@ -261,12 +262,14 @@ body::after {
     height: 20px;
     margin-left: 4px;
     border-radius: 50%;
-    background: var(--cream);
+    background: #C5A77E;
+    color: #28211D;
 }
 
 .account-link {
     padding-bottom: 4px;
-    border-bottom: 1px solid var(--accent);
+    border-bottom: 1px solid #C5A77E;
+    color: #E8D7BD;
 }
 
 .text-button,
