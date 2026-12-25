@@ -3365,4 +3365,69 @@ textarea::placeholder {
         gap: 6px;
     }
 }
+/* VELLORA — BRAND & CATEGORY ON PRODUCT CARDS */
+
+.product-card .product-card-top {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 3;
+    display: flex;
+    align-items: flex-start;
+    pointer-events: none;
+}
+
+.product-card .product-card-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 9px 13px;
+    background: rgba(40, 33, 29, .76);
+    border: 1px solid rgba(197, 167, 126, .32);
+    border-radius: 5px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.product-card .product-card-brand span {
+    color: #E8D7BD;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.product-card .product-card-brand small {
+    color: #C5A77E;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 1.3px;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+    .product-card .product-card-top {
+        top: 10px;
+        left: 10px;
+    }
+
+    .product-card .product-card-brand {
+        padding: 7px 9px;
+        gap: 4px;
+    }
+
+    .product-card .product-card-brand span {
+        font-size: 9px;
+        letter-spacing: 1.3px;
+    }
+
+    .product-card .product-card-brand small {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}
 
