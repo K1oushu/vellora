@@ -2862,15 +2862,16 @@ textarea::placeholder {
         border-radius: 12px;
     }
 }
-/* VELLORA — Compact Product Cards */
+/* VELLORA — Smaller Product Cards */
 .products-grid {
-    gap: 20px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
 }
 
 .product-card {
-    border-radius: 14px;
+    border-radius: 12px;
 }
 
 .product-image {
-    aspect-ratio: 4 / 4.5;
+    aspect-ratio: 1 / 1.15;
 }
