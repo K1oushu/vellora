@@ -3053,3 +3053,49 @@ textarea::placeholder {
         letter-spacing: .8px;
     }
 }
+/* VELLORA — Luxury Add to Cart */
+.detail-copy button,
+.detail-copy .add-button,
+.detail-copy form button {
+    background: linear-gradient(
+        135deg,
+        #17120e 0%,
+        #35271c 50%,
+        #17120e 100%
+    ) !important;
+    color: #e8d2a5 !important;
+    -webkit-text-fill-color: #e8d2a5 !important;
+    border: 1px solid #bd995f !important;
+    border-radius: 6px !important;
+    padding: 15px 28px !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: 1.8px !important;
+    text-transform: uppercase;
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, .3),
+        inset 0 0 12px rgba(197, 167, 126, .08);
+    transition: all .35s ease;
+}
+
+.detail-copy button:hover,
+.detail-copy .add-button:hover,
+.detail-copy form button:hover {
+    background: linear-gradient(
+        135deg,
+        #49351f,
+        #72542f,
+        #49351f
+    ) !important;
+    color: #fff0c9 !important;
+    -webkit-text-fill-color: #fff0c9 !important;
+    box-shadow: 0 0 22px rgba(197, 167, 126, .3);
+    transform: translateY(-2px);
+}
+
+.detail-copy button:active,
+.detail-copy .add-button:active,
+.detail-copy form button:active {
+    transform: scale(.98);
+}
