@@ -816,6 +816,7 @@ def login():
             user["password_hash"], password
         ):
             session["user_id"] = user["id"]
+            session.permanent = True
 
             next_url = request.args.get("next", "")
             if next_url.startswith("/") and not next_url.startswith("//"):
