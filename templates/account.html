@@ -7,12 +7,15 @@
     <h1>Личный <em>кабинет</em></h1>
 </section>
 
+<section class="account-banner">
+    <img
+        src="{{ url_for('static', filename='img/account-banner.png') }}"
+        alt="Maison Crivelli Hibiscus Mahajad"
+    >
+</section>
+
 <section class="account-grid">
     <div class="account-card">
-        <div class="account-logo">
-            <img src="{{ url_for('static', filename='img/vellora-logo.webp') }}" alt="VELLORA">
-        </div>
-
         <h2>{{ user.name }}</h2>
         <p>{{ user.email }}</p>
 
