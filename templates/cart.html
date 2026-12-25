@@ -163,10 +163,10 @@
 .empty-cart {
     grid-column: 1 / -1;
     width: 100%;
-    max-width: 1400px;
-    min-height: 600px;
+    max-width: 100%;
+    min-height: 750px;
     margin: 20px auto 50px;
-    padding: 65px 25px;
+    padding: 80px 25px;
 
     display: flex;
     flex-direction: column;
@@ -179,7 +179,7 @@
             rgba(40, 25, 17, .30),
             rgba(40, 25, 17, .40)
         ),
-        url("/static/img/cart-empty-bg.png") center / 100% 100% no-repeat;
+        url("/static/img/cart-empty-bg.png") center / cover no-repeat;
 
     border: none;
     border-radius: 0;
