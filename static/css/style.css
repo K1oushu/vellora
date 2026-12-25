@@ -2505,3 +2505,26 @@ a {
 .product-card .price {
     color: #C5A77E;
 }
+/* VELLORA — Product Card Text */
+
+.product-card h3,
+.product-card .product-name {
+    color: #E8D7BD;
+    font-family: var(--serif);
+}
+
+.product-card p,
+.product-card .product-description {
+    color: #BBA58B;
+}
+
+.product-card .price,
+.product-card .product-price {
+    color: #C5A77E;
+    font-weight: 600;
+}
+
+.product-card .product-brand {
+    color: #BBA58B;
+    letter-spacing: 1.5px;
+}
