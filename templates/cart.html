@@ -215,6 +215,36 @@
     color: #e8d0a8;
     border-color: #c5a77e;
 }
+    /* VELLORA — FULL WIDTH EMPTY CART */
+
+.empty-cart {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: none;
+    min-height: 800px;
+    margin: 20px 0 50px;
+    background: transparent !important;
+    overflow: visible;
+}
+
+.empty-cart::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+
+    background:
+        linear-gradient(
+            rgba(40, 25, 17, .30),
+            rgba(40, 25, 17, .40)
+        ),
+        url("/static/img/cart-empty-bg.png") center / cover no-repeat;
+}
 </style>
 
 <section class="page-hero compact">
