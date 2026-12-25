@@ -339,4 +339,126 @@ button, .btn, a { touch-action: manipulation; }
     }
 }
 
+/* VELLORA — luxury account design */
+
+.account-page {
+    position: relative;
+    padding-bottom: 50px;
+}
+
+.account-hero {
+    position: relative;
+    min-height: 390px;
+    margin-bottom: 34px;
+    overflow: hidden;
+    border-radius: 5px;
+    background:
+        radial-gradient(ellipse at 20% 20%, #e8d8c5 0%, transparent 55%),
+        linear-gradient(120deg, #d9c6ae, #f1e8dc 48%, #cbb49b);
+    display: flex;
+    align-items: center;
+}
+
+.account-hero-image {
+    position: absolute;
+    inset: 0;
+}
+
+.account-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+    display: block;
+}
+
+.account-hero-overlay {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 55px 7%;
+    background: linear-gradient(
+        90deg,
+        rgba(37, 30, 25, .66),
+        rgba(37, 30, 25, .28) 48%,
+        transparent 85%
+    );
+    color: #fff;
+}
+
+.account-hero-overlay .eyebrow {
+    color: #ead8c2;
+    letter-spacing: 3px;
+    font-size: 10px;
+}
+
+.account-hero-overlay h1 {
+    color: #fff;
+    font-size: clamp(38px, 6vw, 66px);
+    margin: 18px 0 12px;
+}
+
+.account-hero-overlay h1 em {
+    color: #e4c9a7;
+}
+
+.account-hero-overlay p {
+    color: rgba(255,255,255,.86);
+    font-size: 14px;
+}
+
+.account-grid {
+    position: relative;
+    z-index: 2;
+}
+
+.account-card {
+    background:
+        radial-gradient(ellipse at top left, #fffdf9 0%, transparent 65%),
+        linear-gradient(145deg, #f8f4ed, #eee6db);
+    border: 1px solid rgba(155,128,103,.22);
+    box-shadow: 0 12px 35px rgba(67,48,31,.06);
+}
+
+.account-card .eyebrow {
+    color: #9b8067;
+    letter-spacing: 2px;
+    font-size: 10px;
+    margin-bottom: 12px;
+}
+
+.account-card h2 {
+    color: #332b25;
+}
+
+.member-perk {
+    background: linear-gradient(120deg, #e8ddce, #f4ede3);
+    border: 1px solid rgba(155,128,103,.22);
+}
+
+@media (max-width: 700px) {
+    .account-hero {
+        min-height: 300px;
+        margin-bottom: 22px;
+    }
+
+    .account-hero-image img {
+        object-position: 58% center;
+    }
+
+    .account-hero-overlay {
+        padding: 35px 7%;
+        background: linear-gradient(
+            90deg,
+            rgba(37, 30, 25, .62),
+            rgba(37, 30, 25, .18)
+        );
+    }
+
+    .account-hero-overlay p {
+        max-width: 240px;
+    }
+}
+
+
 
