@@ -449,7 +449,7 @@ body::after {
 
 .hero-copy > p {
     max-width: 400px;
-    color: #777068;
+    color: #BBA58B;
     font-size: 13px;
     line-height: 1.9;
 }
@@ -499,7 +499,7 @@ body::after {
     align-items: center;
     gap: 15px;
     margin-top: 75px;
-    color: #8d857c;
+    color: #BBA58B;
     font-size: 8px;
     letter-spacing: 2px;
 }
@@ -507,7 +507,7 @@ body::after {
 .hero-foot .line {
     width: 65px;
     height: 1px;
-    background: #b9aa99;
+    background: rgba(197, 167, 126, .55);
 }
 
 .hero-art {
