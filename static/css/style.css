@@ -3613,3 +3613,17 @@ textarea::placeholder {
         padding: 7px 11px !important;
     }
 }
+/* VELLORA — ADMIN ACTION BUTTONS */
+
+.admin-actions .btn {
+    color: #fffaf1 !important;
+    background: linear-gradient(135deg, #393027, #211d19) !important;
+    border: 1px solid #a88a64 !important;
+}
+
+.admin-actions .btn:hover {
+    color: #fffaf1 !important;
+    background: linear-gradient(135deg, #806448, #3a2b20) !important;
+    border-color: #d3b17e !important;
+    box-shadow: 0 8px 24px rgba(41, 32, 25, .35);
+}
