@@ -149,6 +149,25 @@
 .empty-cart .btn {
     align-self: center;
 }
+    /* VELLORA — FIX EMPTY CART ALIGNMENT */
+
+.page-hero.compact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.cart-wrap .empty-cart {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    justify-self: center;
+    align-items: center;
+    text-align: center;
+}
 </style>
 
 <section class="page-hero compact">
