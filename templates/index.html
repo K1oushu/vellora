@@ -551,22 +551,49 @@ body.vellora-home .footer span {
 .audience-heading h2 {
   background: linear-gradient(
     110deg,
-    #4b3526 0%,
-    #a77a4e 25%,
-    #e0bd91 48%,
-    #9b7049 70%,
-    #493525 100%
+    #493525 0%,
+    #9b7049 22%,
+    #e5c69e 42%,
+    #b58a5d 58%,
+    #493525 78%,
+    #9b7049 100%
   );
-  background-size: 220% auto;
+  background-size: 250% auto;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: velloraTextShimmer 6s ease-in-out infinite;
-  filter: drop-shadow(0 2px 5px rgba(151, 111, 73, 0.13));
+  animation: velloraTextShimmer 7s ease-in-out infinite;
+  filter: drop-shadow(0 2px 4px rgba(151,111,73,.12));
 }
 
 .audience-heading h2 em {
-  font-weight: 400;
+  font-weight: 500;
+  color: inherit;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Такой же стиль для «Избранное Vellora» */
+.section-heading h2 {
+  background: linear-gradient(
+    110deg,
+    #493525 0%,
+    #9b7049 22%,
+    #e5c69e 42%,
+    #b58a5d 58%,
+    #493525 78%,
+    #9b7049 100%
+  );
+  background-size: 250% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: velloraTextShimmer 7s ease-in-out infinite;
+  filter: drop-shadow(0 2px 4px rgba(151,111,73,.12));
+}
+
+.section-heading h2 em {
+  font-weight: 500;
+  color: inherit;
   -webkit-text-fill-color: transparent;
 }
 
@@ -579,7 +606,6 @@ body.vellora-home .footer span {
   }
 }
 
-.section-heading h2 em,
 .editorial-copy h2 em {
   color: #ad8058;
   font-weight: 400;
@@ -890,7 +916,8 @@ body.vellora-home .footer span {
   .scene-halo,
   .scene-orbit,
   .scene-particles i,
-  .audience-heading h2 {
+  .audience-heading h2,
+  .section-heading h2 {
     animation: none !important;
   }
 
