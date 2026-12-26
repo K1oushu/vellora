@@ -139,8 +139,6 @@
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: inherit;
-    object-position: inherit;
     display: block;
     transform: translate3d(100%, 0, 0);
     transition: transform .55s cubic-bezier(.22,.61,.36,1);
@@ -274,7 +272,9 @@
         const prev = gallery.querySelector(".gallery-prev");
         const next = gallery.querySelector(".gallery-next");
 
-        if (!image || !link || !controls || !dotsContainer) return;
+        if (!image || !link || !controls || !dotsContainer || !prev || !next) {
+            return;
+        }
 
         controls.hidden = false;
 
@@ -290,36 +290,69 @@
             });
         }
 
-        function showImage(index) {
+        async function showImage(index) {
             if (animating) return;
 
             const nextIndex = (index + images.length) % images.length;
 
             if (nextIndex === current) return;
 
-            const direction = index > current ||
+            const direction = (
+                index > current ||
                 (current === images.length - 1 && nextIndex === 0)
-                ? 1 : -1;
-
-            const incoming = document.createElement("img");
-
-            incoming.className = "gallery-slide-image";
-            incoming.alt = "";
-            incoming.setAttribute("aria-hidden", "true");
+            ) ? 1 : -1;
 
             animating = true;
 
-            incoming.onload = function () {
-                incoming.style.transition = "none";
+            const incoming = image.cloneNode(false);
 
-                incoming.style.transform = direction === 1
-                    ? "translate3d(100%,0,0)"
-                    : "translate3d(-100%,0,0)";
+            incoming.removeAttribute("data-gallery-image");
+            incoming.removeAttribute("id");
+            incoming.classList.add("gallery-slide-image");
 
-                link.appendChild(incoming);
+            incoming.alt = "";
+            incoming.setAttribute("aria-hidden", "true");
+            incoming.loading = "eager";
 
-                incoming.offsetHeight;
+            const computed = window.getComputedStyle(image);
 
+            incoming.style.objectFit = computed.objectFit;
+            incoming.style.objectPosition = computed.objectPosition;
+
+            try {
+                incoming.src = images[nextIndex];
+
+                if (typeof incoming.decode === "function") {
+                    await incoming.decode();
+                } else {
+                    await new Promise((resolve, reject) => {
+                        incoming.onload = resolve;
+                        incoming.onerror = reject;
+                    });
+                }
+            } catch (error) {
+                animating = false;
+                return;
+            }
+
+            incoming.style.transition = "none";
+
+            incoming.style.transform = direction === 1
+                ? "translate3d(100%,0,0)"
+                : "translate3d(-100%,0,0)";
+
+            link.appendChild(incoming);
+
+            image.style.transition = "none";
+            image.style.transform = "translate3d(0,0,0)";
+
+            incoming.offsetHeight;
+            image.offsetHeight;
+
+            image.style.transition = "";
+            incoming.style.transition = "";
+
+            requestAnimationFrame(() => {
                 requestAnimationFrame(() => {
                     image.style.transform = direction === 1
                         ? "translate3d(-100%,0,0)"
@@ -327,44 +360,56 @@
 
                     incoming.style.transform = "translate3d(0,0,0)";
                 });
+            });
 
-                let finished = false;
+            let finished = false;
 
-                function finish() {
-                    if (finished) return;
-                    finished = true;
+            async function finish() {
+                if (finished) return;
+                finished = true;
 
-                    image.style.transition = "none";
-                    image.src = images[nextIndex];
-                    image.style.transform = "translate3d(0,0,0)";
+                clearTimeout(fallbackTimer);
 
-                    incoming.remove();
+                incoming.removeEventListener("transitionend", onTransitionEnd);
 
-                    image.offsetHeight;
+                // Пока новая фотография находится сверху,
+                // незаметно обновляем основное изображение.
+                image.style.transition = "none";
+                image.src = images[nextIndex];
+                image.style.transform = "translate3d(0,0,0)";
 
-                    image.style.transition = "";
-
-                    current = nextIndex;
-                    updateDots(current);
-
-                    animating = false;
+                try {
+                    if (typeof image.decode === "function") {
+                        await image.decode();
+                    }
+                } catch (error) {
+                    // Входящая фотография остаётся видимой,
+                    // даже если основное изображение не удалось декодировать.
                 }
 
-                incoming.addEventListener("transitionend", event => {
-                    if (event.propertyName === "transform") {
-                        finish();
-                    }
-                });
-
-                setTimeout(finish, duration + 100);
-            };
-
-            incoming.onerror = function () {
                 incoming.remove();
-                animating = false;
-            };
 
-            incoming.src = images[nextIndex];
+                image.offsetHeight;
+                image.style.transition = "";
+
+                current = nextIndex;
+                updateDots(current);
+
+                animating = false;
+            }
+
+            function onTransitionEnd(event) {
+                if (
+                    event.target === incoming &&
+                    event.propertyName === "transform"
+                ) {
+                    finish();
+                }
+            }
+
+            incoming.addEventListener("transitionend", onTransitionEnd);
+
+            const fallbackTimer = setTimeout(finish, duration + 180);
         }
 
         images.forEach((url, index) => {
@@ -400,7 +445,8 @@
         }, { passive: true });
 
         gallery.addEventListener("touchend", event => {
-            const difference = event.changedTouches[0].screenX - touchStartX;
+            const difference =
+                event.changedTouches[0].screenX - touchStartX;
 
             if (Math.abs(difference) < 45) return;
 
