@@ -34,7 +34,7 @@
                 <div class="product-card-info">
                     <div class="product-info-row">
 
-                        <div class="product-name-ticket">
+                        <div class="product-name-ticket" title="{{ p.name }}">
                             {{ p.name }}
                         </div>
 
@@ -240,6 +240,40 @@
     .gallery-arrow,
     .gallery-dot {
         transition: none;
+    }
+}
+
+
+/* Название аромата в одну строку рядом с ценой */
+.product-card .product-info-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.product-card .product-name-ticket {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: clamp(10px, 1.05vw, 14px);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.product-card .product-price {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .product-card .product-info-row {
+        gap: 5px;
+    }
+
+    .product-card .product-name-ticket {
+        font-size: 10px;
     }
 }
 </style>
