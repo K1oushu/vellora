@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 {% block title %}VELLORA — Luxury Perfumes{% endblock %}
 {% block body_class %}vellora-home{% endblock %}
@@ -909,6 +910,137 @@ body.vellora-home .footer span {
 
   .club-symbol {
     font-size: 44px;
+  }
+}
+
+/* =========================================
+   VELLORA — SOFT GRADIENT SECTION TRANSITIONS
+========================================= */
+
+/* Hero → преимущества */
+.vellora-hero {
+  position: relative;
+}
+
+.vellora-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(17, 19, 26, 0.45) 55%,
+    #11131a 100%
+  );
+}
+
+/* Преимущества → выбор аромата */
+.trust-strip {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    #11131a 0%,
+    #24201d 48%,
+    #d8cabb 100%
+  );
+  color: #f0e5d9;
+  padding-bottom: 65px;
+}
+
+.audience-section {
+  position: relative;
+  background: linear-gradient(
+    to bottom,
+    #d8cabb 0%,
+    #eee8df 24%,
+    #f7f5f1 75%
+  );
+}
+
+/* Выбор аромата → Избранное */
+.featured-section {
+  position: relative;
+  background: linear-gradient(
+    to bottom,
+    #f7f5f1 0%,
+    #f0e9df 55%,
+    #e8dfd3 100%
+  );
+}
+
+/* Избранное → Editorial */
+.editorial {
+  position: relative;
+  background: linear-gradient(
+    to bottom,
+    #e8dfd3 0%,
+    #efebe5 35%,
+    #e6ddd1 100%
+  );
+}
+
+/* Editorial → Private Club */
+.club {
+  position: relative;
+  background: linear-gradient(
+    115deg,
+    #30271f 0%,
+    #211d1a 45%,
+    #12141b 100%
+  );
+  border: 1px solid rgba(214, 173, 125, 0.18);
+  box-shadow: 0 20px 60px rgba(20, 15, 10, 0.12);
+}
+
+/* Мягкие световые акценты */
+.audience-section::before,
+.featured-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 75%;
+  height: 180px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(198, 160, 117, 0.13),
+    transparent 72%
+  );
+}
+
+/* Контент всегда поверх декоративных переходов */
+.audience-section > *,
+.featured-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Мобильная адаптация */
+@media(max-width:680px) {
+  .vellora-hero::before {
+    height: 100px;
+  }
+
+  .trust-strip {
+    padding-bottom: 48px;
+  }
+
+  .audience-section::before,
+  .featured-section::before {
+    height: 120px;
+    width: 100%;
+  }
+
+  .club {
+    box-shadow: 0 12px 35px rgba(20, 15, 10, 0.15);
   }
 }
 
