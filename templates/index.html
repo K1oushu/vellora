@@ -539,14 +539,46 @@ body.vellora-home .footer span {
   margin-bottom: 34px;
 }
 
+/* Золотистый переливающийся заголовок */
 .audience-heading h2,
 .section-heading h2 {
-  font: 400 clamp(30px,4vw,46px) 'Playfair Display',serif;
+  font: 500 clamp(32px,4vw,48px) 'Playfair Display',serif;
   margin: 12px 0;
-  color: #28231f;
+  color: #493525;
+  letter-spacing: -0.025em;
 }
 
-.audience-heading h2 em,
+.audience-heading h2 {
+  background: linear-gradient(
+    110deg,
+    #4b3526 0%,
+    #a77a4e 25%,
+    #e0bd91 48%,
+    #9b7049 70%,
+    #493525 100%
+  );
+  background-size: 220% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: velloraTextShimmer 6s ease-in-out infinite;
+  filter: drop-shadow(0 2px 5px rgba(151, 111, 73, 0.13));
+}
+
+.audience-heading h2 em {
+  font-weight: 400;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes velloraTextShimmer {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
 .section-heading h2 em,
 .editorial-copy h2 em {
   color: #ad8058;
@@ -857,7 +889,8 @@ body.vellora-home .footer span {
 @media(prefers-reduced-motion:reduce) {
   .scene-halo,
   .scene-orbit,
-  .scene-particles i {
+  .scene-particles i,
+  .audience-heading h2 {
     animation: none !important;
   }
 
