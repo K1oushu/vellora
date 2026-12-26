@@ -2,14 +2,11 @@
 {% extends "base.html" %}
 {% block content %}
 
-<!-- ГЛАВНЫЙ ЭКРАН VELLORA -->
 <section class="hero vellora-hero">
 
   <div class="hero-copy">
     <div class="eyebrow">THE ART OF SCENT · 2026</div>
-
     <h1>Найди аромат,<br><em>который звучит</em><br>как ты.</h1>
-
     <p>{{ tagline }}. Открой коллекцию выразительных композиций для каждого настроения.</p>
 
     <div class="hero-buttons">
@@ -24,7 +21,6 @@
     </div>
   </div>
 
-  <!-- АНИМИРОВАННЫЙ ФЛАКОН -->
   <div class="hero-art perfume-stage">
 
     <div class="perfume-orbit orbit-one"></div>
@@ -42,7 +38,7 @@
     <div class="perfume-bottle-wrap">
       <img
         class="perfume-bottle"
-        src="{{ url_for('static', filename='images/clive-bottle-transparent.png') }}"
+        src="{{ url_for('static', filename='img/clive-bottle-transparent.png') }}"
         alt="Clive Christian Out of the Blue perfume"
       >
     </div>
@@ -53,35 +49,26 @@
     </div>
 
     <div class="hero-number">V.01</div>
-
   </div>
 
 </section>
 
-<!-- ПРЕИМУЩЕСТВА -->
 <section class="trust-strip">
   <span>✦ Тщательно подобранные ароматы</span>
   <span>✦ Подарочная упаковка</span>
   <span>✦ Клубная скидка для участников</span>
 </section>
 
-<!-- СТИЛИ -->
 <style>
-
-/* ГЛАВНЫЙ ЭКРАН */
-
 .vellora-hero {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(
-      ellipse at 76% 48%,
-      rgba(31, 60, 130, .16),
-      transparent 48%
-    );
+  background: radial-gradient(
+    ellipse at 76% 48%,
+    rgba(31,60,130,.16),
+    transparent 48%
+  );
 }
-
-/* ТЕКСТ */
 
 .vellora-hero .hero-copy {
   position: relative;
@@ -91,8 +78,6 @@
 .vellora-hero .hero-copy h1 em {
   color: #647fae;
 }
-
-/* СЦЕНА ФЛАКОНА */
 
 .perfume-stage {
   position: relative;
@@ -105,8 +90,6 @@
   perspective: 1000px;
 }
 
-/* СВЕЧЕНИЕ */
-
 .perfume-glow {
   position: absolute;
   width: 290px;
@@ -118,8 +101,6 @@
   animation: glowPulse 5s ease-in-out infinite;
   z-index: -1;
 }
-
-/* ФЛАКОН */
 
 .perfume-bottle-wrap {
   position: relative;
@@ -137,19 +118,14 @@
   width: min(340px, 75%);
   max-height: 520px;
   object-fit: contain;
-
   filter:
     drop-shadow(0 25px 25px rgba(0,0,0,.24))
     drop-shadow(0 0 20px rgba(40,90,220,.25));
-
   animation: bottleFloat 6s ease-in-out infinite;
-
   transform-style: preserve-3d;
   will-change: transform;
   transition: filter .5s ease;
 }
-
-/* КОЛЬЦА */
 
 .perfume-orbit {
   position: absolute;
@@ -180,8 +156,6 @@
   animation: orbitRotate 45s linear infinite;
 }
 
-/* ЧАСТИЦЫ */
-
 .perfume-particles {
   position: absolute;
   inset: 0;
@@ -200,43 +174,15 @@
   animation: particleFloat 5s ease-in-out infinite;
 }
 
-.perfume-particles span:nth-child(1) {
-  left: 15%; top: 30%; animation-delay: 0s;
-}
-
-.perfume-particles span:nth-child(2) {
-  left: 80%; top: 20%; animation-delay: 1s;
-}
-
-.perfume-particles span:nth-child(3) {
-  left: 75%; top: 75%; animation-delay: 2s;
-}
-
-.perfume-particles span:nth-child(4) {
-  left: 20%; top: 70%; animation-delay: 1.5s;
-}
-
-.perfume-particles span:nth-child(5) {
-  left: 50%; top: 15%; animation-delay: 2.5s;
-}
-
-.perfume-particles span:nth-child(6) {
-  left: 90%; top: 50%; animation-delay: .5s;
-}
-
-.perfume-particles span:nth-child(7) {
-  left: 30%; top: 45%; animation-delay: 3s;
-}
-
-.perfume-particles span:nth-child(8) {
-  left: 65%; top: 85%; animation-delay: 1.8s;
-}
-
-.perfume-particles span:nth-child(9) {
-  left: 10%; top: 85%; animation-delay: 2.2s;
-}
-
-/* ПОДПИСЬ */
+.perfume-particles span:nth-child(1) { left:15%;top:30%;animation-delay:0s; }
+.perfume-particles span:nth-child(2) { left:80%;top:20%;animation-delay:1s; }
+.perfume-particles span:nth-child(3) { left:75%;top:75%;animation-delay:2s; }
+.perfume-particles span:nth-child(4) { left:20%;top:70%;animation-delay:1.5s; }
+.perfume-particles span:nth-child(5) { left:50%;top:15%;animation-delay:2.5s; }
+.perfume-particles span:nth-child(6) { left:90%;top:50%;animation-delay:.5s; }
+.perfume-particles span:nth-child(7) { left:30%;top:45%;animation-delay:3s; }
+.perfume-particles span:nth-child(8) { left:65%;top:85%;animation-delay:1.8s; }
+.perfume-particles span:nth-child(9) { left:10%;top:85%;animation-delay:2.2s; }
 
 .perfume-stage .hero-caption {
   position: absolute;
@@ -267,48 +213,35 @@
   letter-spacing: 3px;
 }
 
-/* АНИМАЦИИ */
-
 @keyframes bottleFloat {
-  0%, 100% {
+  0%,100% {
     transform: translateY(0) rotateY(-7deg) rotateZ(-1deg);
   }
-
   50% {
     transform: translateY(-18px) rotateY(7deg) rotateZ(1deg);
   }
 }
 
 @keyframes glowPulse {
-  0%, 100% {
-    opacity: .12;
-    transform: scale(.85);
-  }
-
-  50% {
-    opacity: .32;
-    transform: scale(1.15);
-  }
+  0%,100% { opacity:.12;transform:scale(.85); }
+  50% { opacity:.32;transform:scale(1.15); }
 }
 
 @keyframes orbitRotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from { transform:rotate(0deg); }
+  to { transform:rotate(360deg); }
 }
 
 @keyframes particleFloat {
-  0%, 100% {
-    transform: translateY(15px) scale(.5);
-    opacity: 0;
+  0%,100% {
+    transform:translateY(15px) scale(.5);
+    opacity:0;
   }
-
   50% {
-    transform: translateY(-25px) scale(1.3);
-    opacity: .8;
+    transform:translateY(-25px) scale(1.3);
+    opacity:.8;
   }
 }
-
-/* КАТЕГОРИИ */
 
 .audience-section {
   padding: 65px 0;
@@ -320,12 +253,12 @@
 }
 
 .audience-heading h2 {
-  font-size: clamp(28px, 4vw, 40px);
+  font-size: clamp(28px,4vw,40px);
 }
 
 .audience-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3,1fr);
   gap: 20px;
 }
 
@@ -354,7 +287,7 @@
   inset: 0;
   background: linear-gradient(
     transparent 15%,
-    rgba(20, 17, 14, .78)
+    rgba(20,17,14,.78)
   );
 }
 
@@ -373,10 +306,7 @@
   letter-spacing: 1px;
 }
 
-/* МОБИЛЬНАЯ ВЕРСИЯ */
-
-@media(max-width: 700px) {
-
+@media(max-width:700px) {
   .perfume-stage {
     min-height: 450px;
     width: 100%;
@@ -387,52 +317,35 @@
     max-height: 390px;
   }
 
-  .orbit-one {
-    width: 280px;
-    height: 280px;
-  }
-
-  .orbit-two {
-    width: 350px;
-    height: 350px;
-  }
-
-  .orbit-three {
-    width: 400px;
-    height: 400px;
-  }
+  .orbit-one { width:280px;height:280px; }
+  .orbit-two { width:350px;height:350px; }
+  .orbit-three { width:400px;height:400px; }
 
   .perfume-stage .hero-number {
-    display: none;
+    display:none;
   }
 
   .audience-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns:1fr;
   }
 
   .audience-card {
-    min-height: 190px;
+    min-height:190px;
   }
 }
 
-/* УВАЖЕНИЕ К НАСТРОЙКАМ АНИМАЦИИ */
-
-@media(prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion:reduce) {
   .perfume-bottle,
   .perfume-glow,
   .perfume-orbit,
   .perfume-particles span {
-    animation: none !important;
+    animation:none !important;
   }
 }
-
 </style>
-
-<!-- РЕАКЦИЯ ФЛАКОНА НА МЫШЬ -->
 
 <script>
 (function() {
-
   const stage = document.querySelector('.perfume-stage');
   const bottle = document.querySelector('.perfume-bottle');
 
@@ -444,70 +357,57 @@
   ) return;
 
   stage.addEventListener('pointermove', function(e) {
-
     const rect = stage.getBoundingClientRect();
-
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    const x = (e.clientX - rect.left) / rect.width - .5;
+    const y = (e.clientY - rect.top) / rect.height - .5;
 
     bottle.style.animation = 'none';
-
     bottle.style.transform =
-      `translateY(${-y * 18}px)
-       rotateY(${x * 22}deg)
-       rotateX(${-y * 12}deg)`;
-
+      `translateY(${-y*18}px) rotateY(${x*22}deg) rotateX(${-y*12}deg)`;
   });
 
   stage.addEventListener('pointerleave', function() {
     bottle.style.transform = '';
     bottle.style.animation = '';
   });
-
 })();
 </script>
 
-<!-- ВЫБОР АРОМАТА -->
-
 <section class="audience-section">
-    <div class="audience-heading">
-        <div class="eyebrow">FIND YOUR SIGNATURE</div>
-        <h2>Выбери свой <em>аромат</em></h2>
-    </div>
+  <div class="audience-heading">
+    <div class="eyebrow">FIND YOUR SIGNATURE</div>
+    <h2>Выбери свой <em>аромат</em></h2>
+  </div>
 
-    <div class="audience-grid">
+  <div class="audience-grid">
+    <a class="audience-card"
+       href="{{ url_for('catalog', audience='Для него') }}"
+       style="background-image:url('https://images.unsplash.com/photo-1594035910387-fea47794261f?w=900')">
+      <div>
+        <h3>Для него</h3>
+        <span>МУЖСКИЕ АРОМАТЫ</span>
+      </div>
+    </a>
 
-        <a class="audience-card"
-           href="{{ url_for('catalog', audience='Для него') }}"
-           style="background-image:url('https://images.unsplash.com/photo-1594035910387-fea47794261f?w=900')">
-            <div>
-                <h3>Для него</h3>
-                <span>МУЖСКИЕ АРОМАТЫ</span>
-            </div>
-        </a>
+    <a class="audience-card"
+       href="{{ url_for('catalog', audience='Для неё') }}"
+       style="background-image:url('https://images.unsplash.com/photo-1541643600914-78b084683601?w=900')">
+      <div>
+        <h3>Для неё</h3>
+        <span>ЖЕНСКИЕ АРОМАТЫ</span>
+      </div>
+    </a>
 
-        <a class="audience-card"
-           href="{{ url_for('catalog', audience='Для неё') }}"
-           style="background-image:url('https://images.unsplash.com/photo-1541643600914-78b084683601?w=900')">
-            <div>
-                <h3>Для неё</h3>
-                <span>ЖЕНСКИЕ АРОМАТЫ</span>
-            </div>
-        </a>
-
-        <a class="audience-card"
-           href="{{ url_for('catalog', audience='Унисекс') }}"
-           style="background-image:url('https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=900')">
-            <div>
-                <h3>Унисекс</h3>
-                <span>АРОМАТЫ БЕЗ ГРАНИЦ</span>
-            </div>
-        </a>
-
-    </div>
+    <a class="audience-card"
+       href="{{ url_for('catalog', audience='Унисекс') }}"
+       style="background-image:url('https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=900')">
+      <div>
+        <h3>Унисекс</h3>
+        <span>АРОМАТЫ БЕЗ ГРАНИЦ</span>
+      </div>
+    </a>
+  </div>
 </section>
-
-<!-- ИЗБРАННОЕ -->
 
 <section class="section" id="featured">
   <div class="section-heading">
@@ -525,8 +425,6 @@
   </div>
 </section>
 
-<!-- О НАС -->
-
 <section class="editorial" id="about">
   <div class="editorial-image">
     <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=1200" alt="Парфюмерная композиция">
@@ -540,17 +438,13 @@
   </div>
 </section>
 
-<!-- КЛУБ -->
-
 <section class="club">
   <div class="club-symbol">V.</div>
-
   <div>
     <div class="eyebrow">VELLORA PRIVATE CLUB</div>
     <h2>Красивые моменты<br>начинаются с привилегий.</h2>
     <p>Создай аккаунт и получи дополнительную скидку {{ member_discount|int }}% на заказ.</p>
   </div>
-
   <a class="btn btn-light" href="{{ url_for('register') }}">Стать участником</a>
 </section>
 
