@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 {% block title %}VELLORA — Luxury Perfumes{% endblock %}
 {% block body_class %}vellora-home{% endblock %}
@@ -44,10 +45,6 @@
   <span>✦ Клубная скидка для участников</span>
 </section>
 
-<div class="holiday-frame">
-  <div class="holiday-branch holiday-branch-left" aria-hidden="true"></div>
-  <div class="holiday-branch holiday-branch-right" aria-hidden="true"></div>
-
 <section class="audience-section">
   <div class="audience-heading">
     <div class="eyebrow">FIND YOUR SIGNATURE</div>
@@ -81,7 +78,6 @@
   </div>
 </section>
 
-</div><!-- /.holiday-frame -->
 
 <section class="editorial" id="about">
   <div class="editorial-image">
@@ -1062,150 +1058,16 @@ body.vellora-home .footer span {
 }
 
 
-/* =========================================
-   VELLORA — CHRISTMAS SIDE BRANCHES
-   Сохранение исходных пропорций + градиенты
-========================================= */
-
-.holiday-frame {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  width: 100%;
+/* Нижняя полоса в точный цвет фона секций */
+.featured-section::after {
+  content: "";
+  display: block;
+  width: 100vw;
+  height: 28px;
+  margin-left: calc(50% - 50vw);
   background: #403229;
 }
 
-/* Ветки сохраняют исходную ширину и пропорции */
-.holiday-branch {
-  position: absolute;
-  z-index: 0;
-  top: 0;
-  bottom: 0;
-  width: 300px;
-  pointer-events: none;
-  background-repeat: no-repeat;
-  filter: brightness(1.12) saturate(1.16) contrast(1.04);
-}
-
-/* Левая ветка */
-.holiday-branch-left {
-  left: 0;
-
-  background-image:
-    linear-gradient(
-      to bottom,
-      #403229 0%,
-      rgba(64,50,41,.65) 9%,
-      transparent 23%,
-      transparent 77%,
-      rgba(64,50,41,.65) 91%,
-      #403229 100%
-    ),
-    linear-gradient(
-      to right,
-      transparent 65%,
-      rgba(64,50,41,.25) 83%,
-      #403229 100%
-    ),
-    url("/static/img/vellora-holiday-left.webp");
-
-  background-size:
-    100% 100%,
-    100% 100%,
-    auto 100%;
-
-  background-position:
-    center,
-    center,
-    left center;
-}
-
-/* Правая ветка */
-.holiday-branch-right {
-  right: 0;
-
-  background-image:
-    linear-gradient(
-      to bottom,
-      #403229 0%,
-      rgba(64,50,41,.65) 9%,
-      transparent 23%,
-      transparent 77%,
-      rgba(64,50,41,.65) 91%,
-      #403229 100%
-    ),
-    linear-gradient(
-      to left,
-      transparent 65%,
-      rgba(64,50,41,.25) 83%,
-      #403229 100%
-    ),
-    url("/static/img/vellora-holiday-right.webp");
-
-  background-size:
-    100% 100%,
-    100% 100%,
-    auto 100%;
-
-  background-position:
-    center,
-    center,
-    right center;
-}
-
-/* Нижний край общей секции плавно переходит в фон */
-.holiday-frame::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 85px;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    #403229 100%
-  );
-}
-
-/* Центральный контент поверх декоративных веток */
-.holiday-frame .audience-section,
-.holiday-frame .featured-section {
-  position: relative;
-  z-index: 2;
-  background: transparent !important;
-}
-
-/* На небольших экранах декор скрывается */
-@media (max-width: 1100px) {
-  .holiday-branch {
-    display: none;
-  }
-}
-
-
-/* VELLORA — центрирование и уменьшение брендов
-   только в карточках блока «Избранное» на главной */
-.featured-section .product-card .product-card-brand {
-    align-items: center;
-    text-align: center;
-    padding: 8px 11px;
-    gap: 4px;
-}
-
-.featured-section .product-card .product-card-brand span {
-    font-size: 10px;
-    letter-spacing: 1.2px;
-    text-align: center;
-}
-
-.featured-section .product-card .product-card-brand small {
-    font-size: 8px;
-    letter-spacing: 1px;
-    text-align: center;
-}
 </style>
 
 <script>
