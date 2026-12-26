@@ -3646,3 +3646,73 @@ textarea::placeholder {
     color: #28211D !important;
     font-weight: 600 !important;
 }
+
+/* =========================================
+   VELLORA — DEEP BLUE EDITORIAL SECTION
+========================================= */
+
+/* Тёмно-синий фон с плавным переходом сверху */
+.editorial {
+    position: relative;
+    isolation: isolate;
+    background:
+        linear-gradient(
+            180deg,
+            #403229 0%,
+            #302d35 13%,
+            #202a3b 38%,
+            #172338 100%
+        ) !important;
+
+    border-top: none !important;
+    border-bottom: 1px solid rgba(197, 167, 126, .22);
+    color: #E8D7BD;
+}
+
+/* Верхний мягкий переход */
+.editorial::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: linear-gradient(
+        180deg,
+        rgba(64, 50, 41, .65),
+        transparent
+    );
+    pointer-events: none;
+}
+
+/* Заголовок */
+.editorial h2,
+.editorial h3 {
+    color: #E8D7BD !important;
+}
+
+/* Текст под заголовком */
+.editorial-copy p {
+    color: #E8D7BD !important;
+    opacity: .92;
+}
+
+/* Кнопка «Найти свою ноту» */
+.editorial .btn,
+.editorial a.btn,
+.editorial-copy a {
+    color: #E8D7BD !important;
+}
+
+/* Золотистый акцент кнопки при наведении */
+.editorial .btn:hover,
+.editorial-copy a:hover {
+    color: #FFF4E2 !important;
+}
+
+/* Изображение */
+.editorial-image img {
+    filter: saturate(.78);
+}
+
