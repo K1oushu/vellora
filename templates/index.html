@@ -1338,7 +1338,7 @@ body.vellora-home .featured-section::after {
   );
 }
 
-/* Низ: синий постепенно возвращается в кофейный */
+/* Низ: сплошная полоса в цвет фона сайта */
 .editorial::after {
   content: "";
   position: absolute;
@@ -1348,15 +1348,8 @@ body.vellora-home .featured-section::after {
   right: 0;
   height: 170px;
   pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(27, 36, 50, .18) 25%,
-    rgba(64, 50, 41, .48) 65%,
-    #403229 100%
-  );
+  background: #403229;
 }
-
 /* Фотография остаётся под градиентом, текст — поверх */
 .editorial-image {
   position: relative;
