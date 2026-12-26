@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 {% block title %}Заказы — VELLORA{% endblock %}
 {% block content %}
@@ -9,6 +8,8 @@
     margin: 40px auto;
     padding: 0 20px;
 }
+
+/* Заголовок */
 .orders-heading {
     display: flex;
     justify-content: space-between;
@@ -16,19 +17,49 @@
     gap: 15px;
     margin-bottom: 30px;
 }
+
 .orders-heading h1 {
     font-family: var(--serif);
     font-size: 42px;
     font-weight: 400;
+    color: #F5EBDD;
 }
+
+.orders-heading p {
+    color: #F5EBDD;
+}
+
+/* Статистика */
+.orders-page .stats span,
+.orders-page .stats b {
+    color: #30251f !important;
+}
+
+/* Карточка заказа — тёмно-синий градиент */
 .order-card {
-    background: #fffdfa;
-    border: 1px solid #e8dfd2;
-    border-radius: 14px;
+    background: radial-gradient(
+        ellipse at 68% 42%,
+        #45536a 0%,
+        #1b2432 30%,
+        #0b0e16 68%,
+        #080a10 100%
+    ) !important;
+
+    border: 1px solid rgba(198, 203, 210, 0.18);
+    border-radius: 12px;
     padding: 24px;
     margin-bottom: 18px;
-    box-shadow: 0 5px 20px rgba(50,35,20,.035);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .18);
+    transition: .25s ease;
 }
+
+.order-card:hover {
+    border-color: #b18a50;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .25);
+}
+
+/* Верх карточки */
 .order-card-top,
 .order-total,
 .order-footer {
@@ -38,123 +69,275 @@
     gap: 15px;
     flex-wrap: wrap;
 }
+
 .order-number {
     font-family: var(--serif);
     font-size: 23px;
+    color: #F5EBDD;
 }
-.order-date,
-.order-customer {
-    color: #827b74;
+
+.order-date {
+    color: #c4cbd5;
     font-size: 13px;
     margin-top: 6px;
 }
+
+/* Бейдж статуса сверху */
+.order-card-top .badge {
+    background: #171d28 !important;
+    color: #F5EBDD !important;
+    border: 1px solid #8e9aab;
+    border-radius: 7px;
+    padding: 9px 13px;
+}
+
+/* Информация о покупателе */
+.order-customer {
+    color: #d3d8df;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 18px;
+}
+
+.order-customer b {
+    color: #F5EBDD;
+    font-weight: 600;
+}
+
+/* Состав заказа */
 .order-items {
     white-space: pre-line;
     line-height: 1.8;
-    color: #51483e;
+    color: #F5EBDD;
     margin: 22px 0;
     font-size: 14px;
 }
+
+/* Итоговая сумма */
 .order-total {
-    border-top: 1px solid #e8dfd2;
+    border-top: 1px solid rgba(198, 203, 210, 0.2);
     padding-top: 17px;
 }
+
+.order-total span {
+    color: #d3d8df;
+    font-size: 14px;
+}
+
 .order-total b {
-    color: #9b8067;
+    display: inline-block;
+    color: #F5EBDD !important;
     font-family: var(--serif);
-    font-size: 25px;
+    font-size: 23px;
+    font-weight: 600;
+    background: #171d28 !important;
+    border: 1px solid #8e9aab;
+    border-radius: 7px;
+    padding: 10px 13px;
 }
+
+/* Нижняя часть карточки */
+.order-footer {
+    margin-top: 16px;
+}
+
+.order-footer > span {
+    color: #d3d8df;
+    font-size: 14px;
+}
+
+/* Выбор статуса */
 .order-status {
-    padding: 10px 12px;
-    border: 1px solid #d8cbb8;
-    border-radius: 8px;
-    background: #fff;
-    color: #51483e;
+    padding: 10px 13px;
+    border: 1px solid #8e9aab;
+    border-radius: 7px;
+    background: #171d28 !important;
+    color: #F5EBDD !important;
+    cursor: pointer;
+    font-size: 14px;
+    min-width: 160px;
 }
+
+.order-status:hover {
+    border-color: #c6a36c;
+}
+
+/* Пустой список */
 .order-empty {
     padding: 45px 20px;
     text-align: center;
-    color: #827b74;
-    border: 1px solid #e8dfd2;
-    border-radius: 14px;
+    color: #F5EBDD;
+    border: 1px solid rgba(198, 203, 210, 0.18);
+    border-radius: 12px;
+    background: radial-gradient(
+        ellipse at 68% 42%,
+        #45536a 0%,
+        #1b2432 30%,
+        #0b0e16 68%,
+        #080a10 100%
+    );
 }
-@media(max-width:600px) {
-    .orders-heading h1 {font-size:32px}
-    .order-card {padding:17px}
-    .order-footer form {width:100%}
-    .order-status {width:100%}
+
+.order-empty h2 {
+    color: #F5EBDD;
+}
+
+.order-empty p {
+    color: #c4cbd5;
+}
+
+/* Мобильная версия */
+@media(max-width: 600px) {
+    .orders-page {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .orders-heading {
+        align-items: flex-start;
+    }
+
+    .orders-heading h1 {
+        font-size: 32px;
+    }
+
+    .order-card {
+        padding: 18px;
+    }
+
+    .order-card-top {
+        align-items: flex-start;
+    }
+
+    .order-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .order-footer form {
+        width: 100%;
+    }
+
+    .order-status {
+        width: 100%;
+    }
+
+    .order-total {
+        align-items: center;
+    }
+
+    .order-total b {
+        font-size: 20px;
+    }
 }
 </style>
 
+
 <section class="orders-page">
+
     <div class="orders-heading">
         <div>
             <div class="eyebrow">VELLORA · CONTROL ROOM</div>
             <h1>Управление <em>заказами</em></h1>
             <p>Все заказы и информация о покупателях.</p>
         </div>
+
         <a href="{{ url_for('admin') }}" class="btn btn-outline">
             Назад
         </a>
     </div>
+
 
     <div class="stats">
         <div>
             <span>Всего заказов</span>
             <b>{{ orders|length }}</b>
         </div>
+
         <div>
             <span>Новые</span>
             <b>{{ new_orders_count }}</b>
         </div>
     </div>
 
+
     {% for o in orders %}
+
     <article class="order-card" id="order-{{ o.id }}">
+
         <div class="order-card-top">
+
             <div>
-                <div class="order-number">Заказ №{{ o.id }}</div>
+                <div class="order-number">
+                    Заказ №{{ o.id }}
+                </div>
+
                 <div class="order-date">
                     {{ o.created_at.strftime('%d.%m.%Y · %H:%M') if o.created_at else '' }}
                 </div>
             </div>
-            <span class="badge">{{ o.status }}</span>
+
+            <span class="badge">
+                {{ o.status }}
+            </span>
+
         </div>
+
 
         <div class="order-customer">
             Покупатель: <b>{{ o.customer_name }}</b><br>
             Email: {{ o.email }}
         </div>
 
-        <div class="order-items">{{ o.items|replace(' | ', '\n') }}</div>
+
+        <div class="order-items">
+            {{ o.items|replace(' | ', '\n') }}
+        </div>
+
 
         <div class="order-total">
             <span>Итого к оплате</span>
             <b>{{ '%.0f'|format(o.total) }} ₽</b>
         </div>
 
+
         <div class="order-footer">
+
             <span>Статус заказа</span>
+
             <form method="post"
                   action="{{ url_for('update_order', order_id=o.id) }}">
-                <select class="order-status" name="status"
+
+                <select class="order-status"
+                        name="status"
                         onchange="this.form.submit()">
+
                     {% for s in ['Новый','В обработке','Отправлен','Завершён','Отменён'] %}
+
                     <option value="{{ s }}"
                         {% if s == o.status %}selected{% endif %}>
                         {{ s }}
                     </option>
+
                     {% endfor %}
+
                 </select>
+
             </form>
+
         </div>
+
     </article>
+
     {% else %}
+
     <div class="order-empty">
         <h2>Заказов пока нет</h2>
         <p>Когда покупатели оформят заказы, они появятся здесь.</p>
     </div>
+
     {% endfor %}
+
 </section>
 
 {% endblock %}
