@@ -5,6 +5,7 @@
 
 
 <style>
+
 .admin-toggles {
     display: flex;
     flex-wrap: wrap;
@@ -29,29 +30,73 @@
     margin: 0;
 }
 
+.admin-product-info {
+    min-width: 0;
+}
+
+/* Общий стиль кнопок администратора */
+.admin-actions .btn,
+.toggle-button,
+.admin-row .danger-link,
+.admin-row form button {
+    background: #30251f !important;
+    color: #f5eadb !important;
+    border: 1px solid #b18a50 !important;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+    transition: .2s ease;
+}
+
+/* Кнопки в верхней панели */
+.admin-actions .btn {
+    font-size: 14px !important;
+}
+
+/* Кнопки переключателей */
 .toggle-button {
-    border: 1px solid #ded8ce;
-    border-radius: 20px;
-    background: #fff;
-    color: #756b5e;
     padding: 7px 11px;
     font-size: 12px;
     cursor: pointer;
-    transition: .2s;
 }
 
 .toggle-button.is-on {
-    background: #faf6ef;
-    border-color: #b18a50;
-    color: #876633;
+    background: #49372b !important;
+    color: #ffffff !important;
 }
 
-.toggle-button:hover {
-    border-color: #b18a50;
+/* Наведение */
+.admin-actions .btn:hover,
+.toggle-button:hover,
+.admin-row .danger-link:hover,
+.admin-row form button:hover {
+    background: #49372b !important;
+    color: #ffffff !important;
+    border-color: #c6a36c !important;
 }
 
-.admin-product-info {
-    min-width: 0;
+/* Ссылки и действия в каталоге */
+.admin-row a {
+    color: #795629;
+}
+
+/* Читаемость панели */
+.admin-top h1,
+.admin-top p,
+.stats span,
+.stats b,
+.admin-row,
+.admin-row span,
+.admin-row b,
+.admin-row small,
+.admin-section h2,
+.section-heading span {
+    color: #30251f;
+}
+
+.stats b {
+    font-size: 26px !important;
+    font-weight: 600 !important;
 }
 
 @media (max-width: 700px) {
@@ -64,62 +109,7 @@
         min-height: 36px;
     }
 }
-    /* Исправление читаемости панели администратора */
 
-/* Цифры статистики */
-.admin-top h1,
-.admin-top p,
-.stats span,
-.stats b {
-    color: #30251f !important;
-}
-
-.stats b {
-    font-size: 26px !important;
-    font-weight: 600 !important;
-}
-
-/* Кнопка добавления товара */
-.admin-actions .btn-dark {
-    background: #30251f !important;
-    color: #f5eadb !important;
-    border: 1px solid #b18a50 !important;
-    font-size: 14px !important;
-    font-weight: 600 !important;
-    opacity: 1 !important;
-}
-
-.admin-actions .btn-dark:hover {
-    background: #49372b !important;
-    color: #ffffff !important;
-}
-
-/* Остальные кнопки панели */
-.admin-actions .btn-outline {
-    color: #30251f !important;
-    border-color: #b18a50 !important;
-    font-weight: 500 !important;
-}
-
-/* Заголовки и значения таблицы */
-.admin-row,
-.admin-row span,
-.admin-row b,
-.admin-row small,
-.admin-section h2,
-.section-heading span {
-    color: #30251f;
-}
-
-/* Кнопки переключателей */
-.toggle-button {
-    color: #49372b !important;
-    font-weight: 500 !important;
-}
-
-.toggle-button.is-on {
-    color: #795629 !important;
-}
 </style>
 
 
