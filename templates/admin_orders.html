@@ -35,7 +35,7 @@
     color: #30251f !important;
 }
 
-/* Карточка заказа — тёмно-синий градиент */
+/* Карточка заказа */
 .order-card {
     background: radial-gradient(
         ellipse at 68% 42%,
@@ -82,7 +82,7 @@
     margin-top: 6px;
 }
 
-/* Бейдж статуса сверху */
+/* Бейдж статуса */
 .order-card-top .badge {
     background: #171d28 !important;
     color: #F5EBDD !important;
@@ -106,11 +106,72 @@
 
 /* Состав заказа */
 .order-items {
-    white-space: pre-line;
-    line-height: 1.8;
-    color: #F5EBDD;
     margin: 22px 0;
+    padding: 18px;
+    background: rgba(8, 10, 16, 0.45);
+    border: 1px solid rgba(198, 203, 210, 0.18);
+    border-radius: 9px;
+}
+
+.order-items-heading {
+    color: #F5EBDD;
+    font-family: var(--serif);
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(198, 203, 210, 0.15);
+}
+
+.order-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.order-item:first-of-type {
+    padding-top: 0;
+}
+
+.order-item-info {
+    min-width: 0;
+}
+
+.order-item-name {
+    color: #F5EBDD;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.order-item-volume {
+    color: #b9c1cd;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.order-item-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+    text-align: right;
+}
+
+.order-item-quantity {
+    color: #F5EBDD;
     font-size: 14px;
+}
+
+.order-item-price {
+    color: #c4cbd5;
+    font-size: 12px;
 }
 
 /* Итоговая сумма */
@@ -211,6 +272,19 @@
         align-items: flex-start;
     }
 
+    .order-item {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .order-item-name {
+        font-size: 14px;
+    }
+
+    .order-item-details {
+        min-width: 85px;
+    }
+
     .order-footer {
         flex-direction: column;
         align-items: stretch;
@@ -292,8 +366,69 @@
         </div>
 
 
+        <!-- Состав заказа -->
         <div class="order-items">
-            {{ o.items|replace(' | ', '\n') }}
+
+            <div class="order-items-heading">
+                Состав заказа
+            </div>
+
+            {% for item in o.items.split(' | ') %}
+
+                {% set item_parts = item.split(' — ') %}
+
+                {% if item_parts|length >= 3 %}
+
+                    {% set purchase_parts = item_parts[2].split(' × ') %}
+
+                    <div class="order-item">
+
+                        <div class="order-item-info">
+
+                            <div class="order-item-name">
+                                {{ item_parts[0] }}
+                            </div>
+
+                            <div class="order-item-volume">
+                                Объём: {{ item_parts[1] }}
+                            </div>
+
+                        </div>
+
+                        <div class="order-item-details">
+
+                            {% if purchase_parts|length >= 2 %}
+
+                                <div class="order-item-quantity">
+                                    {{ purchase_parts[0] }}
+                                </div>
+
+                                <div class="order-item-price">
+                                    {{ purchase_parts[1] }} за шт.
+                                </div>
+
+                            {% else %}
+
+                                <div class="order-item-quantity">
+                                    {{ item_parts[2] }}
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="order-item-name">
+                        {{ item }}
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
         </div>
 
 
