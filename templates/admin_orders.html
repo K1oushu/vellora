@@ -373,7 +373,7 @@
                 Состав заказа
             </div>
 
-            {% for item in o.items.split(' | ') %}
+            {% for item in o['items'].split(' | ') %}
 
                 {% set item_parts = item.split(' — ') %}
 
