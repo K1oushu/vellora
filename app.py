@@ -95,7 +95,6 @@ def init_db():
             )
         """)
 
-        # Дополнительные фотографии товаров.
         con.execute("""
             CREATE TABLE IF NOT EXISTS product_images (
                 id BIGSERIAL PRIMARY KEY,
@@ -124,7 +123,6 @@ def init_db():
             )
         """)
 
-        # Сохраняем совместимость с уже существующими товарами.
         con.execute("""
             INSERT INTO product_variants (product_id, volume, price)
             SELECT p.id, 'Объём не указан', p.price
@@ -170,7 +168,6 @@ def init_db():
             "SELECT COUNT(*) AS count FROM products"
         ).fetchone()["count"]
 
-        # Демонстрационные товары добавляются только в пустой каталог.
         if product_count == 0:
             samples = [
                 (
@@ -246,7 +243,6 @@ def init_db():
                 (key, value),
             )
 
-        # Администратор создаётся только если такого email ещё нет.
         admin_email = os.environ.get("ADMIN_EMAIL", "").strip().lower()
         admin_password = os.environ.get("ADMIN_PASSWORD", "")
 
@@ -651,7 +647,7 @@ def add_to_cart(product_id):
         requested_qty = int(request.form.get("qty", 1))
     except (TypeError, ValueError):
         flash("Выберите объём товара.", "error")
-        return redirect(url_for("product_detail", product_id=product_id))
+        return redirect(request.referrer or url_for("catalog"))
 
     requested_qty = max(1, min(20, requested_qty))
 
@@ -671,7 +667,7 @@ def add_to_cart(product_id):
 
     if not variant:
         flash("Выбранный объём недоступен.", "error")
-        return redirect(url_for("product_detail", product_id=product_id))
+        return redirect(request.referrer or url_for("catalog"))
 
     cart_data = get_cart()
     key = f"v_{variant_id}"
@@ -683,9 +679,12 @@ def add_to_cart(product_id):
 
     cart_data[key] = min(20, current_qty + requested_qty)
     session["cart"] = cart_data
+    session.modified = True
 
-    flash("Добавили в корзину.", "success")
-    return redirect(url_for("cart"))
+    flash("Аромат добавлен в корзину.", "success")
+
+    # Остаёмся на странице, откуда добавили товар.
+    return redirect(request.referrer or url_for("catalog"))
 
 
 @app.post("/cart/update")
@@ -1038,7 +1037,6 @@ def admin():
 )
 @admin_required
 def edit_product(product_id=None):
-    # Загружаем товар и его действующие объёмы.
     with db() as con:
         product = (
             con.execute(
@@ -1060,7 +1058,6 @@ def edit_product(product_id=None):
             if product_id else []
         )
 
-        # Загружаем дополнительные фотографии товара.
         extra_images = (
             con.execute(
                 """
@@ -1079,12 +1076,10 @@ def edit_product(product_id=None):
     )
 
     if request.method == "POST":
-        # Получаем дополнительные ссылки из формы.
         raw_extra_image_urls = request.form.get(
             "extra_image_urls", ""
         )
 
-        # Убираем пустые строки и повторяющиеся ссылки.
         extra_image_urls_list = []
         seen_image_urls = set()
 
@@ -1213,7 +1208,6 @@ def edit_product(product_id=None):
                     data,
                 ).fetchone()["id"]
 
-            # Обновляем варианты объёмов, сохраняя прежнюю логику.
             con.execute(
                 """
                 UPDATE product_variants
@@ -1237,7 +1231,6 @@ def edit_product(product_id=None):
                     (saved_product_id, volume, variant_price),
                 )
 
-            # Обновляем только дополнительные фотографии этого товара.
             con.execute(
                 """
                 DELETE FROM product_images
@@ -1246,7 +1239,6 @@ def edit_product(product_id=None):
                 (saved_product_id,),
             )
 
-            # Записываем новые ссылки в указанном порядке.
             for sort_order, image_url in enumerate(
                 extra_image_urls_list
             ):
