@@ -34,7 +34,7 @@
     min-width: 0;
 }
 
-/* Общий стиль кнопок администратора */
+/* Единый стиль кнопок */
 .admin-actions .btn,
 .toggle-button,
 .admin-row .danger-link,
@@ -48,12 +48,10 @@
     transition: .2s ease;
 }
 
-/* Кнопки в верхней панели */
 .admin-actions .btn {
     font-size: 14px !important;
 }
 
-/* Кнопки переключателей */
 .toggle-button {
     padding: 7px 11px;
     font-size: 12px;
@@ -65,7 +63,6 @@
     color: #ffffff !important;
 }
 
-/* Наведение */
 .admin-actions .btn:hover,
 .toggle-button:hover,
 .admin-row .danger-link:hover,
@@ -75,23 +72,26 @@
     border-color: #c6a36c !important;
 }
 
-/* Ссылки и действия в каталоге */
-.admin-row a {
-    color: #795629;
-}
-
-/* Читаемость панели */
+/* Основной текст панели — молочно-белый */
 .admin-top h1,
+.admin-top h1 em,
 .admin-top p,
-.stats span,
-.stats b,
+.admin-top .eyebrow,
+.admin-section h2,
+.section-heading span,
 .admin-row,
 .admin-row span,
 .admin-row b,
 .admin-row small,
-.admin-section h2,
-.section-heading span {
-    color: #30251f;
+.admin-row a,
+.admin-row.admin-head span {
+    color: #F5EBDD !important;
+}
+
+/* Статистика — тёмные цифры и подписи */
+.stats span,
+.stats b {
+    color: #30251f !important;
 }
 
 .stats b {
@@ -99,6 +99,32 @@
     font-weight: 600 !important;
 }
 
+/* Данные заказов — тёмные для читаемости */
+.order-row,
+.order-row b,
+.order-row span,
+.order-right,
+.order-right b {
+    color: #30251f !important;
+}
+
+/* Статус заказа */
+.order-right select {
+    color: #30251f !important;
+    background: #fffdf9 !important;
+    border: 1px solid #b18a50 !important;
+}
+
+/* Ссылки и действия */
+.admin-row a {
+    color: #F5EBDD !important;
+}
+
+#pushStatus {
+    color: #F5EBDD !important;
+}
+
+/* Мобильная версия */
 @media (max-width: 700px) {
     .admin-toggles {
         flex-direction: column;
@@ -109,40 +135,7 @@
         min-height: 36px;
     }
 }
-/* Молочно-белый текст панели администратора */
-.admin-top h1,
-.admin-top p,
-.admin-top .eyebrow,
-.stats span,
-.stats b,
-.admin-section h2,
-.section-heading span,
-.admin-row,
-.admin-row span,
-.admin-row b,
-.admin-row small,
-.admin-row a,
-.order-row,
-.order-row b,
-.order-row span,
-.order-right,
-.order-right b {
-    color: #F5EBDD !important;
-}
-    /* Возвращаем тёмный цвет цифрам статистики */
-.stats span,
-.stats b {
-    color: #30251f !important;
-}
 
-/* Цифры и данные в блоке заказов */
-.order-row,
-.order-row b,
-.order-row span,
-.order-right,
-.order-right b {
-    color: #30251f !important;
-}
 </style>
 
 
