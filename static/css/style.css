@@ -3766,3 +3766,18 @@ textarea::placeholder {
         letter-spacing: .3px !important;
     }
 }
+
+/* VELLORA — SLIGHTLY LARGER PERFUME NAMES ON HOMEPAGE ONLY */
+body.vellora-home .product-card .product-info-row .product-name-ticket {
+    font-size: 10px !important;
+    padding: 6px 7px !important;
+    letter-spacing: .45px !important;
+}
+
+@media (max-width: 700px) {
+    body.vellora-home .product-card .product-info-row .product-name-ticket {
+        font-size: 9px !important;
+        padding: 5px 6px !important;
+        letter-spacing: .35px !important;
+    }
+}
