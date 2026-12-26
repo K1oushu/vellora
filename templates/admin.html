@@ -182,13 +182,17 @@
     overflow-wrap: anywhere;
 }
 
-/* Сумма заказа — немного выше */
+/* Сумма заказа — в такой же плашке, как статус */
 .admin-section .order-right > b {
+    display: inline-block;
     color: #F5EBDD !important;
     font-size: 19px;
-    display: block;
+    font-weight: 600;
+    background: #171d28 !important;
+    border: 1px solid #8e9aab !important;
+    border-radius: 7px;
+    padding: 10px 13px;
     margin-bottom: 8px;
-    transform: translateY(-4px);
 }
 
 /* Выбор статуса */
