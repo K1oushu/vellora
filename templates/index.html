@@ -914,14 +914,10 @@ body.vellora-home .footer span {
 }
 
 /* =========================================
-   VELLORA — SOFT GRADIENT SECTION TRANSITIONS
+   VELLORA — GRADIENT SECTION TRANSITIONS
 ========================================= */
 
-/* Hero → преимущества */
-.vellora-hero {
-  position: relative;
-}
-
+/* Синий Hero плавно переходит в кофейный */
 .vellora-hero::before {
   content: "";
   position: absolute;
@@ -929,41 +925,45 @@ body.vellora-home .footer span {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 150px;
+  height: 170px;
   pointer-events: none;
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(17, 19, 26, 0.45) 55%,
-    #11131a 100%
+    rgba(36, 39, 43, 0.35) 30%,
+    rgba(53, 43, 34, 0.75) 68%,
+    #28211d 100%
   );
 }
 
-/* Преимущества → выбор аромата */
+/* Кофейная полоса преимуществ */
 .trust-strip {
   position: relative;
   z-index: 1;
   background: linear-gradient(
-    to bottom,
-    #11131a 0%,
-    #24201d 48%,
-    #d8cabb 100%
+    180deg,
+    #28211d 0%,
+    #30251d 55%,
+    #403229 100%
   );
-  color: #f0e5d9;
-  padding-bottom: 65px;
+  color: #e8d7bd;
+  padding: 24px 20px;
 }
 
+/* Переход от кофейного к светлому фону */
 .audience-section {
   position: relative;
   background: linear-gradient(
     to bottom,
-    #d8cabb 0%,
-    #eee8df 24%,
-    #f7f5f1 75%
+    #403229 0%,
+    #62503e 8%,
+    #b9a48d 22%,
+    #eee8df 48%,
+    #f7f5f1 85%
   );
 }
 
-/* Выбор аромата → Избранное */
+/* Плавное продолжение светлого фона */
 .featured-section {
   position: relative;
   background: linear-gradient(
@@ -998,8 +998,8 @@ body.vellora-home .footer span {
   box-shadow: 0 20px 60px rgba(20, 15, 10, 0.12);
 }
 
-/* Мягкие световые акценты */
-.audience-section::before,
+/* Мягкие золотистые световые акценты */
+.audience-section::after,
 .featured-section::before {
   content: "";
   position: absolute;
@@ -1016,7 +1016,7 @@ body.vellora-home .footer span {
   );
 }
 
-/* Контент всегда поверх декоративных переходов */
+/* Контент располагается поверх декоративных эффектов */
 .audience-section > *,
 .featured-section > * {
   position: relative;
@@ -1029,11 +1029,7 @@ body.vellora-home .footer span {
     height: 100px;
   }
 
-  .trust-strip {
-    padding-bottom: 48px;
-  }
-
-  .audience-section::before,
+  .audience-section::after,
   .featured-section::before {
     height: 120px;
     width: 100%;
