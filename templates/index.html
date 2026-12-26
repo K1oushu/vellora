@@ -45,10 +45,6 @@
   <span>✦ Клубная скидка для участников</span>
 </section>
 
-<div class="holiday-frame">
-  <div class="holiday-branch holiday-branch-left" aria-hidden="true"></div>
-  <div class="holiday-branch holiday-branch-right" aria-hidden="true"></div>
-
 <section class="audience-section">
   <div class="audience-heading">
     <div class="eyebrow">FIND YOUR SIGNATURE</div>
@@ -82,7 +78,6 @@
   </div>
 </section>
 
-</div><!-- /.holiday-frame -->
 
 <section class="editorial" id="about">
   <div class="editorial-image">
@@ -1063,159 +1058,255 @@ body.vellora-home .footer span {
 }
 
 
+/* Единый цвет фона: центральная область, боковые поля и нижняя полоса */
+body.vellora-home,
+body.vellora-home main,
+body.vellora-home .audience-section,
+body.vellora-home .featured-section {
+  background-color: #403229 !important;
+}
+
+/* Нижняя полоса на всю ширину экрана — точно в тот же цвет */
+body.vellora-home .featured-section::after {
+  content: "";
+  display: block;
+  width: 100vw;
+  height: 28px;
+  margin-left: calc(50% - 50vw);
+  background-color: #403229 !important;
+}
+
+
 /* =========================================
-   VELLORA — CHRISTMAS SIDE BRANCHES
+   VELLORA — EDITORIAL SECTION REFINEMENT
+   Молочный текст, золотистый градиент и 3D-кнопка
 ========================================= */
 
-.holiday-frame {
+/* Плавное продолжение фона секции «Избранное Vellora» */
+.editorial {
   position: relative;
-  isolation: isolate;
+  margin-top: 0 !important;
   overflow: hidden;
-  width: 100%;
-  background: #403229;
+  background: linear-gradient(
+    to bottom,
+    #403229 0%,
+    #403229 12%,
+    #514033 62%,
+    #66513e 100%
+  ) !important;
 }
 
-/* Делаем боковые ветки заметнее, сохраняя свободное место для контента */
-.holiday-branch {
-  position: absolute;
-  z-index: 0;
-  top: 0;
-  bottom: 0;
-  width: min(300px, calc((100vw - 1320px) / 2));
-  pointer-events: none;
-  background-repeat: no-repeat;
-  filter: brightness(1.18) saturate(1.24) contrast(1.07);
+/* Заголовок в той же золотисто-молочной гамме, что и заголовки выше */
+.editorial-copy h2 {
+  background: linear-gradient(
+    110deg,
+    #493525 0%,
+    #9b7049 18%,
+    #e5c69e 38%,
+    #f0dfc8 48%,
+    #b58a5d 64%,
+    #493525 82%,
+    #9b7049 100%
+  );
+  background-size: 250% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: velloraTextShimmer 7s ease-in-out infinite;
+  filter: drop-shadow(0 2px 7px rgba(20, 12, 7, .22));
 }
 
-/* Левая ветка: мягкое слияние только у внутреннего края и по вертикали */
-.holiday-branch-left {
-  left: 0;
-  background-image:
-    linear-gradient(
-      to bottom,
-      #403229 0%,
-      rgba(64, 50, 41, 0) 6%,
-      rgba(64, 50, 41, 0) 94%,
-      #403229 100%
-    ),
-    linear-gradient(
-      to right,
-      rgba(64, 50, 41, 0) 0%,
-      rgba(64, 50, 41, 0) 84%,
-      rgba(64, 50, 41, .18) 100%
-    ),
-    url("/static/img/vellora-holiday-left.webp");
-  background-size: 100% 100%, 100% 100%, 100% 100%;
-  background-position: center, center, left center;
+.editorial-copy h2 em {
+  color: inherit;
+  -webkit-text-fill-color: transparent;
+  font-weight: 400;
 }
 
-/* Правая ветка */
-.holiday-branch-right {
-  right: 0;
-  background-image:
-    linear-gradient(
-      to bottom,
-      #403229 0%,
-      rgba(64, 50, 41, 0) 6%,
-      rgba(64, 50, 41, 0) 94%,
-      #403229 100%
-    ),
-    linear-gradient(
-      to left,
-      rgba(64, 50, 41, 0) 0%,
-      rgba(64, 50, 41, 0) 84%,
-      rgba(64, 50, 41, .18) 100%
-    ),
-    url("/static/img/vellora-holiday-right.webp");
-  background-size: 100% 100%, 100% 100%, 100% 100%;
-  background-position: center, center, right center;
+/* Описание — мягкий молочно-белый */
+.editorial-copy p {
+  color: #eadfD2 !important;
+  line-height: 1.85;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .14);
 }
 
-/* Центральные секции остаются поверх декора */
-.holiday-frame .audience-section,
-.holiday-frame .featured-section {
+/* Элегантная кнопка с молочной надписью и объёмным эффектом */
+.editorial-copy a.btn.btn-outline {
   position: relative;
-  z-index: 1;
-  background-color: #403229;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 28px;
+  min-height: 52px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(232, 215, 189, .72);
+  border-radius: 5px;
+  background: linear-gradient(
+    145deg,
+    rgba(232, 215, 189, .17) 0%,
+    rgba(87, 65, 48, .72) 48%,
+    rgba(37, 28, 22, .92) 100%
+  );
+  color: #f0e5d6 !important;
+  -webkit-text-fill-color: #f0e5d6;
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  box-shadow:
+    0 5px 0 rgba(25, 18, 13, .72),
+    0 10px 22px rgba(12, 8, 5, .28),
+    inset 0 1px 0 rgba(255, 245, 230, .32);
+  transform: perspective(700px) translateY(0) rotateX(0deg);
+  transform-style: preserve-3d;
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease,
+    background .35s ease;
+  animation: velloraEditorialButtonFloat 5s ease-in-out infinite;
 }
 
-/* На экранах, где боковых полей недостаточно, ветки скрываем */
-@media (max-width: 1500px) {
-  .holiday-branch {
-    display: none;
+.editorial-copy a.btn.btn-outline::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -60%;
+  left: -75%;
+  width: 48%;
+  height: 220%;
+  transform: rotate(25deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 246, 232, .24),
+    transparent
+  );
+  transition: left .65s ease;
+}
+
+.editorial-copy a.btn.btn-outline:hover {
+  color: #fff5e9 !important;
+  border-color: #f0d9bb;
+  background: linear-gradient(
+    145deg,
+    rgba(232, 215, 189, .25) 0%,
+    rgba(112, 82, 57, .9) 50%,
+    rgba(45, 32, 23, .98) 100%
+  );
+  transform: perspective(700px) translateY(-5px) rotateX(7deg);
+  box-shadow:
+    0 9px 0 rgba(25, 18, 13, .72),
+    0 18px 30px rgba(12, 8, 5, .38),
+    inset 0 1px 0 rgba(255, 245, 230, .42);
+}
+
+.editorial-copy a.btn.btn-outline:hover::before {
+  left: 135%;
+}
+
+.editorial-copy a.btn.btn-outline:active {
+  transform: perspective(700px) translateY(2px) rotateX(0deg);
+  box-shadow:
+    0 2px 0 rgba(25, 18, 13, .72),
+    0 5px 12px rgba(12, 8, 5, .25),
+    inset 0 1px 0 rgba(255, 245, 230, .25);
+}
+
+@keyframes velloraEditorialButtonFloat {
+  0%, 100% {
+    transform: perspective(700px) translateY(0) rotateX(0deg);
+  }
+  50% {
+    transform: perspective(700px) translateY(-2px) rotateX(2deg);
+  }
+}
+
+@media (max-width: 680px) {
+  .editorial {
+    margin-top: 0 !important;
+    background: linear-gradient(
+      to bottom,
+      #403229 0%,
+      #514033 62%,
+      #66513e 100%
+    ) !important;
+  }
+
+  .editorial-copy h2 {
+    font-size: clamp(32px, 9vw, 42px);
+  }
+
+  .editorial-copy a.btn.btn-outline {
+    animation-duration: 6s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-copy h2,
+  .editorial-copy a.btn.btn-outline {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
 
-/* =========================================
-   VELLORA — EDITORIAL: ПЛАВНЫЕ ПЕРЕХОДЫ
-   Кофейный фон → сине-графитовый → кофейный
-========================================= */
+/* Блок Editorial — в той же тёмной сине-графитовой гамме, что и Hero */
 .editorial {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  margin-top: 0 !important;
-  border: none !important;
-  background: radial-gradient(
-    ellipse at 72% 42%,
-    #45536a 0%,
-    #1b2432 34%,
-    #0b0e16 72%,
-    #080a10 100%
-  ) !important;
+  background:
+    radial-gradient(ellipse at 72% 42%, #45536a 0%, #1b2432 34%, #0b0e16 72%, #080a10 100%) !important;
+  border-top: 1px solid rgba(214, 173, 125, .12);
 }
 
-/* Верх: кофейный цвет постепенно растворяется в синем */
-.editorial::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 190px;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    #403229 0%,
-    rgba(64, 50, 41, .88) 18%,
-    rgba(64, 50, 41, .55) 42%,
-    rgba(27, 36, 50, .22) 75%,
-    transparent 100%
-  );
-}
-
-/* Низ: сине-графитовый постепенно растворяется в кофейном */
-.editorial::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 190px;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(27, 36, 50, .18) 25%,
-    rgba(64, 50, 41, .48) 65%,
-    #403229 100%
-  );
-}
-
-/* Фото и текст остаются поверх декоративных переходов */
-.editorial-image,
 .editorial-copy {
-  position: relative;
-  z-index: 1;
+  background: transparent !important;
+}
+
+/* Кнопка «Найти свою ноту»: молочный Playfair Display и объёмный 3D-эффект */
+.editorial-copy a.btn.btn-outline {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .045em;
+  color: #f0e5d6 !important;
+  -webkit-text-fill-color: #f0e5d6;
+  border: 1px solid rgba(232, 215, 189, .78);
+  border-radius: 6px;
+  background: linear-gradient(
+    145deg,
+    rgba(232, 215, 189, .20) 0%,
+    rgba(75, 88, 108, .82) 48%,
+    rgba(13, 19, 30, .98) 100%
+  );
+  box-shadow:
+    0 5px 0 rgba(5, 9, 16, .9),
+    0 12px 26px rgba(0, 0, 0, .34),
+    inset 0 1px 0 rgba(255, 248, 237, .34);
+}
+
+.editorial-copy a.btn.btn-outline:hover {
+  color: #fff8ee !important;
+  -webkit-text-fill-color: #fff8ee;
+  border-color: #f0d9bb;
+  background: linear-gradient(
+    145deg,
+    rgba(232, 215, 189, .28) 0%,
+    rgba(91, 108, 132, .92) 48%,
+    rgba(18, 26, 40, 1) 100%
+  );
+  animation-play-state: paused;
+  transform: perspective(700px) translateY(-5px) rotateX(7deg);
+  box-shadow:
+    0 9px 0 rgba(5, 9, 16, .9),
+    0 19px 32px rgba(0, 0, 0, .42),
+    inset 0 1px 0 rgba(255, 248, 237, .45);
 }
 
 @media (max-width: 680px) {
-  .editorial::before,
-  .editorial::after {
-    height: 125px;
+  .editorial {
+    background:
+      radial-gradient(ellipse at 72% 42%, #45536a 0%, #1b2432 34%, #0b0e16 72%, #080a10 100%) !important;
   }
 }
 
