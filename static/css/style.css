@@ -3504,7 +3504,35 @@ textarea::placeholder {
     gap: 10px;
 }
 
+.product-card .product-name-ticket {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 55%;
+    min-height: 43px;
+    padding: 9px 16px;
 
+    color: #E8C994;
+    background: linear-gradient(145deg, #211914, #302219);
+
+    border: 1px solid rgba(197, 167, 126, .75);
+    border-radius: 12px;
+
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-align: center;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, .35),
+        inset 0 1px 3px rgba(255, 220, 170, .08);
+
+    text-shadow: 0 0 8px rgba(197, 167, 126, .2);
+}
 
 @media (max-width: 700px) {
     .product-card .product-name-ticket {
@@ -3587,141 +3615,54 @@ textarea::placeholder {
         font-size: 11px;
     }
 }
+
+/* =====================================================
+   VELLORA — FINAL FIX: COMPACT ONE-LINE PERFUME NAME
+   This override is intentionally at the very end so it
+   wins over the older duplicated product-name rules.
+===================================================== */
+.product-card .product-info-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
 .product-card .product-info-row .product-name-ticket {
-    display: inline-flex !important;
-    width: fit-content !important;
-    max-width: 55% !important;
-    padding: 9px 16px !important;
+    display: block !important;
+    flex: 1 1 0% !important;
+    width: 0 !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 5px 7px !important;
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0 !important;
+    text-align: left !important;
+    text-transform: none !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
 
-    color: #E8D7BD !important;
-    background: linear-gradient(135deg, #211914, #403229) !important;
-    border: 1px solid #C5A77E !important;
-    border-radius: 10px !important;
-
-    font-family: 'Playfair Display', Georgia, serif !important;
-    font-size: 17px !important;
-    font-weight: 600 !important;
-    text-transform: uppercase;
-    text-align: center;
-
-    box-shadow: 0 4px 14px rgba(0,0,0,.35) !important;
+.product-card .product-info-row .product-price {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
 }
 
 @media (max-width: 700px) {
+    .product-card .product-info-row {
+        gap: 5px !important;
+    }
+
     .product-card .product-info-row .product-name-ticket {
-        font-size: 13px !important;
-        padding: 7px 11px !important;
+        font-size: 10px !important;
+        padding: 4px 6px !important;
     }
 }
-/* VELLORA — ADMIN ACTION BUTTONS */
-
-.admin-actions .btn {
-    color: #fffaf1 !important;
-    background: linear-gradient(135deg, #393027, #211d19) !important;
-    border: 1px solid #a88a64 !important;
-}
-
-.admin-actions .btn:hover {
-    color: #fffaf1 !important;
-    background: linear-gradient(135deg, #806448, #3a2b20) !important;
-    border-color: #d3b17e !important;
-    box-shadow: 0 8px 24px rgba(41, 32, 25, .35);
-}
-/* VELLORA — ADMIN STATISTICS NUMBERS */
-
-.admin-stats strong,
-.admin-stats h2,
-.admin-stats .stat-number,
-.admin-stats .stat-value {
-    color: #28211D !important;
-}
-/* VELLORA — DARK ADMIN NUMBERS */
-
-.stats div b {
-    color: #28211D !important;
-    font-weight: 700 !important;
-}
-
-.new-orders-notice span {
-    color: #28211D !important;
-    font-weight: 600 !important;
-}
-
-/* =========================================
-   VELLORA — DEEP BLUE EDITORIAL SECTION
-========================================= */
-
-/* Тёмно-синий фон с плавным переходом сверху */
-.editorial {
-    position: relative;
-    isolation: isolate;
-    background:
-        linear-gradient(
-            180deg,
-            #403229 0%,
-            #302d35 13%,
-            #202a3b 38%,
-            #172338 100%
-        ) !important;
-
-    border-top: none !important;
-    border-bottom: 1px solid rgba(197, 167, 126, .22);
-    color: #E8D7BD;
-}
-
-/* Верхний мягкий переход */
-.editorial::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 150px;
-    background: linear-gradient(
-        180deg,
-        rgba(64, 50, 41, .65),
-        transparent
-    );
-    pointer-events: none;
-}
-
-/* Заголовок */
-.editorial h2,
-.editorial h3 {
-    color: #E8D7BD !important;
-}
-
-/* Текст под заголовком */
-.editorial-copy p {
-    color: #E8D7BD !important;
-    opacity: .92;
-}
-
-/* Кнопка «Найти свою ноту» */
-.editorial .btn,
-.editorial a.btn,
-.editorial-copy a {
-    color: #E8D7BD !important;
-}
-
-/* Золотистый акцент кнопки при наведении */
-.editorial .btn:hover,
-.editorial-copy a:hover {
-    color: #FFF4E2 !important;
-}
-
-/* Изображение */
-.editorial-image img {
-    filter: saturate(.78);
-}
-/* Убираем промежуток между секциями */
-.featured-section {
-    margin-bottom: 0 !important;
-    padding-bottom: 0 !important;
-}
-
-.editorial {
-    margin-top: 0 !important;
-}
-
