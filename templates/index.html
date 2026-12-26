@@ -1058,14 +1058,22 @@ body.vellora-home .footer span {
 }
 
 
-/* Нижняя полоса в точный цвет фона секций */
-.featured-section::after {
+/* Единый цвет фона: центральная область, боковые поля и нижняя полоса */
+body.vellora-home,
+body.vellora-home main,
+body.vellora-home .audience-section,
+body.vellora-home .featured-section {
+  background-color: #403229 !important;
+}
+
+/* Нижняя полоса на всю ширину экрана — точно в тот же цвет */
+body.vellora-home .featured-section::after {
   content: "";
   display: block;
   width: 100vw;
   height: 28px;
   margin-left: calc(50% - 50vw);
-  background: #403229;
+  background-color: #403229 !important;
 }
 
 </style>
