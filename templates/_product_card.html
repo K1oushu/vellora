@@ -34,10 +34,9 @@
                 <div class="product-card-info">
                     <div class="product-info-row">
 
-                        <div class="product-name-ticket" title="{{ p.name }}" style="font-size: 12px !important; font-weight: 400 !important; letter-spacing: -0.3px !important;">
+            <div class="product-name-ticket" title="{{ p.name }}" style="font-size: 11.5px !important; font-weight: 400 !important; letter-spacing: -0.3px !important;">
     {{ p.name }}
 </div>
-
                         <div class="product-price">
                             <b>
                                 {{ '%.0f'|format(p.price * (1-(p.discount or 0)/100)) }} ₽
