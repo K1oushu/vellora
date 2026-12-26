@@ -124,15 +124,28 @@
     position: relative;
     color: inherit;
     text-decoration: none;
+    overflow: hidden;
 }
 
-.product-image-link img {
-    transition: opacity .35s ease, transform .55s ease;
+.product-image-link [data-gallery-image] {
+    transform: translateX(0);
+    transition: transform .55s cubic-bezier(.22,.61,.36,1);
+    will-change: transform;
 }
 
-.product-image-link img.gallery-changing {
-    opacity: 0;
-    transform: scale(1.025);
+.product-image-link .gallery-slide-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: inherit;
+    object-position: inherit;
+    display: block;
+    transform: translateX(100%);
+    transition: transform .55s cubic-bezier(.22,.61,.36,1);
+    pointer-events: none;
+    z-index: 1;
 }
 
 .gallery-controls {
@@ -197,7 +210,7 @@
     border-radius: 50%;
     background: rgba(232,215,189,.5);
     cursor: pointer;
-    transition: all .2s ease;
+    transition: all .25s ease;
 }
 
 .gallery-dot.active {
@@ -223,7 +236,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .product-image-link img,
+    .product-image-link [data-gallery-image],
+    .product-image-link .gallery-slide-image,
     .gallery-arrow,
     .gallery-dot {
         transition: none;
@@ -253,53 +267,92 @@
         if (images.length <= 1) return;
 
         const image = gallery.querySelector("[data-gallery-image]");
+        const link = gallery.querySelector(".product-image-link");
         const controls = gallery.querySelector(".gallery-controls");
         const dotsContainer = gallery.querySelector(".gallery-dots");
         const prev = gallery.querySelector(".gallery-prev");
         const next = gallery.querySelector(".gallery-next");
 
-        if (!image || !controls || !dotsContainer) return;
+        if (!image || !link || !controls || !dotsContainer) return;
 
         controls.hidden = false;
 
         let current = 0;
         let touchStartX = 0;
-        let changeTimer = null;
+        let animating = false;
+
+        function updateDots() {
+            dotsContainer.querySelectorAll(".gallery-dot").forEach((dot, i) => {
+                dot.classList.toggle("active", i === current);
+            });
+        }
 
         function showImage(index) {
+            if (animating) return;
+
             const nextIndex = (index + images.length) % images.length;
 
             if (nextIndex === current) return;
 
-            current = nextIndex;
+            const direction = nextIndex > current ||
+                (current === images.length - 1 && nextIndex === 0)
+                ? 1 : -1;
 
-            clearTimeout(changeTimer);
+            const incoming = new Image();
+            incoming.className = "gallery-slide-image";
+            incoming.alt = "";
+            incoming.setAttribute("aria-hidden", "true");
 
-            const nextImage = new Image();
-            nextImage.src = images[current];
+            animating = true;
 
-            image.classList.add("gallery-changing");
+            incoming.style.transform =
+                direction === 1 ? "translateX(100%)" : "translateX(-100%)";
 
-            dotsContainer.querySelectorAll(".gallery-dot").forEach((dot, i) => {
-                dot.classList.toggle("active", i === current);
-            });
+            incoming.src = images[nextIndex];
 
-            const changePhoto = function () {
-                changeTimer = setTimeout(() => {
-                    image.src = images[current];
+            incoming.onload = function () {
+                link.appendChild(incoming);
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        image.style.transform =
+                            direction === 1 ? "translateX(-100%)" : "translateX(100%)";
+
+                        incoming.style.transform = "translateX(0)";
+                    });
+                });
+
+                incoming.addEventListener("transitionend", function handler(event) {
+                    if (event.propertyName !== "transform") return;
+
+                    incoming.removeEventListener("transitionend", handler);
+
+                    image.style.transition = "none";
+                    image.style.transform = "translateX(0)";
+                    image.src = images[nextIndex];
+
+                    incoming.remove();
 
                     requestAnimationFrame(() => {
-                        image.classList.remove("gallery-changing");
+                        image.style.transition = "";
+                        animating = false;
                     });
-                }, 180);
+                });
             };
 
-            if (nextImage.complete) {
-                changePhoto();
-            } else {
-                nextImage.onload = changePhoto;
-                nextImage.onerror = changePhoto;
-            }
+            incoming.onerror = function () {
+                incoming.remove();
+                animating = false;
+            };
+
+            updateDotsTo(nextIndex);
+        }
+
+        function updateDotsTo(index) {
+            dotsContainer.querySelectorAll(".gallery-dot").forEach((dot, i) => {
+                dot.classList.toggle("active", i === index);
+            });
+            current = index;
         }
 
         images.forEach((url, index) => {
@@ -309,7 +362,11 @@
             dot.className = "gallery-dot";
             dot.setAttribute("aria-label", "Фото " + (index + 1));
 
-            dot.addEventListener("click", () => showImage(index));
+            dot.addEventListener("click", event => {
+                event.preventDefault();
+                event.stopPropagation();
+                showImage(index);
+            });
 
             dotsContainer.appendChild(dot);
         });
@@ -336,11 +393,10 @@
             if (Math.abs(difference) < 45) return;
 
             event.preventDefault();
-
             showImage(difference < 0 ? current + 1 : current - 1);
         }, { passive: false });
 
-        dotsContainer.querySelector(".gallery-dot")?.classList.add("active");
+        updateDots();
     }
 
     function initAllGalleries() {
