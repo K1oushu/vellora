@@ -1338,7 +1338,6 @@ body.vellora-home .featured-section::after {
   );
 }
 
-/* Низ: сплошная полоса в цвет фона сайта */
 .editorial::after {
   content: "";
   position: absolute;
@@ -1348,8 +1347,11 @@ body.vellora-home .featured-section::after {
   right: 0;
   height: 170px;
   pointer-events: none;
-  background: #403229;
+  background: #403229 !important;
+  border: none !important;
+  box-shadow: none !important;
 }
+  
 /* Фотография остаётся под градиентом, текст — поверх */
 .editorial-image {
   position: relative;
