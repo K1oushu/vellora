@@ -3715,4 +3715,13 @@ textarea::placeholder {
 .editorial-image img {
     filter: saturate(.78);
 }
+/* Убираем промежуток между секциями */
+.featured-section {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.editorial {
+    margin-top: 0 !important;
+}
 
