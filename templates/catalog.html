@@ -11,26 +11,58 @@
 
 <div class="catalog-layout">
 
-    <aside class="filters">
-        <b>Тип товара</b>
+    <aside class="filters vellora-filters">
 
-        {% for c in categories %}
-        <a class="{% if c == selected_category %}active{% endif %}"
-           href="{{ url_for('catalog', category=c, audience=selected_audience) }}">
-            {{ c }}
-        </a>
-        {% endfor %}
+        <div class="filters-heading">
+            <span class="filters-brand">V E L L O R A</span>
+            <h2>Коллекция</h2>
+            <p>Открой свой следующий аромат</p>
+        </div>
+
+        <div class="filters-section">
+
+            <span class="filters-label">КАТЕГОРИИ</span>
+
+            <div class="category-list">
+                {% for c in categories %}
+                <a class="category-link {% if c == selected_category %}active{% endif %}"
+                   href="{{ url_for('catalog', category=c, audience=selected_audience, q=q, sort=sort) }}">
+
+                    <span class="category-indicator"></span>
+                    <span class="category-name">{{ c }}</span>
+
+                    {% if c == selected_category %}
+                    <svg class="category-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14M13 6l6 6-6 6"/>
+                    </svg>
+                    {% endif %}
+
+                </a>
+                {% endfor %}
+            </div>
+
+        </div>
 
         <div class="audience-filters">
-            <b>Для кого аромат</b>
 
-            {% for a in audiences %}
-            <a class="{% if a == selected_audience %}active{% endif %}"
-               href="{{ url_for('catalog', category=selected_category, audience=a) }}">
-                {{ a }}
-            </a>
-            {% endfor %}
+            <span class="filters-label">АРОМАТЫ ДЛЯ</span>
+
+            <div class="audience-list">
+                {% for a in audiences %}
+                <a class="audience-link {% if a == selected_audience %}active{% endif %}"
+                   href="{{ url_for('catalog', category=selected_category, audience=a, q=q, sort=sort) }}">
+                    {{ a }}
+                </a>
+                {% endfor %}
+            </div>
+
         </div>
+
+        <div class="filters-bottom">
+            <span>VELLORA</span>
+            <span>SCENT IS PERSONAL</span>
+        </div>
+
     </aside>
 
     <section class="catalog-main">
@@ -83,33 +115,322 @@
 </div>
 
 <style>
-.audience-filters {
-    margin-top: 28px;
-    padding-top: 20px;
-    border-top: 1px solid #e8e1d7;
+
+/* =========================================
+   VELLORA — LUXURY CATALOG FILTERS
+========================================= */
+
+.vellora-filters {
+    background: #28211D !important;
+    border: 1px solid rgba(197,167,126,.25);
+    border-radius: 17px;
+    padding: 25px 19px !important;
+    color: #E8D7BD;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0,0,0,.12);
 }
 
-.audience-filters b {
-    display: block;
-    margin-bottom: 12px;
+/* Заголовок */
+
+.vellora-filters .filters-heading {
+    padding: 0 5px 23px;
+    border-bottom: 1px solid rgba(197,167,126,.22);
+    margin-bottom: 23px;
 }
 
-.audience-filters a {
+.vellora-filters .filters-brand {
     display: block;
-    padding: 10px 12px;
-    margin-bottom: 5px;
-    border-radius: 8px;
-    color: #71695f;
+    color: #C5A77E;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 13px;
+}
+
+.vellora-filters .filters-heading h2 {
+    color: #E8D7BD;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 27px;
+    font-weight: 500;
+    margin: 0 0 7px;
+}
+
+.vellora-filters .filters-heading p {
+    color: #A9947C;
+    font-size: 11px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Заголовки секций */
+
+.vellora-filters .filters-label {
+    display: block;
+    color: #C5A77E;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin: 0 0 13px 7px;
+}
+
+/* Список категорий */
+
+.vellora-filters .category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.vellora-filters .category-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 39px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    color: #BBA58B;
     text-decoration: none;
-    transition: .2s;
+    font-size: 13px;
+    transition:
+        color .3s ease,
+        background .3s ease,
+        transform .3s ease;
+    animation: velloraCategoryEnter .5s both;
 }
 
-.audience-filters a:hover,
-.audience-filters a.active {
-    background: #f3eee6;
-    color: #987444;
+.vellora-filters .category-link:nth-child(1) { animation-delay: .03s; }
+.vellora-filters .category-link:nth-child(2) { animation-delay: .07s; }
+.vellora-filters .category-link:nth-child(3) { animation-delay: .11s; }
+.vellora-filters .category-link:nth-child(4) { animation-delay: .15s; }
+.vellora-filters .category-link:nth-child(5) { animation-delay: .19s; }
+.vellora-filters .category-link:nth-child(6) { animation-delay: .23s; }
+.vellora-filters .category-link:nth-child(7) { animation-delay: .27s; }
+.vellora-filters .category-link:nth-child(8) { animation-delay: .31s; }
+.vellora-filters .category-link:nth-child(9) { animation-delay: .35s; }
+.vellora-filters .category-link:nth-child(10) { animation-delay: .39s; }
+.vellora-filters .category-link:nth-child(11) { animation-delay: .43s; }
+.vellora-filters .category-link:nth-child(12) { animation-delay: .47s; }
+
+@keyframes velloraCategoryEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
+
+/* Золотая полоска */
+
+.vellora-filters .category-indicator {
+    width: 3px;
+    height: 0;
+    flex-shrink: 0;
+    border-radius: 5px;
+    background: #C5A77E;
+    transition: height .3s ease, box-shadow .3s ease;
+}
+
+/* Наведение */
+
+.vellora-filters .category-link:hover {
+    color: #E8D7BD;
+    background: rgba(197,167,126,.09);
+    transform: translateX(5px);
+}
+
+.vellora-filters .category-link:hover .category-indicator {
+    height: 17px;
+    box-shadow: 0 0 9px rgba(197,167,126,.45);
+}
+
+/* Активная категория */
+
+.vellora-filters .category-link.active {
+    color: #E8D7BD;
+    background: linear-gradient(
+        90deg,
+        rgba(197,167,126,.16),
+        rgba(197,167,126,.035)
+    );
+    font-weight: 600;
+}
+
+.vellora-filters .category-link.active .category-indicator {
+    height: 23px;
+    box-shadow: 0 0 11px rgba(197,167,126,.4);
+}
+
+.vellora-filters .category-arrow {
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    fill: none;
+    stroke: #C5A77E;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: velloraArrowEnter .3s ease both;
+}
+
+@keyframes velloraArrowEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Фильтр аудитории */
+
+.vellora-filters .audience-filters {
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(197,167,126,.22);
+}
+
+.vellora-filters .audience-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.vellora-filters .audience-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 12px;
+    min-height: 34px;
+    border: 1px solid rgba(197,167,126,.25);
+    border-radius: 30px;
+    color: #BBA58B;
+    background: rgba(255,255,255,.025);
+    text-decoration: none;
+    font-size: 11px;
+    transition:
+        color .3s ease,
+        background .3s ease,
+        border-color .3s ease,
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.vellora-filters .audience-link:hover {
+    color: #E8D7BD;
+    border-color: #C5A77E;
+    transform: translateY(-2px);
+}
+
+.vellora-filters .audience-link.active {
+    color: #28211D;
+    background: #C5A77E;
+    border-color: #C5A77E;
+    font-weight: 600;
+    box-shadow: 0 3px 13px rgba(197,167,126,.2);
+}
+
+/* Нижняя подпись */
+
+.vellora-filters .filters-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(197,167,126,.16);
+    color: #8F7962;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+/* Телефоны */
+
+@media (max-width: 760px) {
+
+    .vellora-filters {
+        padding: 18px !important;
+    }
+
+    .vellora-filters .filters-heading {
+        padding-bottom: 17px;
+        margin-bottom: 17px;
+    }
+
+    .vellora-filters .filters-heading h2 {
+        font-size: 24px;
+    }
+
+    .vellora-filters .category-list {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 8px;
+        padding: 3px 2px 12px;
+        scrollbar-width: thin;
+        scrollbar-color: #725B46 transparent;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .vellora-filters .category-link {
+        flex: 0 0 auto;
+        min-height: 37px;
+        padding: 8px 12px;
+        border: 1px solid rgba(197,167,126,.2);
+        border-radius: 30px;
+        animation: none;
+        transform: none;
+    }
+
+    .vellora-filters .category-link:hover {
+        transform: none;
+    }
+
+    .vellora-filters .category-indicator {
+        width: 0;
+        height: 0;
+    }
+
+    .vellora-filters .category-link.active .category-indicator {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+    }
+
+    .vellora-filters .category-link:hover .category-indicator {
+        height: 0;
+    }
+
+    .vellora-filters .category-arrow {
+        display: none;
+    }
+
+    .vellora-filters .audience-filters {
+        margin-top: 12px;
+        padding-top: 17px;
+    }
+
+    .vellora-filters .filters-bottom {
+        margin-top: 18px;
+    }
+}
+
+/* Уменьшение анимации по настройкам устройства */
+
+@media (prefers-reduced-motion: reduce) {
+    .vellora-filters *,
+    .vellora-filters *::before,
+    .vellora-filters *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
 </style>
 
 {% endblock %}
-```
