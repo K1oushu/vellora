@@ -90,8 +90,33 @@
     color: #777064;
     line-height: 1.5;
 }
+/* VELLORA — CART UPDATE BUTTON */
+
 .cart-update {
-    margin-top: 12px;
+    margin-top: 16px;
+    min-height: 48px;
+    padding: 12px 30px;
+
+    color: #E8D7BD !important;
+    background: linear-gradient(135deg, #403229, #211914) !important;
+    border: 1px solid #C5A77E !important;
+    border-radius: 9px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .5px;
+
+    box-shadow: 0 5px 16px rgba(0,0,0,.18);
+    transition: all .3s ease;
+}
+
+.cart-update:hover {
+    color: #fffaf1 !important;
+    background: linear-gradient(135deg, #806448, #403229) !important;
+    border-color: #e1c18e !important;
+    box-shadow: 0 7px 22px rgba(197,167,126,.25);
+    transform: translateY(-2px);
 }
 @media(max-width: 800px) {
     .cart-wrap {
