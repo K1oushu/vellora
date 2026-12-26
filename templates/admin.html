@@ -135,84 +135,71 @@
         min-height: 36px;
     }
 }
-/* Вся информация о заказах — молочно-белая */
-.order-row > div:first-child,
-.order-row > div:first-child * {
-    color: #F5EBDD !important;
-}/* Вся информация о заказах — молочно-белая */
-.order-row > div:first-child,
-.order-row > div:first-child * {
-    color: #F5EBDD !important;
-}
-    
-/* Красивые карточки заказов VELLORA */
+
+/* Карточки заказов в стиле главной страницы VELLORA */
 .admin-section .order-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    padding: 20px 24px;
-    margin: 12px 0;
-    background: #F8F3EB !important;
-    border: 1px solid #D9C6A7 !important;
+    padding: 22px 24px;
+    margin: 14px 0;
+    background: radial-gradient(
+        ellipse at 68% 42%,
+        #45536a 0%,
+        #1b2432 30%,
+        #0b0e16 68%,
+        #080a10 100%
+    ) !important;
+    border: 1px solid rgba(198, 203, 210, 0.18) !important;
     border-radius: 12px;
-    box-shadow: 0 4px 14px rgba(48, 37, 31, 0.06);
-    transition: .2s ease;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+    transition: .25s ease;
 }
 
-/* Информация о покупателе и заказе */
+/* Информация о покупателе */
 .admin-section .order-row > div:first-child {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    min-width: 0;
+}
+
+.admin-section .order-row > div:first-child b,
+.admin-section .order-row > div:first-child span {
+    color: #F5EBDD !important;
 }
 
 .admin-section .order-row > div:first-child b {
-    color: #30251F !important;
     font-size: 15px;
     font-weight: 600;
 }
 
 .admin-section .order-row > div:first-child span {
-    color: #6B594B !important;
     font-size: 13px;
     line-height: 1.6;
+    opacity: .9;
 }
 
-/* Сумма и статус */
-.admin-section .order-right {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-}
-
+/* Сумма заказа */
 .admin-section .order-right > b {
-    color: #30251F !important;
+    color: #F5EBDD !important;
     font-size: 19px;
-    font-weight: 600;
-    white-space: nowrap;
 }
 
-/* Поле статуса */
+/* Выбор статуса */
 .admin-section .order-right select {
-    min-width: 145px;
-    padding: 10px 13px;
-    border: 1px solid #B18A50 !important;
+    background: #171d28 !important;
+    color: #F5EBDD !important;
+    border: 1px solid #8e9aab !important;
     border-radius: 7px;
-    background: #FFFDF9 !important;
-    color: #30251F !important;
-    font-size: 13px;
-    outline: none;
-    cursor: pointer;
+    padding: 10px 13px;
 }
 
-/* Эффект при наведении */
+/* Наведение */
 .admin-section .order-row:hover {
-    border-color: #B18A50 !important;
-    box-shadow: 0 7px 20px rgba(48, 37, 31, 0.10);
+    border-color: #b18a50 !important;
     transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .25);
 }
 
 /* Мобильная версия */
@@ -220,16 +207,15 @@
     .admin-section .order-row {
         flex-direction: column;
         align-items: stretch;
-        padding: 17px;
+        padding: 18px;
         gap: 14px;
     }
 
     .admin-section .order-right {
+        display: flex;
         justify-content: space-between;
-    }
-
-    .admin-section .order-right select {
-        flex: 1;
+        flex-wrap: wrap;
+        gap: 12px;
     }
 }
 
