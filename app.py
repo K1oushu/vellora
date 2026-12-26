@@ -447,6 +447,51 @@ def add_variants_to_products(products):
 
 
 # ---------------------------------------------------------------------
+# Product images
+# ---------------------------------------------------------------------
+
+def add_images_to_products(products):
+    """Добавляет основное и дополнительные фото к товарам."""
+    product_ids = [p["id"] for p in products]
+
+    if not product_ids:
+        return products
+
+    with db() as con:
+        extra_images = con.execute(
+            """
+            SELECT product_id, image_url
+            FROM product_images
+            WHERE product_id = ANY(%s)
+            ORDER BY sort_order, id
+            """,
+            (product_ids,),
+        ).fetchall()
+
+    images_by_product = {}
+
+    for image in extra_images:
+        images_by_product.setdefault(
+            image["product_id"], []
+        ).append(image["image_url"])
+
+    for product in products:
+        images = []
+        main_image = product.get("image_url")
+
+        if main_image:
+            images.append(main_image)
+
+        for image_url in images_by_product.get(product["id"], []):
+            if image_url and image_url not in images:
+                images.append(image_url)
+
+        product["images"] = images
+
+    return products
+
+
+# ---------------------------------------------------------------------
 # Storefront
 # ---------------------------------------------------------------------
 
@@ -469,7 +514,10 @@ def index():
 
         featured = add_variants_to_products(featured)
 
+    featured = add_images_to_products(featured)
+
     new_products = add_variants_to_products(new_products)
+    new_products = add_images_to_products(new_products)
 
     return render_template(
         "index.html",
@@ -522,6 +570,7 @@ def catalog():
         products = con.execute(sql, args).fetchall()
 
     products = add_variants_to_products(products)
+    products = add_images_to_products(products)
 
     return render_template(
         "catalog.html",
@@ -556,8 +605,31 @@ def product_detail(product_id):
             (product_id,),
         ).fetchall()
 
+        extra_images = (
+            con.execute(
+                """
+                SELECT image_url
+                FROM product_images
+                WHERE product_id = %s
+                ORDER BY sort_order, id
+                """,
+                (product_id,),
+            ).fetchall()
+            if product else []
+        )
+
     if not product:
         abort(404)
+
+    images = []
+    if product.get("image_url"):
+        images.append(product["image_url"])
+
+    for image in extra_images:
+        if image["image_url"] and image["image_url"] not in images:
+            images.append(image["image_url"])
+
+    product["images"] = images
 
     return render_template(
         "product.html",
