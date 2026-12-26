@@ -206,7 +206,7 @@
   </style>
 </head>
 
-<body>
+<body class="{% block body_class %}{% endblock %}">
 
   {% if announcement %}
     <div class="announcement">{{ announcement }}</div>
