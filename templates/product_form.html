@@ -74,6 +74,10 @@
     border-color: #b18a50;
 }
 
+.editor-field textarea {
+    resize: vertical;
+}
+
 .editor-wide {
     grid-column: 1 / -1;
 }
@@ -230,26 +234,26 @@
                 </div>
 
                 <div class="editor-field editor-wide">
-    <label>Для кого этот аромат?</label>
-    <select name="audience">
-        <option value="Не выбрано"
-            {% if not product or product.audience == 'Не выбрано' %}selected{% endif %}>
-            Не выбрано
-        </option>
-        <option value="Для него"
-            {% if product and product.audience == 'Для него' %}selected{% endif %}>
-            Для него
-        </option>
-        <option value="Для неё"
-            {% if product and product.audience == 'Для неё' %}selected{% endif %}>
-            Для неё
-        </option>
-        <option value="Унисекс"
-            {% if product and product.audience == 'Унисекс' %}selected{% endif %}>
-            Унисекс
-        </option>
-    </select>
-</div>
+                    <label>Для кого этот аромат?</label>
+                    <select name="audience">
+                        <option value="Не выбрано"
+                            {% if not product or product.audience == 'Не выбрано' %}selected{% endif %}>
+                            Не выбрано
+                        </option>
+                        <option value="Для него"
+                            {% if product and product.audience == 'Для него' %}selected{% endif %}>
+                            Для него
+                        </option>
+                        <option value="Для неё"
+                            {% if product and product.audience == 'Для неё' %}selected{% endif %}>
+                            Для неё
+                        </option>
+                        <option value="Унисекс"
+                            {% if product and product.audience == 'Унисекс' %}selected{% endif %}>
+                            Унисекс
+                        </option>
+                    </select>
+                </div>
 
                 <div class="editor-field editor-wide">
                     <label>Описание</label>
@@ -360,10 +364,21 @@
                 </div>
 
                 <div class="editor-field editor-wide">
-                    <label>Ссылка на изображение</label>
+                    <label>Основное изображение</label>
                     <input name="image_url"
                         value="{{ product.image_url if product else '' }}"
                         placeholder="https://...">
+                </div>
+
+                <div class="editor-field editor-wide">
+                    <label>Дополнительные фотографии</label>
+                    <textarea name="extra_image_urls"
+                        rows="5"
+                        placeholder="Вставляй ссылки на фотографии, каждую с новой строки">{{ extra_image_urls if extra_image_urls else '' }}</textarea>
+
+                    <small style="color:#898176; font-size:12px;">
+                        Основное фото указывается выше. Здесь добавляй дополнительные фотографии — по одной ссылке на строку.
+                    </small>
                 </div>
 
             </div>
