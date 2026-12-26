@@ -1,23 +1,21 @@
-
 {% extends "base.html" %}
 {% block content %}
+
+{% set detail_images = product.images or [product.image_url] %}
 
 <style>
 .detail-volume {
     margin: 25px 0;
 }
-
 .detail-volume h3 {
     font-size: 16px;
     margin-bottom: 14px;
 }
-
 .volume-options {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
     gap: 10px;
 }
-
 .volume-option {
     border: 1px solid #ded8ce;
     background: #fff;
@@ -28,60 +26,128 @@
     transition: .2s;
     color: #29251f;
 }
-
-.volume-option:hover {
-    border-color: #b18a50;
-}
-
+.volume-option:hover { border-color: #b18a50; }
 .volume-option.selected {
     border: 2px solid #b18a50;
     background: #faf7f1;
 }
-
 .volume-option strong {
     display: block;
     font-size: 16px;
     margin-bottom: 6px;
 }
-
-.volume-option span {
-    font-size: 13px;
-    color: #777064;
-}
-
+.volume-option span { font-size: 13px; color: #777064; }
 .selected-price {
     font-size: 27px;
     font-weight: 600;
     margin: 20px 0;
 }
-
 .selected-price del {
     font-size: 16px;
     color: #999;
     margin-left: 8px;
 }
+.buy-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.buy-row input { max-width: 85px; }
 
-.buy-row {
+/* VELLORA — PRODUCT DETAIL GALLERY */
+.detail-image {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+.detail-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.detail-gallery-main {
+    position: relative;
+    z-index: 1;
+    transform: translate3d(0, 0, 0);
+    transition: transform .55s cubic-bezier(.22,.61,.36,1);
+    will-change: transform;
+}
+.detail-gallery-slide {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    transition: transform .55s cubic-bezier(.22,.61,.36,1);
+    will-change: transform;
+}
+.detail-gallery-controls {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+.detail-gallery-controls[hidden] { display: none; }
+.detail-gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(197,167,126,.65);
+    border-radius: 50%;
+    background: rgba(40,33,29,.78);
+    color: #E8D7BD;
+    font-size: 17px;
+    cursor: pointer;
     display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    transition: background .25s ease, color .25s ease;
 }
-
-.buy-row input {
-    max-width: 85px;
+.detail-gallery-arrow:hover {
+    background: #C5A77E;
+    color: #28211D;
 }
-
+.detail-gallery-prev { left: 14px; }
+.detail-gallery-next { right: 14px; }
+.detail-gallery-dots {
+    position: absolute;
+    bottom: 17px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    pointer-events: auto;
+}
+.detail-gallery-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(40,33,29,.35);
+    cursor: pointer;
+    transition: all .25s ease;
+}
+.detail-gallery-dot.active {
+    width: 20px;
+    border-radius: 6px;
+    background: #C5A77E;
+}
 @media(max-width: 600px) {
-    .volume-options {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .volume-option {
-        padding: 12px 4px;
-    }
-
-    .buy-row button {
-        flex: 1;
+    .volume-options { grid-template-columns: repeat(3, 1fr); }
+    .volume-option { padding: 12px 4px; }
+    .buy-row button { flex: 1; }
+    .detail-gallery-arrow { width: 34px; height: 34px; font-size: 14px; }
+    .detail-gallery-prev { left: 7px; }
+    .detail-gallery-next { right: 7px; }
+}
+@media(prefers-reduced-motion: reduce) {
+    .detail-gallery-main, .detail-gallery-slide,
+    .detail-gallery-arrow, .detail-gallery-dot {
+        transition: none !important;
     }
 }
 </style>
@@ -93,121 +159,219 @@
 </div>
 
 <section class="detail">
-
-    <div class="detail-image">
-        <img src="{{ product.image_url }}" alt="{{ product.name }}">
+    <div class="detail-image" id="detail-gallery"
+         data-images='{{ detail_images|tojson|forceescape }}'>
+        <img class="detail-gallery-main" id="detail-gallery-main"
+             src="{{ detail_images[0] or product.image_url }}"
+             alt="{{ product.name }}">
+        <div class="detail-gallery-controls" hidden>
+            <button type="button" class="detail-gallery-arrow detail-gallery-prev"
+                    aria-label="Предыдущее фото">&#10094;</button>
+            <button type="button" class="detail-gallery-arrow detail-gallery-next"
+                    aria-label="Следующее фото">&#10095;</button>
+            <div class="detail-gallery-dots"></div>
+        </div>
     </div>
 
     <div class="detail-copy">
-
         <div class="eyebrow">{{ product.brand }}</div>
-
         <h1>{{ product.name }}</h1>
-
         <p class="detail-category">{{ product.category }}</p>
-
         <p>{{ product.description }}</p>
 
         {% if variants %}
-
         <div class="detail-volume">
             <h3>Выберите объём</h3>
-
             <div class="volume-options">
-
                 {% for v in variants %}
-                <button
-                    type="button"
-                    class="volume-option {% if loop.first %}selected{% endif %}"
-                    data-id="{{ v.id }}"
-                    data-price="{{ v.price }}"
-                    onclick="selectVolume(this)"
-                >
+                <button type="button"
+                        class="volume-option {% if loop.first %}selected{% endif %}"
+                        data-id="{{ v.id }}"
+                        data-price="{{ v.price }}"
+                        onclick="selectVolume(this)">
                     <strong>{{ v.volume }}</strong>
-
-                    <span>
-                        {{ '%.0f'|format(v.price * (1 - (product.discount or 0) / 100)) }} ₽
-                    </span>
+                    <span>{{ '%.0f'|format(v.price * (1 - (product.discount or 0) / 100)) }} ₽</span>
                 </button>
                 {% endfor %}
-
             </div>
         </div>
 
         <div class="selected-price" id="selected-price">
             {{ '%.0f'|format(variants[0].price * (1 - (product.discount or 0) / 100)) }} ₽
-
             {% if product.discount %}
             <del>{{ '%.0f'|format(variants[0].price) }} ₽</del>
             {% endif %}
         </div>
 
-        <form
-            method="post"
-            action="{{ url_for('add_to_cart', product_id=product.id) }}"
-            class="buy-row"
-        >
-            <input
-                type="hidden"
-                name="variant_id"
-                id="variant_id"
-                value="{{ variants[0].id }}"
-            >
-
-            <input
-                type="number"
-                name="qty"
-                value="1"
-                min="1"
-                max="20"
-            >
-
-            <button class="btn btn-dark">
-                Добавить в корзину 
-            </button>
+        <form method="post"
+              action="{{ url_for('add_to_cart', product_id=product.id) }}"
+              class="buy-row">
+            <input type="hidden" name="variant_id" id="variant_id"
+                   value="{{ variants[0].id }}">
+            <input type="number" name="qty" value="1" min="1" max="20">
+            <button class="btn btn-dark">Добавить в корзину</button>
         </form>
-
         {% else %}
-
         <p>Объёмы пока не добавлены.</p>
-
         {% endif %}
 
         <div class="detail-note">
             Бесплатная консультация по подбору ·
             Подарочная упаковка доступна
         </div>
-
     </div>
 </section>
 
 <script>
+(function () {
+    const gallery = document.getElementById("detail-gallery");
+    if (!gallery || gallery.dataset.ready) return;
+    gallery.dataset.ready = "true";
+
+    let images = [];
+    try {
+        images = JSON.parse(gallery.dataset.images || "[]");
+    } catch (error) {
+        return;
+    }
+    images = [...new Set(images.filter(Boolean))];
+    if (images.length <= 1) return;
+
+    const mainImage = document.getElementById("detail-gallery-main");
+    const controls = gallery.querySelector(".detail-gallery-controls");
+    const dotsContainer = gallery.querySelector(".detail-gallery-dots");
+    const prev = gallery.querySelector(".detail-gallery-prev");
+    const next = gallery.querySelector(".detail-gallery-next");
+    if (!mainImage || !controls || !dotsContainer || !prev || !next) return;
+
+    controls.hidden = false;
+    let current = 0;
+    let animating = false;
+    let touchStartX = 0;
+    const duration = 550;
+
+    function updateDots(index) {
+        dotsContainer.querySelectorAll(".detail-gallery-dot").forEach((dot, i) => {
+            dot.classList.toggle("active", i === index);
+        });
+    }
+
+    images.forEach((url, index) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "detail-gallery-dot";
+        dot.setAttribute("aria-label", "Фото " + (index + 1));
+        dot.addEventListener("click", () => showImage(index));
+        dotsContainer.appendChild(dot);
+    });
+
+    async function showImage(index) {
+        if (animating) return;
+        const nextIndex = (index + images.length) % images.length;
+        if (nextIndex === current) return;
+
+        const direction = (
+            index > current || (current === images.length - 1 && nextIndex === 0)
+        ) ? 1 : -1;
+        animating = true;
+
+        const incoming = new Image();
+        incoming.className = "detail-gallery-slide";
+        incoming.alt = "";
+        incoming.setAttribute("aria-hidden", "true");
+        incoming.src = images[nextIndex];
+
+        try {
+            if (typeof incoming.decode === "function") {
+                await incoming.decode();
+            } else {
+                await new Promise((resolve, reject) => {
+                    incoming.onload = resolve;
+                    incoming.onerror = reject;
+                });
+            }
+        } catch (error) {
+            animating = false;
+            return;
+        }
+
+        incoming.style.transition = "none";
+        incoming.style.transform = direction === 1
+            ? "translate3d(100%,0,0)" : "translate3d(-100%,0,0)";
+        gallery.appendChild(incoming);
+
+        mainImage.style.transition = "none";
+        mainImage.style.transform = "translate3d(0,0,0)";
+        incoming.offsetHeight;
+        mainImage.offsetHeight;
+        incoming.style.transition = "";
+        mainImage.style.transition = "";
+
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            mainImage.style.transform = direction === 1
+                ? "translate3d(-100%,0,0)" : "translate3d(100%,0,0)";
+            incoming.style.transform = "translate3d(0,0,0)";
+        }));
+
+        let finished = false;
+        function finish() {
+            if (finished) return;
+            finished = true;
+            clearTimeout(fallbackTimer);
+            incoming.removeEventListener("transitionend", onTransitionEnd);
+            mainImage.style.transition = "none";
+            mainImage.src = images[nextIndex];
+            mainImage.style.transform = "translate3d(0,0,0)";
+            incoming.remove();
+            current = nextIndex;
+            updateDots(current);
+            mainImage.offsetHeight;
+            mainImage.style.transition = "";
+            animating = false;
+        }
+        function onTransitionEnd(event) {
+            if (event.target === incoming && event.propertyName === "transform") finish();
+        }
+        incoming.addEventListener("transitionend", onTransitionEnd);
+        const fallbackTimer = setTimeout(finish, duration + 180);
+    }
+
+    prev.addEventListener("click", () => showImage(current - 1));
+    next.addEventListener("click", () => showImage(current + 1));
+
+    gallery.addEventListener("touchstart", event => {
+        touchStartX = event.changedTouches[0].screenX;
+    }, { passive: true });
+
+    gallery.addEventListener("touchend", event => {
+        const difference = event.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(difference) < 45) return;
+        showImage(difference < 0 ? current + 1 : current - 1);
+    }, { passive: true });
+
+    updateDots(current);
+})();
+
 const discount = {{ product.discount or 0 }};
 
 function selectVolume(button) {
     document.querySelectorAll(".volume-option").forEach(option => {
         option.classList.remove("selected");
     });
-
     button.classList.add("selected");
 
     const price = Number(button.dataset.price);
     const variantId = button.dataset.id;
-
     const finalPrice = price * (1 - discount / 100);
-
     document.getElementById("variant_id").value = variantId;
 
     const formatter = new Intl.NumberFormat("ru-RU", {
         maximumFractionDigits: 0
     });
-
     let html = formatter.format(finalPrice) + " ₽";
-
     if (discount > 0) {
         html += "<del>" + formatter.format(price) + " ₽</del>";
     }
-
     document.getElementById("selected-price").innerHTML = html;
 }
 </script>
