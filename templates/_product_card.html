@@ -128,7 +128,7 @@
 }
 
 .product-image-link [data-gallery-image] {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
     transition: transform .55s cubic-bezier(.22,.61,.36,1);
     will-change: transform;
 }
@@ -142,10 +142,11 @@
     object-fit: inherit;
     object-position: inherit;
     display: block;
-    transform: translateX(100%);
+    transform: translate3d(100%, 0, 0);
     transition: transform .55s cubic-bezier(.22,.61,.36,1);
     pointer-events: none;
     z-index: 1;
+    will-change: transform;
 }
 
 .gallery-controls {
@@ -281,9 +282,11 @@
         let touchStartX = 0;
         let animating = false;
 
-        function updateDots() {
+        const duration = 550;
+
+        function updateDots(index) {
             dotsContainer.querySelectorAll(".gallery-dot").forEach((dot, i) => {
-                dot.classList.toggle("active", i === current);
+                dot.classList.toggle("active", i === index);
             });
         }
 
@@ -294,50 +297,66 @@
 
             if (nextIndex === current) return;
 
-            const direction = nextIndex > current ||
+            const direction = index > current ||
                 (current === images.length - 1 && nextIndex === 0)
                 ? 1 : -1;
 
-            const incoming = new Image();
+            const incoming = document.createElement("img");
+
             incoming.className = "gallery-slide-image";
             incoming.alt = "";
             incoming.setAttribute("aria-hidden", "true");
 
             animating = true;
 
-            incoming.style.transform =
-                direction === 1 ? "translateX(100%)" : "translateX(-100%)";
-
-            incoming.src = images[nextIndex];
-
             incoming.onload = function () {
+                incoming.style.transition = "none";
+
+                incoming.style.transform = direction === 1
+                    ? "translate3d(100%,0,0)"
+                    : "translate3d(-100%,0,0)";
+
                 link.appendChild(incoming);
 
-                requestAnimationFrame(() => {
-                    requestAnimationFrame(() => {
-                        image.style.transform =
-                            direction === 1 ? "translateX(-100%)" : "translateX(100%)";
+                incoming.offsetHeight;
 
-                        incoming.style.transform = "translateX(0)";
-                    });
+                requestAnimationFrame(() => {
+                    image.style.transform = direction === 1
+                        ? "translate3d(-100%,0,0)"
+                        : "translate3d(100%,0,0)";
+
+                    incoming.style.transform = "translate3d(0,0,0)";
                 });
 
-                incoming.addEventListener("transitionend", function handler(event) {
-                    if (event.propertyName !== "transform") return;
+                let finished = false;
 
-                    incoming.removeEventListener("transitionend", handler);
+                function finish() {
+                    if (finished) return;
+                    finished = true;
 
                     image.style.transition = "none";
-                    image.style.transform = "translateX(0)";
                     image.src = images[nextIndex];
+                    image.style.transform = "translate3d(0,0,0)";
 
                     incoming.remove();
 
-                    requestAnimationFrame(() => {
-                        image.style.transition = "";
-                        animating = false;
-                    });
+                    image.offsetHeight;
+
+                    image.style.transition = "";
+
+                    current = nextIndex;
+                    updateDots(current);
+
+                    animating = false;
+                }
+
+                incoming.addEventListener("transitionend", event => {
+                    if (event.propertyName === "transform") {
+                        finish();
+                    }
                 });
+
+                setTimeout(finish, duration + 100);
             };
 
             incoming.onerror = function () {
@@ -345,14 +364,7 @@
                 animating = false;
             };
 
-            updateDotsTo(nextIndex);
-        }
-
-        function updateDotsTo(index) {
-            dotsContainer.querySelectorAll(".gallery-dot").forEach((dot, i) => {
-                dot.classList.toggle("active", i === index);
-            });
-            current = index;
+            incoming.src = images[nextIndex];
         }
 
         images.forEach((url, index) => {
@@ -393,10 +405,11 @@
             if (Math.abs(difference) < 45) return;
 
             event.preventDefault();
+
             showImage(difference < 0 ? current + 1 : current - 1);
         }, { passive: false });
 
-        updateDots();
+        updateDots(current);
     }
 
     function initAllGalleries() {
