@@ -621,7 +621,7 @@ body.vellora-home .footer span {
   display: flex;
   align-items: flex-end;
   padding: 26px;
-  border-radius: 3px;
+  border-radius: 9px;
   overflow: hidden;
   text-decoration: none;
   color: #fff;
@@ -914,7 +914,6 @@ body.vellora-home .footer span {
    VELLORA — GRADIENT SECTION TRANSITIONS
 ========================================= */
 
-/* Синий Hero плавно переходит в кофейный */
 .vellora-hero::before {
   content: "";
   position: absolute;
@@ -933,7 +932,6 @@ body.vellora-home .footer span {
   );
 }
 
-/* Кофейная полоса преимуществ */
 .trust-strip {
   position: relative;
   z-index: 1;
@@ -947,7 +945,6 @@ body.vellora-home .footer span {
   padding: 24px 20px;
 }
 
-/* Коричневый фон секции выбора аромата */
 .audience-section {
   position: relative;
   background: #403229;
@@ -955,7 +952,6 @@ body.vellora-home .footer span {
   clip-path: inset(0 -100vmax);
 }
 
-/* Коричневый фон избранного */
 .featured-section {
   position: relative;
   background: #403229;
@@ -963,7 +959,6 @@ body.vellora-home .footer span {
   clip-path: inset(0 -100vmax);
 }
 
-/* Избранное → Editorial */
 .editorial {
   position: relative;
   background: linear-gradient(
@@ -976,7 +971,6 @@ body.vellora-home .footer span {
   border-top: 1px solid rgba(214, 173, 125, 0.12);
 }
 
-/* Editorial → Private Club */
 .club {
   position: relative;
   background: linear-gradient(
@@ -989,7 +983,6 @@ body.vellora-home .footer span {
   box-shadow: 0 20px 60px rgba(20, 15, 10, 0.12);
 }
 
-/* Мягкие золотистые световые акценты */
 .audience-section::after,
 .featured-section::before {
   content: "";
@@ -1007,14 +1000,12 @@ body.vellora-home .footer span {
   );
 }
 
-/* Контент располагается поверх декоративных эффектов */
 .audience-section > *,
 .featured-section > * {
   position: relative;
   z-index: 1;
 }
 
-/* Мобильная адаптация */
 @media(max-width:680px) {
   .vellora-hero::before {
     height: 100px;
@@ -1029,6 +1020,30 @@ body.vellora-home .footer span {
   .club {
     box-shadow: 0 12px 35px rgba(20, 15, 10, 0.15);
   }
+}
+
+/* =========================================
+   VELLORA — CARD CORNERS AND SECTION SPACING
+========================================= */
+
+/* Скругляем карточки */
+.audience-card {
+  border-radius: 9px;
+}
+
+/* Убираем нижний отступ секции выбора аромата */
+.audience-section {
+  padding-bottom: 0 !important;
+}
+
+/* Убираем верхний отступ секции избранного */
+.featured-section {
+  padding-top: 0 !important;
+}
+
+/* Оставляем небольшой промежуток перед заголовком */
+.featured-section .section-heading {
+  margin-top: 30px;
 }
 
 /* Уменьшение анимации по настройкам устройства */
