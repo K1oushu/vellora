@@ -45,6 +45,10 @@
   <span>✦ Клубная скидка для участников</span>
 </section>
 
+<div class="holiday-frame">
+  <div class="holiday-branch holiday-branch-left" aria-hidden="true"></div>
+  <div class="holiday-branch holiday-branch-right" aria-hidden="true"></div>
+
 <section class="audience-section">
   <div class="audience-heading">
     <div class="eyebrow">FIND YOUR SIGNATURE</div>
@@ -77,6 +81,8 @@
     {% endfor %}
   </div>
 </section>
+
+</div><!-- /.holiday-frame -->
 
 <section class="editorial" id="about">
   <div class="editorial-image">
@@ -1055,6 +1061,88 @@ body.vellora-home .footer span {
     transition: none !important;
   }
 }
+
+
+/* =========================================
+   VELLORA — CHRISTMAS SIDE BRANCHES
+========================================= */
+
+.holiday-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  background: #403229;
+}
+
+/* Боковые изображения находятся только в свободных полях */
+.holiday-branch {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  width: min(260px, calc((100vw - 1320px) / 2));
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+
+.holiday-branch-left {
+  left: 0;
+  background-image:
+    linear-gradient(
+      to bottom,
+      #403229 0%,
+      rgba(64, 50, 41, 0) 14%,
+      rgba(64, 50, 41, 0) 86%,
+      #403229 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(64, 50, 41, 0) 0%,
+      rgba(64, 50, 41, .12) 58%,
+      #403229 100%
+    ),
+    url("/static/img/vellora-holiday-left.webp");
+  background-size: 100% 100%, 100% 100%, auto 100%;
+  background-position: center, center, left center;
+}
+
+.holiday-branch-right {
+  right: 0;
+  background-image:
+    linear-gradient(
+      to bottom,
+      #403229 0%,
+      rgba(64, 50, 41, 0) 14%,
+      rgba(64, 50, 41, 0) 86%,
+      #403229 100%
+    ),
+    linear-gradient(
+      to left,
+      rgba(64, 50, 41, 0) 0%,
+      rgba(64, 50, 41, .12) 58%,
+      #403229 100%
+    ),
+    url("/static/img/vellora-holiday-right.webp");
+  background-size: 100% 100%, 100% 100%, auto 100%;
+  background-position: center, center, right center;
+}
+
+/* Секции и их содержимое остаются выше декоративных веток */
+.holiday-frame .audience-section,
+.holiday-frame .featured-section {
+  position: relative;
+  z-index: 1;
+  background-color: #403229;
+}
+
+/* На узких экранах боковых полей недостаточно — скрываем ветки */
+@media (max-width: 1320px) {
+  .holiday-branch {
+    display: none;
+  }
+}
+
 </style>
 
 <script>
