@@ -1,3 +1,4 @@
+
 import os
 import base64
 import json
@@ -965,6 +966,7 @@ def admin():
 )
 @admin_required
 def edit_product(product_id=None):
+    # Загружаем товар и его действующие объёмы.
     with db() as con:
         product = (
             con.execute(
@@ -986,7 +988,43 @@ def edit_product(product_id=None):
             if product_id else []
         )
 
+        # Загружаем дополнительные фотографии товара.
+        extra_images = (
+            con.execute(
+                """
+                SELECT image_url
+                FROM product_images
+                WHERE product_id = %s
+                ORDER BY sort_order, id
+                """,
+                (product_id,),
+            ).fetchall()
+            if product_id else []
+        )
+
+    extra_image_urls = "\n".join(
+        image["image_url"] for image in extra_images
+    )
+
     if request.method == "POST":
+        # Получаем дополнительные ссылки из формы.
+        raw_extra_image_urls = request.form.get(
+            "extra_image_urls", ""
+        )
+
+        # Убираем пустые строки и повторяющиеся ссылки.
+        extra_image_urls_list = []
+        seen_image_urls = set()
+
+        for line in raw_extra_image_urls.splitlines():
+            image_url = line.strip()
+
+            if image_url and image_url not in seen_image_urls:
+                extra_image_urls_list.append(image_url)
+                seen_image_urls.add(image_url)
+
+        extra_image_urls = "\n".join(extra_image_urls_list)
+
         try:
             discount = max(
                 0,
@@ -999,10 +1037,12 @@ def edit_product(product_id=None):
 
             for volume, variant_price in zip(volumes, prices):
                 volume = volume.strip()
+
                 if not volume:
                     continue
 
                 variant_price = float(variant_price)
+
                 if variant_price < 0:
                     raise ValueError
 
@@ -1022,16 +1062,23 @@ def edit_product(product_id=None):
 
         except (TypeError, ValueError):
             flash("Проверьте объёмы и цены.", "error")
+
             return render_template(
                 "product_form.html",
                 product=product,
                 variants=variants,
                 categories=CATEGORIES,
+                extra_image_urls=extra_image_urls,
             )
 
         audience = request.form.get("audience", "Не выбрано")
 
-        if audience not in ("Не выбрано", "Для него", "Для неё", "Унисекс"):
+        if audience not in (
+            "Не выбрано",
+            "Для него",
+            "Для неё",
+            "Унисекс",
+        ):
             audience = "Не выбрано"
 
         data = (
@@ -1050,71 +1097,112 @@ def edit_product(product_id=None):
 
         if not data[0]:
             flash("Название товара обязательно.", "error")
-        else:
-            with db() as con:
-                if product_id:
-                    con.execute(
-                        """
-                        UPDATE products
-                        SET name = %s,
-                            brand = %s,
-                            category = %s,
-                            audience = %s,
-                            description = %s,
-                            price = %s,
-                            discount = %s,
-                            image_url = %s,
-                            badge = %s,
-                            featured = %s,
-                            active = %s
-                        WHERE id = %s
-                        """,
-                        data + (product_id,),
-                    )
-                    saved_product_id = product_id
-                else:
-                    saved_product_id = con.execute(
-                        """
-                        INSERT INTO products
-                        (name, brand, category, audience, description,
-                         price, discount, image_url, badge, featured, active)
-                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-                        RETURNING id
-                        """,
-                        data,
-                    ).fetchone()["id"]
 
+            return render_template(
+                "product_form.html",
+                product=product,
+                variants=variants,
+                categories=CATEGORIES,
+                extra_image_urls=extra_image_urls,
+            )
+
+        with db() as con:
+            if product_id:
                 con.execute(
                     """
-                    UPDATE product_variants
-                    SET active = 0
-                    WHERE product_id = %s
+                    UPDATE products
+                    SET name = %s,
+                        brand = %s,
+                        category = %s,
+                        audience = %s,
+                        description = %s,
+                        price = %s,
+                        discount = %s,
+                        image_url = %s,
+                        badge = %s,
+                        featured = %s,
+                        active = %s
+                    WHERE id = %s
                     """,
-                    (saved_product_id,),
+                    data + (product_id,),
                 )
 
-                for volume, variant_price in new_variants:
-                    con.execute(
-                        """
-                        INSERT INTO product_variants
-                            (product_id, volume, price, active)
-                        VALUES (%s, %s, %s, 1)
-                        ON CONFLICT (product_id, volume)
-                        DO UPDATE SET
-                            price = EXCLUDED.price,
-                            active = 1
-                        """,
-                        (saved_product_id, volume, variant_price),
-                    )
+                saved_product_id = product_id
 
-            flash("Товар и объёмы сохранены.", "success")
-            return redirect(url_for("admin"))
+            else:
+                saved_product_id = con.execute(
+                    """
+                    INSERT INTO products
+                    (name, brand, category, audience, description,
+                     price, discount, image_url, badge, featured, active)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    RETURNING id
+                    """,
+                    data,
+                ).fetchone()["id"]
+
+            # Обновляем варианты объёмов, сохраняя прежнюю логику.
+            con.execute(
+                """
+                UPDATE product_variants
+                SET active = 0
+                WHERE product_id = %s
+                """,
+                (saved_product_id,),
+            )
+
+            for volume, variant_price in new_variants:
+                con.execute(
+                    """
+                    INSERT INTO product_variants
+                        (product_id, volume, price, active)
+                    VALUES (%s, %s, %s, 1)
+                    ON CONFLICT (product_id, volume)
+                    DO UPDATE SET
+                        price = EXCLUDED.price,
+                        active = 1
+                    """,
+                    (saved_product_id, volume, variant_price),
+                )
+
+            # Обновляем только дополнительные фотографии этого товара.
+            con.execute(
+                """
+                DELETE FROM product_images
+                WHERE product_id = %s
+                """,
+                (saved_product_id,),
+            )
+
+            # Записываем новые ссылки в указанном порядке.
+            for sort_order, image_url in enumerate(
+                extra_image_urls_list
+            ):
+                con.execute(
+                    """
+                    INSERT INTO product_images
+                        (product_id, image_url, sort_order)
+                    VALUES (%s, %s, %s)
+                    """,
+                    (
+                        saved_product_id,
+                        image_url,
+                        sort_order,
+                    ),
+                )
+
+        flash(
+            "Товар, объёмы и фотографии сохранены.",
+            "success",
+        )
+        return redirect(url_for("admin"))
 
     return render_template(
         "product_form.html",
         product=product,
         variants=variants,
         categories=CATEGORIES,
+        extra_image_urls=extra_image_urls,
     )
 
 
@@ -1279,7 +1367,10 @@ def save_push_subscription():
     auth = keys.get("auth")
 
     if not endpoint or not p256dh or not auth:
-        return jsonify({"success": False, "error": "Некорректная подписка"}), 400
+        return jsonify({
+            "success": False,
+            "error": "Некорректная подписка",
+        }), 400
 
     with db() as con:
         con.execute(
