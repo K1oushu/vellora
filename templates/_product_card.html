@@ -1,51 +1,72 @@
 
 <article class="product-card">
 
-    <a class="product-image" href="{{ url_for('product_detail', product_id=p.id) }}">
+    <div
+        class="product-image product-gallery"
+        data-images='{{ (p.images or [p.image_url])|tojson|forceescape }}'
+    >
 
-        {% if p.badge %}
-        <span class="product-badge">{{ p.badge }}</span>
-        {% endif %}
+        <a class="product-image-link" href="{{ url_for('product_detail', product_id=p.id) }}">
 
-        {% if p.discount %}
-        <span class="product-discount">-{{ p.discount|int }}%</span>
-        {% endif %}
-
-        <img
-            src="{{ p.image_url or 'https://images.unsplash.com/photo-1594035910387-fea47794261f?w=900' }}"
-            alt="{{ p.name }}"
-            loading="lazy"
-        >
-
-        <div class="product-card-top">
-            <div class="product-card-brand">
-                <span>{{ p.brand or 'VELLORA' }}</span>
-                <small>{{ p.category }}</small>
-            </div>
-        </div>
-
-        <div class="product-overlay">
-            <div class="product-card-info">
-    <div class="product-info-row">
-
-        <div class="product-name-ticket">
-    {{ p.name }}
-</div>
-
-        <div class="product-price">
-            <b>
-                {{ '%.0f'|format(p.price * (1-(p.discount or 0)/100)) }} ₽
-            </b>
+            {% if p.badge %}
+            <span class="product-badge">{{ p.badge }}</span>
+            {% endif %}
 
             {% if p.discount %}
-            <del>{{ '%.0f'|format(p.price) }} ₽</del>
+            <span class="product-discount">-{{ p.discount|int }}%</span>
             {% endif %}
-        </div>
-    </div>
-</div>
+
+            <img
+                src="{{ (p.images[0] if p.images else p.image_url) or 'https://images.unsplash.com/photo-1594035910387-fea47794261f?w=900' }}"
+                alt="{{ p.name }}"
+                loading="lazy"
+                data-gallery-image
+            >
+
+            <div class="product-card-top">
+                <div class="product-card-brand">
+                    <span>{{ p.brand or 'VELLORA' }}</span>
+                    <small>{{ p.category }}</small>
+                </div>
+            </div>
+
+            <div class="product-overlay">
+                <div class="product-card-info">
+                    <div class="product-info-row">
+
+                        <div class="product-name-ticket">
+                            {{ p.name }}
+                        </div>
+
+                        <div class="product-price">
+                            <b>
+                                {{ '%.0f'|format(p.price * (1-(p.discount or 0)/100)) }} ₽
+                            </b>
+
+                            {% if p.discount %}
+                            <del>{{ '%.0f'|format(p.price) }} ₽</del>
+                            {% endif %}
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </a>
+
+        <div class="gallery-controls" hidden>
+            <button type="button" class="gallery-arrow gallery-prev" aria-label="Предыдущее фото">
+                &#10094;
+            </button>
+
+            <button type="button" class="gallery-arrow gallery-next" aria-label="Следующее фото">
+                &#10095;
+            </button>
+
+            <div class="gallery-dots"></div>
         </div>
 
-    </a>
+    </div>
 
     <div class="product-actions">
         <form
@@ -87,3 +108,198 @@
     </div>
 
 </article>
+
+<style>
+.product-image {
+    position: relative;
+}
+
+.product-image-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    color: inherit;
+    text-decoration: none;
+}
+
+.gallery-controls {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.gallery-controls[hidden] {
+    display: none;
+}
+
+.gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(197,167,126,.65);
+    border-radius: 50%;
+    background: rgba(40,33,29,.72);
+    color: #E8D7BD;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    transition: background .2s ease, color .2s ease;
+}
+
+.gallery-arrow:hover {
+    background: #C5A77E;
+    color: #28211D;
+}
+
+.gallery-prev {
+    left: 10px;
+}
+
+.gallery-next {
+    right: 10px;
+}
+
+.gallery-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: auto;
+}
+
+.gallery-dot {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(232,215,189,.5);
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.gallery-dot.active {
+    width: 17px;
+    border-radius: 5px;
+    background: #C5A77E;
+}
+
+@media (max-width: 600px) {
+    .gallery-arrow {
+        width: 29px;
+        height: 29px;
+        font-size: 12px;
+    }
+
+    .gallery-prev {
+        left: 6px;
+    }
+
+    .gallery-next {
+        right: 6px;
+    }
+}
+</style>
+
+<script>
+(function () {
+    if (window.velloraGalleryInitialized) return;
+    window.velloraGalleryInitialized = true;
+
+    function initGallery(gallery) {
+        if (gallery.dataset.galleryReady) return;
+        gallery.dataset.galleryReady = "true";
+
+        let images = [];
+
+        try {
+            images = JSON.parse(gallery.dataset.images || "[]");
+        } catch (error) {
+            return;
+        }
+
+        images = [...new Set(images.filter(Boolean))];
+
+        if (images.length <= 1) return;
+
+        const image = gallery.querySelector("[data-gallery-image]");
+        const controls = gallery.querySelector(".gallery-controls");
+        const dotsContainer = gallery.querySelector(".gallery-dots");
+        const prev = gallery.querySelector(".gallery-prev");
+        const next = gallery.querySelector(".gallery-next");
+
+        if (!image || !controls || !dotsContainer) return;
+
+        controls.hidden = false;
+
+        let current = 0;
+        let touchStartX = 0;
+
+        function showImage(index) {
+            current = (index + images.length) % images.length;
+            image.src = images[current];
+
+            dotsContainer.querySelectorAll(".gallery-dot").forEach((dot, i) => {
+                dot.classList.toggle("active", i === current);
+            });
+        }
+
+        images.forEach((url, index) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "gallery-dot";
+            dot.setAttribute("aria-label", "Фото " + (index + 1));
+            dot.addEventListener("click", () => showImage(index));
+            dotsContainer.appendChild(dot);
+        });
+
+        prev.addEventListener("click", event => {
+            event.preventDefault();
+            event.stopPropagation();
+            showImage(current - 1);
+        });
+
+        next.addEventListener("click", event => {
+            event.preventDefault();
+            event.stopPropagation();
+            showImage(current + 1);
+        });
+
+        gallery.addEventListener("touchstart", event => {
+            touchStartX = event.changedTouches[0].screenX;
+        }, { passive: true });
+
+        gallery.addEventListener("touchend", event => {
+            const difference = event.changedTouches[0].screenX - touchStartX;
+
+            if (Math.abs(difference) < 45) return;
+
+            event.preventDefault();
+
+            showImage(difference < 0 ? current + 1 : current - 1);
+        }, { passive: false });
+
+        showImage(0);
+    }
+
+    function initAllGalleries() {
+        document.querySelectorAll(".product-gallery").forEach(initGallery);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initAllGalleries);
+    } else {
+        initAllGalleries();
+    }
+})();
+</script>
