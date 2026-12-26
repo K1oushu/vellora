@@ -94,6 +94,17 @@ def init_db():
             )
         """)
 
+        # Дополнительные фотографии товаров.
+        con.execute("""
+            CREATE TABLE IF NOT EXISTS product_images (
+                id BIGSERIAL PRIMARY KEY,
+                product_id BIGINT NOT NULL
+                    REFERENCES products(id) ON DELETE CASCADE,
+                image_url TEXT NOT NULL,
+                sort_order INTEGER NOT NULL DEFAULT 0
+            )
+        """)
+
         con.execute("""
             ALTER TABLE products
             ADD COLUMN IF NOT EXISTS audience TEXT
@@ -123,7 +134,7 @@ def init_db():
                 WHERE v.product_id = p.id
             )
         """)
-        
+
         con.execute("""
             CREATE TABLE IF NOT EXISTS settings (
                 key TEXT PRIMARY KEY,
@@ -406,6 +417,7 @@ def cart_details():
 
     return items, subtotal
 
+
 def add_variants_to_products(products):
     product_ids = [p["id"] for p in products]
 
@@ -432,6 +444,7 @@ def add_variants_to_products(products):
 
     return products
 
+
 # ---------------------------------------------------------------------
 # Storefront
 # ---------------------------------------------------------------------
@@ -454,6 +467,7 @@ def index():
         """).fetchall()
 
         featured = add_variants_to_products(featured)
+
     new_products = add_variants_to_products(new_products)
 
     return render_template(
@@ -518,6 +532,7 @@ def catalog():
         q=query,
         sort=sort,
     )
+
 
 @app.route("/product/<int:product_id>")
 def product_detail(product_id):
@@ -600,9 +615,6 @@ def add_to_cart(product_id):
     return redirect(url_for("cart"))
 
 
-# ---------------------------------------------------------------------
-# Checkout
-# ---------------------------------------------------------------------
 @app.post("/cart/update")
 def update_cart():
     cart_data = get_cart()
@@ -631,6 +643,7 @@ def update_cart():
 
     return redirect(url_for("cart"))
 
+
 @app.route("/cart")
 def cart():
     items, subtotal = cart_details()
@@ -652,6 +665,7 @@ def cart():
         customer_discount=customer_discount,
         total=total,
     )
+
 
 def send_push_notification(order_id, customer_name, total):
     private_key = os.environ.get("VAPID_PRIVATE_KEY")
@@ -709,6 +723,7 @@ def send_push_notification(order_id, customer_name, total):
 
     except Exception as error:
         print("VELLORA PUSH ERROR:", error)
+
 
 @app.post("/checkout")
 @login_required
@@ -771,7 +786,7 @@ def checkout():
         user["name"],
         total,
     )
-    
+
     flash(
         "Заказ оформлен в демо-режиме. "
         "Подключите платёжную систему и доставку перед запуском продаж.",
@@ -906,7 +921,6 @@ def account():
 # Admin panel
 # ---------------------------------------------------------------------
 
-
 @app.route("/admin")
 @admin_required
 def admin():
@@ -942,7 +956,6 @@ def admin():
         customers=customers,
         new_orders_count=new_orders_count,
     )
-
 
 
 @app.route("/admin/product/new", methods=["GET", "POST"])
@@ -1207,6 +1220,7 @@ def update_order(order_id):
 
 # ---------------------------------------------------------------------
 # Error pages
+# ---------------------------------------------------------------------
 
 @app.route("/admin/orders")
 @admin_required
@@ -1253,6 +1267,7 @@ def check_new_orders():
         "latest": latest,
     })
 
+
 @app.route("/admin/push/subscribe", methods=["POST"])
 @admin_required
 def save_push_subscription():
@@ -1281,11 +1296,13 @@ def save_push_subscription():
 
     return jsonify({"success": True})
 
+
 @app.route("/sw.js")
 def service_worker():
     response = app.send_static_file("sw.js")
     response.headers["Service-Worker-Allowed"] = "/"
     return response
+
 
 # ---------------------------------------------------------------------
 
