@@ -34,9 +34,10 @@
                 <div class="product-card-info">
                     <div class="product-info-row">
 
-            <div class="product-name-ticket" title="{{ p.name }}" style="font-size: 10.5px !important; font-weight: 400 !important; letter-spacing: -0.3px !important;">
-    {{ p.name }}
-</div>
+                        <div class="product-name-ticket" title="{{ p.name }}" style="font-size: 10.5px !important; font-weight: 400 !important; letter-spacing: -0.3px !important;">
+                            {{ p.name }}
+                        </div>
+
                         <div class="product-price">
                             <b>
                                 {{ '%.0f'|format(p.price * (1-(p.discount or 0)/100)) }} ₽
@@ -71,7 +72,7 @@
 
     <div class="product-actions">
         <form
-            class="product-card-cart-form"
+            class="product-card-cart-form {% if p.variants and p.variants|length > 1 %}has-volume-select{% else %}single-volume{% endif %}"
             action="{{ url_for('add_to_cart', product_id=p.id) }}"
             method="POST"
         >
@@ -242,7 +243,6 @@
     }
 }
 
-
 /* Компактная строка названия и цены */
 .product-card .product-info-row {
     display: flex;
@@ -278,7 +278,7 @@
 .product-card .product-price b {
     font-size: 10.5px !important;
 }
-    
+
 @media (max-width: 600px) {
     .product-card .product-info-row {
         gap: 4px;
@@ -294,7 +294,8 @@
         font-size: 11px !important;
     }
 }
-    /* Аккуратный центральный блок бренда */
+
+/* Аккуратный центральный блок бренда */
 .product-card .product-card-top {
     position: absolute;
     top: 16px;
@@ -330,6 +331,60 @@
     letter-spacing: 1.2px;
     line-height: 1.2;
     opacity: 0.85;
+}
+
+/* =========================================
+   VELLORA — ИСПРАВЛЕНИЕ БЛОКА ПОКУПКИ
+   ========================================= */
+
+/* Общий контейнер */
+.product-card .product-actions {
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+}
+
+/* Форма */
+.product-card .product-card-cart-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    gap: 8px;
+    margin: 0;
+}
+
+/* Выбор объёма — только когда объёмов несколько */
+.product-card .product-card-cart-form.has-volume-select .product-volume-select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0 0 2px;
+    flex: 0 0 auto;
+}
+
+/* Кнопка */
+.product-card .product-card-cart-form .add-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+/* Один объём: не резервируем место под селектор */
+.product-card .product-card-cart-form.single-volume {
+    gap: 0;
+}
+
+/* Скрытые поля не участвуют в расположении */
+.product-card .product-card-cart-form input[type="hidden"] {
+    display: none !important;
 }
 </style>
 
@@ -461,8 +516,6 @@
 
                 incoming.removeEventListener("transitionend", onTransitionEnd);
 
-                // Пока новая фотография находится сверху,
-                // незаметно обновляем основное изображение.
                 image.style.transition = "none";
                 image.src = images[nextIndex];
                 image.style.transform = "translate3d(0,0,0)";
@@ -472,8 +525,7 @@
                         await image.decode();
                     }
                 } catch (error) {
-                    // Входящая фотография остаётся видимой,
-                    // даже если основное изображение не удалось декодировать.
+                    // Входящая фотография остаётся видимой.
                 }
 
                 incoming.remove();
