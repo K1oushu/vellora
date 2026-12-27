@@ -1,4 +1,3 @@
-
 <article class="product-card">
 
     <div
@@ -88,6 +87,10 @@
                     {% endfor %}
                 </select>
                 {% else %}
+                <div class="product-volume-single">
+                    {{ p.variants[0].volume }}
+                    <span>— {{ '%.0f'|format(p.variants[0].price * (1-(p.discount or 0)/100)) }} ₽</span>
+                </div>
                 <input type="hidden" name="variant_id" value="{{ p.variants[0].id }}">
                 {% endif %}
 
@@ -334,17 +337,15 @@
 }
 
 /* =========================================
-   VELLORA — ИСПРАВЛЕНИЕ БЛОКА ПОКУПКИ
+   VELLORA — БЛОК ПОКУПКИ
    ========================================= */
 
-/* Общий контейнер */
 .product-card .product-actions {
     display: flex;
     align-items: stretch;
     justify-content: flex-start;
 }
 
-/* Форма */
 .product-card .product-card-cart-form {
     display: flex;
     flex-direction: column;
@@ -355,13 +356,24 @@
     margin: 0;
 }
 
-/* Выбор объёма — только когда объёмов несколько */
 .product-card .product-card-cart-form.has-volume-select .product-volume-select {
     display: block;
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
-    margin: 0 0 2px;
+    margin: 0;
+    flex: 0 0 auto;
+}
+
+/* Отображение единственного объёма */
+.product-card .product-volume-single {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0;
     flex: 0 0 auto;
 }
 
@@ -377,12 +389,6 @@
     margin: 0;
 }
 
-/* Один объём: не резервируем место под селектор */
-.product-card .product-card-cart-form.single-volume {
-    gap: 0;
-}
-
-/* Скрытые поля не участвуют в расположении */
 .product-card .product-card-cart-form input[type="hidden"] {
     display: none !important;
 }
