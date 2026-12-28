@@ -49,16 +49,36 @@
     <div class="eyebrow">FIND YOUR SIGNATURE</div>
     <h2>Выбери свой <em>аромат</em></h2>
   </div>
+
   <div class="audience-grid">
-    <a class="audience-card" href="{{ url_for('catalog', audience='Для него') }}" style="background-image:url('https://images.unsplash.com/photo-1594035910387-fea47794261f?w=900')">
-      <div><h3>Для него</h3><span>МУЖСКИЕ АРОМАТЫ</span></div>
+
+    <a class="audience-card"
+       href="{{ url_for('catalog', audience='Для него') }}"
+       style="background-image:url('{{ url_for('static', filename='img/audience-men.webp') }}')">
+      <div>
+        <h3>Для него</h3>
+        <span>МУЖСКИЕ АРОМАТЫ</span>
+      </div>
     </a>
-    <a class="audience-card" href="{{ url_for('catalog', audience='Для неё') }}" style="background-image:url('https://images.unsplash.com/photo-1541643600914-78b084683601?w=900')">
-      <div><h3>Для неё</h3><span>ЖЕНСКИЕ АРОМАТЫ</span></div>
+
+    <a class="audience-card"
+       href="{{ url_for('catalog', audience='Для неё') }}"
+       style="background-image:url('{{ url_for('static', filename='img/audience-women.webp') }}')">
+      <div>
+        <h3>Для неё</h3>
+        <span>ЖЕНСКИЕ АРОМАТЫ</span>
+      </div>
     </a>
-    <a class="audience-card" href="{{ url_for('catalog', audience='Унисекс') }}" style="background-image:url('https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=900')">
-      <div><h3>Унисекс</h3><span>АРОМАТЫ БЕЗ ГРАНИЦ</span></div>
+
+    <a class="audience-card"
+       href="{{ url_for('catalog', audience='Унисекс') }}"
+       style="background-image:url('{{ url_for('static', filename='img/audience-unisex.webp') }}')">
+      <div>
+        <h3>Унисекс</h3>
+        <span>АРОМАТЫ БЕЗ ГРАНИЦ</span>
+      </div>
     </a>
+
   </div>
 </section>
 
