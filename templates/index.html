@@ -626,28 +626,15 @@ body.vellora-home .footer span {
 /* КАРТОЧКИ ВЫБОРА АРОМАТА */
 
 .audience-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 20px;
+  grid-template-columns: 1fr;
+  gap: 16px;
 }
 
 .audience-card {
-  position: relative;
-  min-height: 270px;
-  display: flex;
-  align-items: flex-end;
-  padding: 26px;
-  border-radius: 12px;
-  overflow: hidden;
-  text-decoration: none;
-  color: #fff;
-  background-size: cover;
-  background-position: center;
-  border: 1px solid rgba(214,173,125,.2);
-  box-shadow: 0 12px 35px rgba(0,0,0,.2);
-  transition: transform .35s,border-color .35s;
+  width: 100%;
+  aspect-ratio: 617 / 490;
+  min-height: 0;
 }
-
 .audience-card:hover {
   transform: translateY(-5px);
   border-color: rgba(214,173,125,.55);
