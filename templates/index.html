@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 {% block title %}VELLORA — Luxury Perfumes{% endblock %}
 {% block body_class %}vellora-home{% endblock %}
@@ -49,36 +50,16 @@
     <div class="eyebrow">FIND YOUR SIGNATURE</div>
     <h2>Выбери свой <em>аромат</em></h2>
   </div>
-
   <div class="audience-grid">
-
-    <a class="audience-card"
-       href="{{ url_for('catalog', audience='Для него') }}"
-       style="background-image:url('{{ url_for('static', filename='img/audience-men.webp') }}')">
-      <div>
-        <h3>Для него</h3>
-        <span>МУЖСКИЕ АРОМАТЫ</span>
-      </div>
+    <a class="audience-card" href="{{ url_for('catalog', audience='Для него') }}" style="background-image:url('https://images.unsplash.com/photo-1594035910387-fea47794261f?w=900')">
+      <div><h3>Для него</h3><span>МУЖСКИЕ АРОМАТЫ</span></div>
     </a>
-
-    <a class="audience-card"
-       href="{{ url_for('catalog', audience='Для неё') }}"
-       style="background-image:url('{{ url_for('static', filename='img/audience-women.webp') }}')">
-      <div>
-        <h3>Для неё</h3>
-        <span>ЖЕНСКИЕ АРОМАТЫ</span>
-      </div>
+    <a class="audience-card" href="{{ url_for('catalog', audience='Для неё') }}" style="background-image:url('https://images.unsplash.com/photo-1541643600914-78b084683601?w=900')">
+      <div><h3>Для неё</h3><span>ЖЕНСКИЕ АРОМАТЫ</span></div>
     </a>
-
-    <a class="audience-card"
-       href="{{ url_for('catalog', audience='Унисекс') }}"
-       style="background-image:url('{{ url_for('static', filename='img/audience-unisex.webp') }}')">
-      <div>
-        <h3>Унисекс</h3>
-        <span>АРОМАТЫ БЕЗ ГРАНИЦ</span>
-      </div>
+    <a class="audience-card" href="{{ url_for('catalog', audience='Унисекс') }}" style="background-image:url('https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=900')">
+      <div><h3>Унисекс</h3><span>АРОМАТЫ БЕЗ ГРАНИЦ</span></div>
     </a>
-
   </div>
 </section>
 
@@ -130,9 +111,7 @@
   --vellora-blue: #0b1422;
 }
 
-/* =========================================
-   ОБЩАЯ ЦВЕТОВАЯ СХЕМА
-========================================= */
+/* ОБЩАЯ ЦВЕТОВАЯ СХЕМА */
 
 body.vellora-home {
   background: #080f1b !important;
@@ -174,7 +153,8 @@ body.vellora-home main {
     linear-gradient(135deg,#080f1b,#101c2c 48%,#080f1b) !important;
 }
 
-/* Золотистые декоративные волны */
+/* ЗОЛОТИСТЫЕ ДЕКОРАТИВНЫЕ ВОЛНЫ */
+
 body.vellora-home main::before {
   content: "";
   position: absolute;
@@ -207,9 +187,7 @@ body.vellora-home .footer span {
   color: #c9c1b9;
 }
 
-/* =========================================
-   HERO
-========================================= */
+/* HERO */
 
 .vellora-hero {
   position: relative;
@@ -352,9 +330,7 @@ body.vellora-home .footer span {
   background: #b89a7b;
 }
 
-/* =========================================
-   ФЛАКОН HERO
-========================================= */
+/* ФЛАКОН HERO */
 
 .hero-art {
   position: relative;
@@ -557,9 +533,7 @@ body.vellora-home .footer span {
   display: none;
 }
 
-/* =========================================
-   ПОЛОСА ПРЕИМУЩЕСТВ
-========================================= */
+/* ПОЛОСА ПРЕИМУЩЕСТВ */
 
 .trust-strip {
   display: flex;
@@ -579,9 +553,7 @@ body.vellora-home .footer span {
   padding: 0 18px;
 }
 
-/* =========================================
-   ВЫБОР АРОМАТА И ИЗБРАННОЕ
-========================================= */
+/* ВЫБОР АРОМАТА И ИЗБРАННОЕ */
 
 .audience-section,
 .featured-section {
@@ -590,6 +562,16 @@ body.vellora-home .footer span {
   padding: 85px 28px;
   background: transparent !important;
   color: #eee7dc;
+}
+
+/* УМЕНЬШЕН ПРОМЕЖУТОК МЕЖДУ КАТЕГОРИЯМИ И ИЗБРАННЫМ */
+
+.audience-section {
+  padding-bottom: 12px;
+}
+
+.featured-section {
+  padding-top: 12px;
 }
 
 .audience-heading {
@@ -628,7 +610,8 @@ body.vellora-home .footer span {
   50% { background-position: 100% center; }
 }
 
-/* Карточки выбора аромата */
+/* КАРТОЧКИ ВЫБОРА АРОМАТА */
+
 .audience-grid {
   display: grid;
   grid-template-columns: repeat(3,1fr);
@@ -703,9 +686,7 @@ body.vellora-home .footer span {
   gap: 22px;
 }
 
-/* =========================================
-   EDITORIAL
-========================================= */
+/* EDITORIAL */
 
 .editorial {
   position: relative;
@@ -772,7 +753,8 @@ body.vellora-home .footer span {
   text-shadow: 0 1px 8px rgba(0,0,0,.14);
 }
 
-/* Кнопка Editorial */
+/* КНОПКА EDITORIAL */
+
 .editorial-copy a.btn.btn-outline {
   position: relative;
   display: inline-flex;
@@ -868,9 +850,7 @@ body.vellora-home .footer span {
   }
 }
 
-/* =========================================
-   PRIVATE CLUB
-========================================= */
+/* PRIVATE CLUB */
 
 .club {
   display: flex;
@@ -915,9 +895,7 @@ body.vellora-home .footer span {
   white-space: nowrap;
 }
 
-/* =========================================
-   АНИМАЦИИ
-========================================= */
+/* АНИМАЦИИ */
 
 @keyframes halo {
   0%,100% { opacity: .5; transform: scale(.88); }
@@ -933,9 +911,7 @@ body.vellora-home .footer span {
   50% { opacity: 1; transform: scale(1.35); }
 }
 
-/* =========================================
-   АДАПТАЦИЯ ПЛАНШЕТОВ
-========================================= */
+/* АДАПТАЦИЯ ПЛАНШЕТОВ */
 
 @media(max-width:900px) {
   .vellora-hero {
@@ -966,9 +942,7 @@ body.vellora-home .footer span {
   }
 }
 
-/* =========================================
-   МОБИЛЬНАЯ АДАПТАЦИЯ
-========================================= */
+/* МОБИЛЬНАЯ АДАПТАЦИЯ */
 
 @media(max-width:680px) {
   body.vellora-home .header {
@@ -1061,6 +1035,16 @@ body.vellora-home .footer span {
     padding: 58px 20px;
   }
 
+  /* УМЕНЬШЕННЫЙ ОТСТУП НА ТЕЛЕФОНАХ */
+
+  .audience-section {
+    padding-bottom: 10px;
+  }
+
+  .featured-section {
+    padding-top: 10px;
+  }
+
   .audience-grid {
     grid-template-columns: 1fr;
   }
@@ -1106,9 +1090,7 @@ body.vellora-home .footer span {
   }
 }
 
-/* =========================================
-   УЧЁТ НАСТРОЕК АНИМАЦИИ
-========================================= */
+/* УЧЁТ НАСТРОЕК АНИМАЦИИ */
 
 @media(prefers-reduced-motion:reduce) {
   .scene-halo,
