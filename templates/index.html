@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 {% block title %}VELLORA — Luxury Perfumes{% endblock %}
 {% block body_class %}vellora-home{% endblock %}
@@ -49,31 +50,35 @@
     <div class="eyebrow">FIND YOUR SIGNATURE</div>
     <h2>Выбери свой <em>аромат</em></h2>
   </div>
- <div class="audience-grid">
-  <a class="audience-card" href="{{ url_for('catalog', audience='Для него') }}"
-     style="background-image:url('{{ url_for('static', filename='img/vellora-for-him.webp') }}')">
-    <div>
-      <h3>Для него</h3>
-      <span>МУЖСКИЕ АРОМАТЫ</span>
-    </div>
-  </a>
 
-  <a class="audience-card" href="{{ url_for('catalog', audience='Для неё') }}"
-     style="background-image:url('{{ url_for('static', filename='img/vellora-for-her.webp') }}')">
-    <div>
-      <h3>Для неё</h3>
-      <span>ЖЕНСКИЕ АРОМАТЫ</span>
-    </div>
-  </a>
+  <div class="audience-grid">
+    <a class="audience-card"
+       href="{{ url_for('catalog', audience='Для него') }}"
+       style="background-image:url('{{ url_for('static', filename='img/vellora-for-him.webp') }}')">
+      <div>
+        <h3>Для него</h3>
+        <span>МУЖСКИЕ АРОМАТЫ</span>
+      </div>
+    </a>
 
-  <a class="audience-card" href="{{ url_for('catalog', audience='Унисекс') }}"
-     style="background-image:url('{{ url_for('static', filename='img/vellora-unisex.webp') }}')">
-    <div>
-      <h3>Унисекс</h3>
-      <span>АРОМАТЫ БЕЗ ГРАНИЦ</span>
-    </div>
-  </a>
-</div>
+    <a class="audience-card"
+       href="{{ url_for('catalog', audience='Для неё') }}"
+       style="background-image:url('{{ url_for('static', filename='img/vellora-for-her.webp') }}')">
+      <div>
+        <h3>Для неё</h3>
+        <span>ЖЕНСКИЕ АРОМАТЫ</span>
+      </div>
+    </a>
+
+    <a class="audience-card"
+       href="{{ url_for('catalog', audience='Унисекс') }}"
+       style="background-image:url('{{ url_for('static', filename='img/vellora-unisex.webp') }}')">
+      <div>
+        <h3>Унисекс</h3>
+        <span>АРОМАТЫ БЕЗ ГРАНИЦ</span>
+      </div>
+    </a>
+  </div>
 </section>
 
 <section class="section featured-section" id="featured">
@@ -577,8 +582,6 @@ body.vellora-home .footer span {
   color: #eee7dc;
 }
 
-/* УМЕНЬШЕН ПРОМЕЖУТОК МЕЖДУ КАТЕГОРИЯМИ И ИЗБРАННЫМ */
-
 .audience-section {
   padding-bottom: 12px;
 }
@@ -637,62 +640,85 @@ body.vellora-home .footer span {
   display: flex;
   align-items: flex-end;
   padding: 26px;
+  box-sizing: border-box;
   border-radius: 12px;
   overflow: hidden;
+  isolation: isolate;
   text-decoration: none;
   color: #fff;
-  background-size: cover;
+
+  /* Показываем фотографии целиком, без обрезки */
+  background-size: contain;
   background-position: center;
+  background-repeat: no-repeat;
+  background-color: #101827;
+  background-clip: padding-box;
 
   border: 1px solid rgba(214,173,125,.85);
 
   box-shadow:
     0 0 0 1px rgba(214,173,125,.12),
-    0 12px 35px rgba(0,0,0,.2),
-    inset 0 0 20px rgba(214,173,125,.08);
+    0 12px 35px rgba(0,0,0,.2);
 
   transition: transform .35s, border-color .35s, box-shadow .35s;
 }
 
 .audience-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
   border-color: #e8c99e;
   box-shadow:
     0 0 12px rgba(214,173,125,.25),
     0 15px 35px rgba(0,0,0,.3);
 }
 
+/* Затемнение только в нижней части фото для читаемости текста */
+
 .audience-card:before {
   content: "";
   position: absolute;
+  z-index: 0;
   inset: 0;
-  border-radius: inherit;
-  background:
-    radial-gradient(
-      ellipse at center,
-      transparent 45%,
-      rgba(190,165,135,.13) 100%
-    ),
-    linear-gradient(
-      to top,
-      rgba(8,15,27,.55),
-      transparent 65%
-    );
+  background: linear-gradient(
+    to top,
+    rgba(8,15,27,.72) 0%,
+    rgba(8,15,27,.18) 35%,
+    transparent 65%
+  );
   pointer-events: none;
 }
 
+/* Фиксируем подписи внизу карточек */
+
 .audience-card div {
-  position: relative;
+  position: absolute;
+  z-index: 2;
+  left: 26px;
+  right: 20px;
+  bottom: 24px;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  text-align: left;
 }
 
 .audience-card h3 {
-  font: 30px 'Playfair Display',serif;
+  display: block;
+  font: 30px/1.2 'Playfair Display',serif;
   margin: 0 0 8px;
+  padding: 0;
+  color: #fff;
+  background: none;
+  -webkit-text-fill-color: #fff;
+  letter-spacing: normal;
 }
 
 .audience-card span {
-  font-size: 10px;
+  display: block;
+  margin: 0;
+  padding: 0;
+  font: 10px/1.5 'DM Sans',sans-serif;
   letter-spacing: .2em;
+  color: #f0dfc8;
 }
 
 .section-heading {
@@ -1065,8 +1091,6 @@ body.vellora-home .footer span {
     padding: 58px 20px;
   }
 
-  /* УМЕНЬШЕННЫЙ ОТСТУП НА ТЕЛЕФОНАХ */
-
   .audience-section {
     padding-bottom: 10px;
   }
@@ -1081,6 +1105,16 @@ body.vellora-home .footer span {
 
   .audience-card {
     min-height: 210px;
+  }
+
+  .audience-card div {
+    left: 22px;
+    right: 18px;
+    bottom: 20px;
+  }
+
+  .audience-card h3 {
+    font-size: 27px;
   }
 
   .section-heading {
