@@ -632,31 +632,34 @@ body.vellora-home .footer span {
 }
 
 .audience-card {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: auto !important;
-    min-height: 0 !important;
-    aspect-ratio: 617 / 490;
+  position: relative;
+  min-height: 270px;
+  display: flex;
+  align-items: flex-end;
+  padding: 26px;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #fff;
+  background-size: cover;
+  background-position: center;
 
-    padding: 0;
-    overflow: hidden;
+  border: 1px solid rgba(214,173,125,.85);
 
-    background-size: 100% 100% !important;
-    background-position: center center !important;
-    background-repeat: no-repeat !important;
+  box-shadow:
+    0 0 0 1px rgba(214,173,125,.12),
+    0 12px 35px rgba(0,0,0,.2),
+    inset 0 0 20px rgba(214,173,125,.08);
 
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-
-    text-decoration: none;
-    transition: transform .35s ease;
+  transition: transform .35s, border-color .35s, box-shadow .35s;
 }
 
 .audience-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(214,173,125,.55);
+  border-color: #e8c99e;
+  box-shadow:
+    0 0 12px rgba(214,173,125,.25),
+    0 15px 35px rgba(0,0,0,.3);
 }
 
 .audience-card:before {
