@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 {% block title %}Каталог — VELLORA{% endblock %}
 {% block content %}
@@ -117,32 +116,58 @@
 <style>
 
 /* =========================================
-   VELLORA — CATALOG BACKGROUND
-   Однотонный сине-графитовый фон с тонкими золотыми линиями
+   VELLORA — LUXURY CATALOG BACKGROUND
+   Сине-графитовый фон с золотистыми волнами
 ========================================= */
 
 .catalog-layout {
     position: relative;
     isolation: isolate;
-    background-color: #111923;
+
+    background-color: #172331;
+
     background-image:
         radial-gradient(
-            ellipse 76% 34% at 18% 24%,
-            transparent 64.85%,
-            rgba(207, 174, 128, .055) 65%,
-            transparent 65.15%
+            ellipse 85% 65% at 12% 18%,
+            rgba(61, 79, 96, .48) 0%,
+            transparent 70%
         ),
+
         radial-gradient(
-            ellipse 70% 38% at 83% 72%,
-            transparent 66.85%,
-            rgba(207, 174, 128, .045) 67%,
-            transparent 67.15%
+            ellipse 75% 60% at 88% 82%,
+            rgba(42, 59, 76, .55) 0%,
+            transparent 72%
         ),
+
         radial-gradient(
-            ellipse 92% 52% at 50% 48%,
-            transparent 73.85%,
-            rgba(207, 174, 128, .035) 74%,
-            transparent 74.15%
+            ellipse 78% 48% at 12% 12%,
+            transparent 58%,
+            rgba(207, 174, 128, .20) 59%,
+            rgba(207, 174, 128, .07) 60%,
+            transparent 62%
+        ),
+
+        radial-gradient(
+            ellipse 90% 58% at 90% 75%,
+            transparent 60%,
+            rgba(207, 174, 128, .24) 61%,
+            rgba(207, 174, 128, .08) 62%,
+            transparent 64%
+        ),
+
+        radial-gradient(
+            ellipse 105% 75% at 48% 45%,
+            transparent 69%,
+            rgba(207, 174, 128, .13) 70%,
+            rgba(207, 174, 128, .045) 71%,
+            transparent 73%
+        ),
+
+        linear-gradient(
+            135deg,
+            #1B2938 0%,
+            #172331 48%,
+            #111C29 100%
         );
 }
 
