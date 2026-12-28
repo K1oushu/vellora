@@ -107,11 +107,16 @@
   --vellora-cream: #e9e2d9;
   --vellora-muted: #a9a4a2;
   --vellora-dark: #090b11;
+  --vellora-blue: #0b1422;
 }
 
+/* =========================================
+   ОБЩАЯ ЦВЕТОВАЯ СХЕМА
+========================================= */
+
 body.vellora-home {
-  background: #403229;
-  color: #24211e;
+  background: #080f1b !important;
+  color: #eee7dc;
 }
 
 body.vellora-home .header {
@@ -137,22 +142,54 @@ body.vellora-home .header .brand-name small {
 }
 
 body.vellora-home main {
+  position: relative;
+  isolation: isolate;
   max-width: none;
   width: 100%;
   padding: 0;
   margin: 0;
+  background:
+    radial-gradient(ellipse at 12% 25%, rgba(35,57,78,.45), transparent 42%),
+    radial-gradient(ellipse at 85% 55%, rgba(38,57,76,.35), transparent 45%),
+    linear-gradient(135deg,#080f1b,#101c2c 48%,#080f1b) !important;
+}
+
+/* Золотистые декоративные волны */
+body.vellora-home main::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: .48;
+  background:
+    radial-gradient(ellipse 75% 18% at 8% 30%,
+      transparent 97%,rgba(207,172,125,.55) 98%,transparent 99%),
+    radial-gradient(ellipse 75% 22% at 92% 43%,
+      transparent 97%,rgba(207,172,125,.38) 98%,transparent 99%),
+    radial-gradient(ellipse 80% 25% at 30% 75%,
+      transparent 97%,rgba(207,172,125,.32) 98%,transparent 99%);
+}
+
+body.vellora-home main > section {
+  position: relative;
+  z-index: 1;
 }
 
 body.vellora-home .footer {
-  background: #0b0d13;
+  background: #080f1b !important;
   color: #c9c1b9;
-  border-top: 1px solid #ffffff18;
+  border-top: 1px solid rgba(214,173,125,.2);
 }
 
 body.vellora-home .footer a,
 body.vellora-home .footer span {
   color: #c9c1b9;
 }
+
+/* =========================================
+   HERO
+========================================= */
 
 .vellora-hero {
   position: relative;
@@ -196,7 +233,7 @@ body.vellora-home .footer span {
   font-size: 10px;
   letter-spacing: .34em;
   text-transform: uppercase;
-  color: #b9a58f;
+  color: #c4a77e;
 }
 
 .hero-copy h1 {
@@ -258,25 +295,25 @@ body.vellora-home .footer span {
   justify-content: center;
   min-height: 48px;
   padding: 15px 25px;
-  background: linear-gradient(135deg, #302820, #1d1916);
-  border: 1px solid rgba(214, 173, 125, 0.65);
+  background: linear-gradient(135deg,#302820,#1d1916);
+  border: 1px solid rgba(214,173,125,.65);
   border-radius: 4px;
   color: #f0e2d2;
   text-decoration: none;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans',sans-serif;
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.035em;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-  transition: all 0.3s ease;
+  letter-spacing: .035em;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  transition: all .3s ease;
 }
 
 .mood-button:hover {
-  background: linear-gradient(135deg, #49392b, #292019);
+  background: linear-gradient(135deg,#49392b,#292019);
   border-color: #d6ad7d;
-  color: #ffffff;
+  color: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 28px rgba(0,0,0,.35);
 }
 
 .hero-foot {
@@ -294,6 +331,10 @@ body.vellora-home .footer span {
   height: 1px;
   background: #b89a7b;
 }
+
+/* =========================================
+   ФЛАКОН HERO
+========================================= */
 
 .hero-art {
   position: relative;
@@ -363,19 +404,6 @@ body.vellora-home .footer span {
 @keyframes althairFloat {
   0%,100% { transform: translate(-50%,-50%); }
   50% { transform: translate(-50%,calc(-50% - 13px)); }
-}
-
-@media(max-width:700px) {
-  .althair-product-photo {
-    width: min(62%,300px);
-    height: 78%;
-    top: 44%;
-  }
-
-  .althair-scene:before {
-    width: 75%;
-    height: 65%;
-  }
 }
 
 .scene-loading {
@@ -509,15 +537,20 @@ body.vellora-home .footer span {
   display: none;
 }
 
+/* =========================================
+   ПОЛОСА ПРЕИМУЩЕСТВ
+========================================= */
+
 .trust-strip {
   display: flex;
   justify-content: space-around;
   gap: 20px;
   flex-wrap: wrap;
   padding: 24px 20px;
-  background: #11131a;
-  color: #c8c0b9;
-  border-top: 1px solid #ffffff20;
+  background: rgba(9,17,29,.92);
+  color: #ded2c2;
+  border-top: 1px solid rgba(214,173,125,.15);
+  border-bottom: 1px solid rgba(214,173,125,.12);
   font-family: 'Playfair Display',serif;
   font-size: 14px;
 }
@@ -526,11 +559,17 @@ body.vellora-home .footer span {
   padding: 0 18px;
 }
 
+/* =========================================
+   ВЫБОР АРОМАТА И ИЗБРАННОЕ
+========================================= */
+
 .audience-section,
 .featured-section {
   max-width: 1320px;
   margin: auto;
   padding: 85px 28px;
+  background: transparent !important;
+  color: #eee7dc;
 }
 
 .audience-heading {
@@ -542,21 +581,15 @@ body.vellora-home .footer span {
 .section-heading h2 {
   font: 500 clamp(32px,4vw,48px) 'Playfair Display',serif;
   margin: 12px 0;
-  color: #493525;
-  letter-spacing: -0.025em;
-}
-
-.audience-heading h2 {
+  letter-spacing: -.025em;
   background: linear-gradient(
     110deg,
-    #493525 0%,
-    #9b7049 22%,
-    #e5c69e 42%,
-    #b58a5d 58%,
-    #493525 78%,
-    #9b7049 100%
+    #b58b61 0%,
+    #f0d7b1 42%,
+    #c29a6c 72%,
+    #e8c99e 100%
   );
-  background-size: 250% auto;
+  background-size: 200% auto;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -564,48 +597,15 @@ body.vellora-home .footer span {
   filter: drop-shadow(0 2px 4px rgba(151,111,73,.12));
 }
 
-.audience-heading h2 em {
-  font-weight: 500;
-  color: inherit;
-  -webkit-text-fill-color: transparent;
-}
-
-.section-heading h2 {
-  background: linear-gradient(
-    110deg,
-    #493525 0%,
-    #9b7049 22%,
-    #e5c69e 42%,
-    #b58a5d 58%,
-    #493525 78%,
-    #9b7049 100%
-  );
-  background-size: 250% auto;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: velloraTextShimmer 7s ease-in-out infinite;
-  filter: drop-shadow(0 2px 4px rgba(151,111,73,.12));
-}
-
+.audience-heading h2 em,
 .section-heading h2 em {
   font-weight: 500;
-  color: inherit;
   -webkit-text-fill-color: transparent;
 }
 
 @keyframes velloraTextShimmer {
-  0%, 100% {
-    background-position: 0% center;
-  }
-  50% {
-    background-position: 100% center;
-  }
-}
-
-.editorial-copy h2 em {
-  color: #ad8058;
-  font-weight: 400;
+  0%,100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
 }
 
 /* Карточки выбора аромата */
@@ -627,18 +627,25 @@ body.vellora-home .footer span {
   color: #fff;
   background-size: cover;
   background-position: center;
-  transition: transform .35s;
+  border: 1px solid rgba(214,173,125,.2);
+  box-shadow: 0 12px 35px rgba(0,0,0,.2);
+  transition: transform .35s,border-color .35s;
 }
 
 .audience-card:hover {
   transform: translateY(-5px);
+  border-color: rgba(214,173,125,.55);
 }
 
 .audience-card:before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 15%,#100e0dc9);
+  background: linear-gradient(
+    to bottom,
+    rgba(8,15,27,.12),
+    rgba(8,15,27,.72)
+  );
 }
 
 .audience-card div {
@@ -676,15 +683,26 @@ body.vellora-home .footer span {
   gap: 22px;
 }
 
+/* =========================================
+   EDITORIAL
+========================================= */
+
 .editorial {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  background: #efebe5;
   margin: 30px 0 0;
+  border-top: 1px solid rgba(214,173,125,.16);
+  background:
+    radial-gradient(ellipse at 72% 42%,#45536a 0%,#1b2432 34%,#0b0e16 72%,#080a10 100%) !important;
 }
 
 .editorial-image {
+  position: relative;
+  z-index: 1;
   height: 470px;
   overflow: hidden;
 }
@@ -696,20 +714,143 @@ body.vellora-home .footer span {
 }
 
 .editorial-copy {
+  position: relative;
+  z-index: 3;
   padding: clamp(30px,6vw,90px);
   max-width: 650px;
+  background: transparent !important;
 }
 
 .editorial-copy h2 {
   font: 400 clamp(32px,4vw,48px)/1.15 'Playfair Display',serif;
   margin: 22px 0;
+  background: linear-gradient(
+    110deg,
+    #b58b61 0%,
+    #e5c69e 38%,
+    #f0dfc8 48%,
+    #b58a5d 64%,
+    #e8c99e 100%
+  );
+  background-size: 250% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: velloraTextShimmer 7s ease-in-out infinite;
+  filter: drop-shadow(0 2px 7px rgba(20,12,7,.22));
+}
+
+.editorial-copy h2 em {
+  font-weight: 400;
+  -webkit-text-fill-color: transparent;
 }
 
 .editorial-copy p {
-  color: #6e6862;
-  line-height: 1.8;
+  color: #c6cbd2 !important;
+  line-height: 1.85;
   margin-bottom: 28px;
+  text-shadow: 0 1px 8px rgba(0,0,0,.14);
 }
+
+/* Кнопка Editorial */
+.editorial-copy a.btn.btn-outline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 28px;
+  min-height: 52px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(232,215,189,.78);
+  border-radius: 6px;
+  background: linear-gradient(
+    145deg,
+    rgba(232,215,189,.20) 0%,
+    rgba(75,88,108,.82) 48%,
+    rgba(13,19,30,.98) 100%
+  );
+  color: #f0e5d6 !important;
+  -webkit-text-fill-color: #f0e5d6;
+  text-decoration: none;
+  font-family: 'Playfair Display',Georgia,serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .045em;
+  box-shadow:
+    0 5px 0 rgba(5,9,16,.9),
+    0 12px 26px rgba(0,0,0,.34),
+    inset 0 1px 0 rgba(255,248,237,.34);
+  transform: perspective(700px) translateY(0) rotateX(0deg);
+  transform-style: preserve-3d;
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease,
+    background .35s ease;
+  animation: velloraEditorialButtonFloat 5s ease-in-out infinite;
+}
+
+.editorial-copy a.btn.btn-outline::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -60%;
+  left: -75%;
+  width: 48%;
+  height: 220%;
+  transform: rotate(25deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,246,232,.24),
+    transparent
+  );
+  transition: left .65s ease;
+}
+
+.editorial-copy a.btn.btn-outline:hover {
+  color: #fff8ee !important;
+  -webkit-text-fill-color: #fff8ee;
+  border-color: #f0d9bb;
+  background: linear-gradient(
+    145deg,
+    rgba(232,215,189,.28) 0%,
+    rgba(91,108,132,.92) 48%,
+    rgba(18,26,40,1) 100%
+  );
+  animation-play-state: paused;
+  transform: perspective(700px) translateY(-5px) rotateX(7deg);
+  box-shadow:
+    0 9px 0 rgba(5,9,16,.9),
+    0 19px 32px rgba(0,0,0,.42),
+    inset 0 1px 0 rgba(255,248,237,.45);
+}
+
+.editorial-copy a.btn.btn-outline:hover::before {
+  left: 135%;
+}
+
+.editorial-copy a.btn.btn-outline:active {
+  transform: perspective(700px) translateY(2px) rotateX(0deg);
+  box-shadow:
+    0 2px 0 rgba(5,9,16,.9),
+    0 5px 12px rgba(0,0,0,.25),
+    inset 0 1px 0 rgba(255,248,237,.25);
+}
+
+@keyframes velloraEditorialButtonFloat {
+  0%,100% {
+    transform: perspective(700px) translateY(0) rotateX(0deg);
+  }
+  50% {
+    transform: perspective(700px) translateY(-2px) rotateX(2deg);
+  }
+}
+
+/* =========================================
+   PRIVATE CLUB
+========================================= */
 
 .club {
   display: flex;
@@ -719,8 +860,15 @@ body.vellora-home .footer span {
   margin: 70px auto 85px;
   max-width: 1320px;
   padding: 45px 35px;
-  background: #171820;
+  background: linear-gradient(
+    115deg,
+    #1b2b40 0%,
+    #111d2e 48%,
+    #080f1b 100%
+  );
   color: #f2e9df;
+  border: 1px solid rgba(214,173,125,.24);
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
 }
 
 .club-symbol {
@@ -731,10 +879,11 @@ body.vellora-home .footer span {
 .club h2 {
   font: 400 30px/1.2 'Playfair Display',serif;
   margin: 12px 0;
+  color: #ead7bc;
 }
 
 .club p {
-  color: #bcb4ad;
+  color: #c3c6cc;
 }
 
 .btn-light {
@@ -745,6 +894,10 @@ body.vellora-home .footer span {
   border-radius: 3px;
   white-space: nowrap;
 }
+
+/* =========================================
+   АНИМАЦИИ
+========================================= */
 
 @keyframes halo {
   0%,100% { opacity: .5; transform: scale(.88); }
@@ -759,6 +912,10 @@ body.vellora-home .footer span {
   0%,100% { opacity: .2; transform: scale(.6); }
   50% { opacity: 1; transform: scale(1.35); }
 }
+
+/* =========================================
+   АДАПТАЦИЯ ПЛАНШЕТОВ
+========================================= */
 
 @media(max-width:900px) {
   .vellora-hero {
@@ -788,6 +945,10 @@ body.vellora-home .footer span {
     min-height: 220px;
   }
 }
+
+/* =========================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ
+========================================= */
 
 @media(max-width:680px) {
   body.vellora-home .header {
@@ -835,6 +996,17 @@ body.vellora-home .footer span {
     height: 470px;
     min-height: 470px;
     margin-top: 8px;
+  }
+
+  .althair-product-photo {
+    width: min(62%,300px);
+    height: 78%;
+    top: 44%;
+  }
+
+  .althair-scene:before {
+    width: 75%;
+    height: 65%;
   }
 
   .platform {
@@ -898,6 +1070,10 @@ body.vellora-home .footer span {
     padding: 35px 24px;
   }
 
+  .editorial-copy h2 {
+    font-size: clamp(32px,9vw,42px);
+  }
+
   .club {
     margin: 45px 18px 60px;
     padding: 30px 24px;
@@ -911,467 +1087,24 @@ body.vellora-home .footer span {
 }
 
 /* =========================================
-   VELLORA — GRADIENT SECTION TRANSITIONS
-   Исправленный переход между секциями
+   УЧЁТ НАСТРОЕК АНИМАЦИИ
 ========================================= */
-
-/* Синий Hero плавно переходит в кофейный */
-.vellora-hero::before {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 170px;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(36, 39, 43, 0.35) 30%,
-    rgba(53, 43, 34, 0.75) 68%,
-    #28211d 100%
-  );
-}
-
-/* Кофейная полоса преимуществ */
-.trust-strip {
-  position: relative;
-  z-index: 1;
-  background: linear-gradient(
-    180deg,
-    #28211d 0%,
-    #30251d 55%,
-    #403229 100%
-  );
-  color: #e8d7bd;
-  padding: 24px 20px;
-  border: none;
-}
-
-/* Секция выбора аромата */
-.audience-section {
-  position: relative;
-  background: #403229 !important;
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
-  margin-bottom: 0 !important;
-  padding-bottom: 0 !important;
-}
-
-/* Скруглённые углы карточек */
-.audience-card {
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-/* Избранное Vellora — без промежутка и полосы сверху */
-.featured-section {
-  position: relative;
-  background: #403229 !important;
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
-  margin-top: 0 !important;
-  padding-top: 38px !important;
-}
-
-/* Убираем декоративные эффекты, похожие на полосу */
-.audience-section::after,
-.featured-section::before {
-  display: none !important;
-  content: none !important;
-}
-
-/* Контент располагается поверх фона */
-.audience-section > *,
-.featured-section > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Переход от избранного к Editorial */
-.editorial {
-  position: relative;
-  background: linear-gradient(
-    to bottom,
-    #403229 0%,
-    #403229 25%,
-    #514033 65%,
-    #66513e 100%
-  );
-  border-top: none !important;
-}
-
-/* Editorial → Private Club */
-.club {
-  position: relative;
-  background: linear-gradient(
-    115deg,
-    #1b2432 0%,
-    #151c29 45%,
-    #0b0e16 100%
-  );
-  border: 1px solid rgba(214, 173, 125, 0.18);
-  box-shadow: 0 20px 60px rgba(20, 15, 10, 0.12);
-}
-
-/* Мобильная адаптация */
-@media(max-width:680px) {
-  .vellora-hero::before {
-    height: 100px;
-  }
-
-  .audience-section {
-    padding-bottom: 0 !important;
-  }
-
-  .featured-section {
-    padding-top: 30px !important;
-  }
-
-  .audience-card {
-    border-radius: 12px;
-  }
-
-  .club {
-    box-shadow: 0 12px 35px rgba(20, 15, 10, 0.15);
-  }
-}
 
 @media(prefers-reduced-motion:reduce) {
   .scene-halo,
   .scene-orbit,
   .scene-particles i,
   .audience-heading h2,
-  .section-heading h2 {
+  .section-heading h2,
+  .editorial-copy h2,
+  .editorial-copy a.btn.btn-outline {
     animation: none !important;
   }
 
   .btn-gold,
-  .audience-card {
-    transition: none !important;
-  }
-}
-
-/* Единый цвет фона: центральная область, боковые поля и нижняя полоса */
-body.vellora-home,
-body.vellora-home main,
-body.vellora-home .audience-section,
-body.vellora-home .featured-section {
-  background-color: #403229 !important;
-}
-
-/* Нижняя полоса на всю ширину экрана — точно в тот же цвет */
-body.vellora-home .featured-section::after {
-  content: "";
-  display: block;
-  width: 100vw;
-  height: 28px;
-  margin-left: calc(50% - 50vw);
-  background-color: #403229 !important;
-}
-
-/* =========================================
-   VELLORA — EDITORIAL SECTION REFINEMENT
-   Молочный текст, золотистый градиент и 3D-кнопка
-========================================= */
-
-/* Плавное продолжение фона секции «Избранное Vellora» */
-.editorial {
-  position: relative;
-  margin-top: 0 !important;
-  overflow: hidden;
-  background: linear-gradient(
-    to bottom,
-    #403229 0%,
-    #403229 12%,
-    #514033 62%,
-    #66513e 100%
-  ) !important;
-}
-
-/* Заголовок в той же золотисто-молочной гамме, что и заголовки выше */
-.editorial-copy h2 {
-  background: linear-gradient(
-    110deg,
-    #493525 0%,
-    #9b7049 18%,
-    #e5c69e 38%,
-    #f0dfc8 48%,
-    #b58a5d 64%,
-    #493525 82%,
-    #9b7049 100%
-  );
-  background-size: 250% auto;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: velloraTextShimmer 7s ease-in-out infinite;
-  filter: drop-shadow(0 2px 7px rgba(20, 12, 7, .22));
-}
-
-.editorial-copy h2 em {
-  color: inherit;
-  -webkit-text-fill-color: transparent;
-  font-weight: 400;
-}
-
-/* Описание — мягкий молочно-белый */
-.editorial-copy p {
-  color: #eadfD2 !important;
-  line-height: 1.85;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, .14);
-}
-
-/* Элегантная кнопка с молочной надписью и объёмным эффектом */
-.editorial-copy a.btn.btn-outline {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 15px 28px;
-  min-height: 52px;
-  overflow: hidden;
-  isolation: isolate;
-  border: 1px solid rgba(232, 215, 189, .72);
-  border-radius: 5px;
-  background: linear-gradient(
-    145deg,
-    rgba(232, 215, 189, .17) 0%,
-    rgba(87, 65, 48, .72) 48%,
-    rgba(37, 28, 22, .92) 100%
-  );
-  color: #f0e5d6 !important;
-  -webkit-text-fill-color: #f0e5d6;
-  text-decoration: none;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .09em;
-  box-shadow:
-    0 5px 0 rgba(25, 18, 13, .72),
-    0 10px 22px rgba(12, 8, 5, .28),
-    inset 0 1px 0 rgba(255, 245, 230, .32);
-  transform: perspective(700px) translateY(0) rotateX(0deg);
-  transform-style: preserve-3d;
-  transition:
-    transform .35s ease,
-    box-shadow .35s ease,
-    border-color .35s ease,
-    background .35s ease;
-  animation: velloraEditorialButtonFloat 5s ease-in-out infinite;
-}
-
-.editorial-copy a.btn.btn-outline::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -60%;
-  left: -75%;
-  width: 48%;
-  height: 220%;
-  transform: rotate(25deg);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 246, 232, .24),
-    transparent
-  );
-  transition: left .65s ease;
-}
-
-.editorial-copy a.btn.btn-outline:hover {
-  color: #fff5e9 !important;
-  border-color: #f0d9bb;
-  background: linear-gradient(
-    145deg,
-    rgba(232, 215, 189, .25) 0%,
-    rgba(112, 82, 57, .9) 50%,
-    rgba(45, 32, 23, .98) 100%
-  );
-  transform: perspective(700px) translateY(-5px) rotateX(7deg);
-  box-shadow:
-    0 9px 0 rgba(25, 18, 13, .72),
-    0 18px 30px rgba(12, 8, 5, .38),
-    inset 0 1px 0 rgba(255, 245, 230, .42);
-}
-
-.editorial-copy a.btn.btn-outline:hover::before {
-  left: 135%;
-}
-
-.editorial-copy a.btn.btn-outline:active {
-  transform: perspective(700px) translateY(2px) rotateX(0deg);
-  box-shadow:
-    0 2px 0 rgba(25, 18, 13, .72),
-    0 5px 12px rgba(12, 8, 5, .25),
-    inset 0 1px 0 rgba(255, 245, 230, .25);
-}
-
-@keyframes velloraEditorialButtonFloat {
-  0%, 100% {
-    transform: perspective(700px) translateY(0) rotateX(0deg);
-  }
-  50% {
-    transform: perspective(700px) translateY(-2px) rotateX(2deg);
-  }
-}
-
-@media (max-width: 680px) {
-  .editorial {
-    margin-top: 0 !important;
-    background: linear-gradient(
-      to bottom,
-      #403229 0%,
-      #514033 62%,
-      #66513e 100%
-    ) !important;
-  }
-
-  .editorial-copy h2 {
-    font-size: clamp(32px, 9vw, 42px);
-  }
-
+  .audience-card,
   .editorial-copy a.btn.btn-outline {
-    animation-duration: 6s;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .editorial-copy h2,
-  .editorial-copy a.btn.btn-outline {
-    animation: none !important;
     transition: none !important;
-  }
-}
-
-/* Блок Editorial — в той же тёмной сине-графитовой гамме, что и Hero */
-.editorial {
-  background:
-    radial-gradient(ellipse at 72% 42%, #45536a 0%, #1b2432 34%, #0b0e16 72%, #080a10 100%) !important;
-  border-top: 1px solid rgba(214, 173, 125, .12);
-}
-
-.editorial-copy {
-  background: transparent !important;
-}
-
-/* Кнопка «Найти свою ноту»: молочный Playfair Display и объёмный 3D-эффект */
-.editorial-copy a.btn.btn-outline {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: .045em;
-  color: #f0e5d6 !important;
-  -webkit-text-fill-color: #f0e5d6;
-  border: 1px solid rgba(232, 215, 189, .78);
-  border-radius: 6px;
-  background: linear-gradient(
-    145deg,
-    rgba(232, 215, 189, .20) 0%,
-    rgba(75, 88, 108, .82) 48%,
-    rgba(13, 19, 30, .98) 100%
-  );
-  box-shadow:
-    0 5px 0 rgba(5, 9, 16, .9),
-    0 12px 26px rgba(0, 0, 0, .34),
-    inset 0 1px 0 rgba(255, 248, 237, .34);
-}
-
-.editorial-copy a.btn.btn-outline:hover {
-  color: #fff8ee !important;
-  -webkit-text-fill-color: #fff8ee;
-  border-color: #f0d9bb;
-  background: linear-gradient(
-    145deg,
-    rgba(232, 215, 189, .28) 0%,
-    rgba(91, 108, 132, .92) 48%,
-    rgba(18, 26, 40, 1) 100%
-  );
-  animation-play-state: paused;
-  transform: perspective(700px) translateY(-5px) rotateX(7deg);
-  box-shadow:
-    0 9px 0 rgba(5, 9, 16, .9),
-    0 19px 32px rgba(0, 0, 0, .42),
-    inset 0 1px 0 rgba(255, 248, 237, .45);
-}
-
-/* =========================================
-   VELLORA — SOFT EDITORIAL TRANSITIONS
-   Плавный переход сверху и снизу
-========================================= */
-
-.editorial {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border: none !important;
-  background:
-    radial-gradient(
-      ellipse at 72% 42%,
-      #45536a 0%,
-      #1b2432 34%,
-      #0b0e16 72%,
-      #080a10 100%
-    ) !important;
-}
-
-/* Верх: кофейный цвет постепенно растворяется в синем */
-.editorial::before {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 170px;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    #403229 0%,
-    rgba(64, 50, 41, .88) 18%,
-    rgba(64, 50, 41, .55) 42%,
-    rgba(27, 36, 50, .20) 76%,
-    transparent 100%
-  );
-}
-
-/* Низ: синий постепенно возвращается в кофейный */
-.editorial::after {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 170px;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(27, 36, 50, .18) 25%,
-    rgba(64, 50, 41, .48) 65%,
-    #403229 100%
-  );
-}
-
-/* Фотография остаётся под градиентом, текст — поверх */
-.editorial-image {
-  position: relative;
-  z-index: 1;
-}
-
-.editorial-copy {
-  position: relative;
-  z-index: 3;
-}
-
-@media (max-width: 680px) {
-  .editorial::before,
-  .editorial::after {
-    height: 120px;
   }
 }
 </style>
@@ -1388,7 +1121,7 @@ body.vellora-home .featured-section::after {
     return;
   }
 
-  // Только 2D-эффект: лёгкое вертикальное движение без перспективы и поворота.
+  // Только 2D-эффект: лёгкое движение без перспективы и поворота.
   stage.addEventListener('pointermove',function(e){
     if(!window.matchMedia('(pointer:fine)').matches) return;
 
