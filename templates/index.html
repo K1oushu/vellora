@@ -51,16 +51,29 @@
     <h2>Выбери свой <em>аромат</em></h2>
   </div>
   <div class="audience-grid">
-    <a class="audience-card" href="{{ url_for('catalog', audience='Для него') }}" style="background-image:url('{{ url_for('static', filename='img/vellora-for-him.webp') }}')"
-      <div><h3>Для него</h3><span>МУЖСКИЕ АРОМАТЫ</span></div>
-    </a>
-    <a class="audience-card" href="{{ url_for('catalog', audience='Для неё') }}" style="background-image:url('{{ url_for('static', filename='img/vellora-for-her.webp') }}')"
-      <div><h3>Для неё</h3><span>ЖЕНСКИЕ АРОМАТЫ</span></div>
-    </a>
-    <a class="audience-card" href="{{ url_for('catalog', audience='Унисекс') }}" style="background-image:url('{{ url_for('static', filename='img/vellora-unisex.webp') }}')"
-      <div><h3>Унисекс</h3><span>АРОМАТЫ БЕЗ ГРАНИЦ</span></div>
-    </a>
-  </div>
+
+  <a
+    class="audience-card"
+    href="{{ url_for('catalog', audience='Для него') }}"
+    style="background-image: url('{{ url_for('static', filename='img/vellora-for-him.webp') }}')"
+    aria-label="Для него — мужские ароматы">
+  </a>
+
+  <a
+    class="audience-card"
+    href="{{ url_for('catalog', audience='Для неё') }}"
+    style="background-image: url('{{ url_for('static', filename='img/vellora-for-her.webp') }}')"
+    aria-label="Для неё — женские ароматы">
+  </a>
+
+  <a
+    class="audience-card"
+    href="{{ url_for('catalog', audience='Унисекс') }}"
+    style="background-image: url('{{ url_for('static', filename='img/vellora-unisex.webp') }}')"
+    aria-label="Унисекс — ароматы без границ">
+  </a>
+
+</div>
 </section>
 
 <section class="section featured-section" id="featured">
