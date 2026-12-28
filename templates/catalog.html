@@ -117,6 +117,99 @@
 <style>
 
 /* =========================================
+   VELLORA — ANIMATED CATALOG BACKGROUND
+   Меняется только фон области каталога
+========================================= */
+
+.catalog-layout {
+    position: relative;
+    isolation: isolate;
+    background-color: #0B111B;
+}
+
+.catalog-layout::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(
+            ellipse 72% 24% at 18% 52%,
+            transparent 54%,
+            rgba(218, 174, 119, 0) 58%,
+            rgba(218, 174, 119, .34) 59%,
+            rgba(218, 174, 119, .10) 60%,
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse 68% 25% at 82% 45%,
+            transparent 54%,
+            rgba(218, 174, 119, 0) 58%,
+            rgba(218, 174, 119, .27) 59%,
+            rgba(218, 174, 119, .08) 60%,
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at 50% 48%,
+            rgba(39, 54, 72, .52),
+            transparent 72%
+        ),
+        linear-gradient(
+            125deg,
+            #0A1019 0%,
+            #172231 48%,
+            #0B111B 100%
+        );
+    background-size: 190% 190%;
+    background-position: 0% 50%;
+    animation: velloraCatalogWaves  30s ease-in-out infinite alternate;
+}
+
+.catalog-layout::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .75;
+    background-image:
+        radial-gradient(circle at 18% 22%, rgba(235, 190, 132, .85) 0 1.5px, transparent 3px),
+        radial-gradient(circle at 43% 64%, rgba(235, 190, 132, .75) 0 1.7px, transparent 3.5px),
+        radial-gradient(circle at 72% 31%, rgba(235, 190, 132, .8) 0 1.5px, transparent 3px),
+        radial-gradient(circle at 88% 73%, rgba(235, 190, 132, .7) 0 1.4px, transparent 3px),
+        radial-gradient(circle at 57% 18%, rgba(235, 190, 132, .65) 0 1.2px, transparent 3px);
+    background-size: 100% 100%;
+    animation: velloraCatalogParticles  24s ease-in-out infinite alternate;
+}
+
+@keyframes velloraCatalogWaves {
+    0% {
+        background-position: 0% 45%;
+        transform: translate3d(-1.2%, 0, 0) scale(1.03);
+    }
+    50% {
+        background-position: 55% 55%;
+        transform: translate3d(1%, 0, 0) scale(1.04);
+    }
+    100% {
+        background-position: 100% 45%;
+        transform: translate3d(-.5%, 0, 0) scale(1.03);
+    }
+}
+
+@keyframes velloraCatalogParticles {
+    from {
+        background-position: 0 0;
+        opacity: .42;
+    }
+    to {
+        background-position: 24px -18px;
+        opacity: .85;
+    }
+}
+
+/* =========================================
    VELLORA — LUXURY CATALOG FILTERS
 ========================================= */
 
@@ -436,6 +529,11 @@
     .vellora-filters *::after {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
+    }
+
+    .catalog-layout::before,
+    .catalog-layout::after {
+        animation: none !important;
     }
 }
 
