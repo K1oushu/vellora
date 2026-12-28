@@ -112,6 +112,23 @@
   <a class="btn btn-light" href="{{ url_for('register') }}">Стать участником</a>
 </section>
 
+/* Исправление положения надписей на карточках */
+.audience-grid .audience-card {
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 617 / 490 !important;
+
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+@media (max-width: 680px) {
+    .audience-grid .audience-card {
+        aspect-ratio: 617 / 490 !important;
+        min-height: 0 !important;
+    }
+}
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
 
