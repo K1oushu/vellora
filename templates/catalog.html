@@ -424,82 +424,129 @@
     font-size: 14px !important;
 }
 
-/* Телефоны */
+/* =========================================
+   VELLORA — MOBILE CATALOG FILTERS
+========================================= */
 
 @media (max-width: 760px) {
 
     .vellora-filters {
-        padding: 12px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        padding: 18px !important;
+        gap: 0 !important;
+        overflow: hidden !important;
     }
 
+    /* Заголовок коллекции */
+
     .vellora-filters .filters-heading {
-        padding-bottom: 10px;
-        margin-bottom: 10px;
+        width: 100% !important;
+        padding: 0 2px 15px !important;
+        margin: 0 0 16px !important;
+        box-sizing: border-box !important;
     }
 
     .vellora-filters .filters-brand {
-        font-size: 8px;
-        margin-bottom: 5px;
+        font-size: 9px;
+        margin-bottom: 8px;
     }
 
     .vellora-filters .filters-heading h2 {
-        font-size: 19px;
-        margin-bottom: 3px;
+        font-size: 23px;
+        margin-bottom: 5px;
     }
 
     .vellora-filters .filters-heading p {
-        font-size: 10px;
+        font-size: 11px;
+    }
+
+    /* Категории */
+
+    .vellora-filters .filters-section {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
     }
 
     .vellora-filters .filters-label {
         font-size: 9px;
-        margin-bottom: 7px;
+        margin: 0 0 11px 2px !important;
     }
 
     .vellora-filters .category-list {
-        flex-direction: row;
-        flex-wrap: wrap;
-        overflow: visible;
-        gap: 5px;
-        padding: 0;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        width: 100% !important;
+        gap: 7px !important;
+        padding: 0 !important;
     }
 
     .vellora-filters .category-link {
-        flex: 0 0 auto;
-        min-height: 30px;
-        padding: 6px 9px;
-        font-size: 10px;
-        border: 1px solid rgba(197,167,126,.2);
-        border-radius: 30px;
-        animation: none;
+        display: inline-flex !important;
+        flex: 0 0 auto !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 35px !important;
+        padding: 7px 12px !important;
+        border: 1px solid rgba(197,167,126,.25) !important;
+        border-radius: 30px !important;
+        font-size: 11px !important;
+        white-space: nowrap !important;
+        animation: none !important;
+        transform: none !important;
     }
 
-    .vellora-filters .category-indicator {
-        display: none;
-    }
-
+    .vellora-filters .category-indicator,
     .vellora-filters .category-arrow {
-        display: none;
+        display: none !important;
     }
+
+    /* Ароматы для */
 
     .vellora-filters .audience-filters {
-        margin-top: 10px;
-        padding-top: 10px;
+        display: block !important;
+        width: 100% !important;
+        margin: 17px 0 0 !important;
+        padding: 15px 0 0 !important;
+        box-sizing: border-box !important;
     }
 
     .vellora-filters .audience-list {
-        gap: 5px;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: flex-start !important;
+        gap: 7px !important;
+        width: 100% !important;
     }
 
     .vellora-filters .audience-link {
-        min-height: 29px;
-        padding: 6px 9px;
-        font-size: 10px;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 35px !important;
+        padding: 7px 13px !important;
+        font-size: 11px !important;
+        white-space: nowrap !important;
+        box-sizing: border-box !important;
     }
 
+    /* Нижняя подпись */
+
     .vellora-filters .filters-bottom {
-        margin-top: 10px;
-        padding-top: 8px;
+        width: 100% !important;
+        margin-top: 16px !important;
+        padding-top: 12px !important;
+        box-sizing: border-box !important;
     }
 }
 
@@ -512,7 +559,6 @@
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
     }
-
 }
 
 </style>
