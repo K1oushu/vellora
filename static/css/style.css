@@ -1018,6 +1018,16 @@ body::after {
     background: #fff;
     color: var(--ink);
 }
+/* Текст при вводе в поиск */
+.catalog-tools input[name="q"] {
+    color: #28211D !important;
+    caret-color: #28211D;
+}
+
+.catalog-tools input[name="q"]::placeholder {
+    color: #827568 !important;
+    opacity: 1;
+}
 
 .catalog-tools .btn {
     padding: 12px 20px;
