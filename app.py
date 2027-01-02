@@ -498,7 +498,7 @@ def index():
             SELECT * FROM products
             WHERE active = 1
             ORDER BY featured DESC, id DESC
-            LIMIT 8
+            LIMIT 10
         """).fetchall()
 
         new_products = con.execute("""
